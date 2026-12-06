@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anonymus Server · Switch, PS4 y PS5</title>
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: blog de comunidad homebrew, cercano y técnico
+   IDEA: portal de guías: cabecera con menús, entrada de blog en una columna, comunidad debajo
+   PICTURE: banner 16:9 con consola híbrida y máscara anónima
+   COLOUR and TYPE: base blanca, grafito, rojo consola y cian; Chakra Petch + Inter
+   LAYOUT: cabecera, banner, miga, título, cuerpo, descargas, etiquetas, comentarios, anterior/siguiente, CTA, relacionados, taller, pie */
+:root{color-scheme:dark;--bg:#0f1116;--soft:#171a22;--ink:#e9ebf0;--mute:#9aa1b2;--line:#262b37;--red:#2fe39a;--cyan:#3fd0ea}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.12;text-wrap:balance}
+a{color:var(--cyan)}code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--soft);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}.col{max-width:820px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.red{background:var(--red);border-color:var(--red);color:#04140d}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:18px;min-height:70px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;color:var(--ink);text-decoration:none}.brand b{color:var(--red)}
+.lt{display:flex;flex-direction:column;font:700 22px/1 "Chakra Petch",sans-serif;background:linear-gradient(90deg,#3fd0ea,#2fe39a);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px}.lt small{font:600 11px Inter,sans-serif;letter-spacing:5px;color:#e9ebf0;-webkit-text-fill-color:#e9ebf0;margin-top:4px}
+nav.main{display:flex;gap:2px;flex-wrap:wrap;order:3;flex-basis:100%;border-top:1px solid var(--line);padding-top:4px}
+.it{flex:none}.top{flex-wrap:wrap}.brand{margin-right:auto}
+.it{position:relative}
+.it>a,.it>button{display:flex;align-items:center;gap:4px;padding:10px 11px;border-radius:8px;color:var(--ink);text-decoration:none;font:600 14px Inter,sans-serif;background:none;border:0;cursor:pointer;white-space:nowrap}
+.it>a:hover,.it>button:hover{color:var(--red)}
+.hl{font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--red);color:#04140d}.hl.hc{background:var(--cyan);color:#fff}
+.dd{position:absolute;z-index:40;top:calc(100% + 4px);left:0;min-width:220px;background:#0b0d12;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 14px 30px #0002;display:none}
+.it.open .dd{display:block}
+.dd a{display:block;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}.dd a:hover{background:var(--soft)}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}.acts>*{flex:none}
+.wa{background:#1fa855;border-color:#1fa855;color:#fff;white-space:nowrap}
+.acts input{height:44px;width:210px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 12px;font:16px Inter,sans-serif}
+.me{width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;border:1px solid var(--line)}
+.burger{display:none}.it.mo{display:none}
+@media(max-width:640px){.it.mo{display:block}}
+.hl{display:inline-block;line-height:1.3;align-self:center}
+@media(max-width:1180px){.burger{display:inline-flex}.top{flex-wrap:nowrap}nav.main{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;flex-wrap:nowrap;background:#0b0d12;border-bottom:1px solid var(--line);padding:8px max(4vw,16px) 16px;max-height:calc(100vh - 70px);overflow-y:auto}
+header.open nav.main{display:flex}.acts input,.me,.acts [data-acc=login]{display:none}.it>a,.it>button{padding:14px 8px;font-size:16px;width:100%}.dd{position:static;display:block;box-shadow:none;border:0;padding:0 0 6px 14px;background:transparent}.brand{margin-right:auto}}
+@media(max-width:640px){.acts input,.me,.acts [data-acc=login],.acts [data-acc=reg]{display:none}.acts .wa{padding:0 12px;font-size:14px}}
+@media(max-width:640px){.lt{font-size:18px}.lt small{font-size:9px;letter-spacing:4px}.top{gap:10px}}
+@media(max-width:480px){.acts .wa span,.bm{display:none}.brand img{width:34px;height:34px}}
+</style>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#inicio" aria-label="Anonymus Server, inicio">
+      <img src="icon.png" alt="" width="40" height="40" style="border-radius:10px"><span class="lt">ANONYMUS<small>SERVER</small></span>
+    </a>
+    <nav class="main" id="mainnav" aria-label="Principal">
+      <div class="it"><a href="#inicio">Inicio</a></div>
+      <div class="it"><a href="#guia">Switch updates + CFW</a></div>
+      <div class="it"><button aria-expanded="false">Blog ▾</button><div class="dd"><a href="#relacionados">Guías y tutoriales</a><a href="#relacionados">Noticias</a><a href="#taller">Consolas retro</a></div></div>
+      <div class="it"><button aria-expanded="false">Comunidad ▾</button><div class="dd"><a href="#comentarios">Comentarios</a><a href="https://github.com/anonymusserver">GitHub</a><a href="#taller">Taller</a></div></div>
+      <div class="it"><a href="#cta">Acceso <span class="hl">VIP</span></a></div>
+      <div class="it"><a href="#descargas">Anonymus OS <span class="hl hc">HUB</span></a></div>
+      <div class="it"><button aria-expanded="false">Servicio técnico ▾</button><div class="dd"><a href="#playstation">PlayStation 4 y 5</a><a href="#taller">Consolas y mandos</a><a href="#taller">Informática</a><a href="#taller">Electrónica y microsoldadura</a><a href="#retro">Consolas retro</a><a href="#tarifas">Tarifas</a></div></div>
+      <div class="it"><a href="#ofertas">Ofertas <span class="hl" style="background:#ff5a6a;color:#fff">NAVIDAD</span></a></div>
+      <div class="it"><a href="#playstation">PS4 + PS5 <span class="hl hc">PLAY</span></a></div>
+      <div class="it"><a href="#retro">Taller <span class="hl">RETRO</span></a></div>
+      <div class="it mo"><button data-acc="login">Log in</button></div><div class="it mo"><button data-acc="reg">Registrarse</button></div>
+    </nav>
+    <div class="acts">
+      <input type="search" id="q" placeholder="Buscar en todo…" aria-label="Buscar">
+      <span class="me" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="#9aa1b2"/><path d="M4 21c1-5 15-5 16 0" fill="#9aa1b2"/></svg></span>
+      <a class="btn wa" href="https://wa.me/34695418465">WhatsApp<span>&nbsp;695 418 465</span></a>
+      <button class="btn" data-acc="login">Log in</button>
+      <button class="btn red" data-acc="reg">Registrarse</button>
+      <button class="btn burger" id="burger" aria-expanded="false" aria-controls="mainnav" aria-label="Menú">☰<span class="bm">&nbsp;Menú</span></button>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:0;background:radial-gradient(ellipse at 50% 30%,#0f4a40 0%,#082420 40%,#05090b 85%);display:flex;align-items:center;text-align:center}
+.ghost{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4px;pointer-events:none;opacity:.5}
+.gt{display:flex;width:max-content;animation:mq 38s linear infinite}.gt.rev{animation-duration:46s}
+.gt span{font:700 clamp(54px,9vw,120px)/1 "Chakra Petch",sans-serif;color:transparent;-webkit-text-stroke:1.5px #2fe39a66;white-space:nowrap;padding-right:30px}
+.gt.rev span{-webkit-text-stroke-color:#3fd0ea55}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.stage{position:absolute;right:1%;top:50%;width:min(56%,820px);perspective:1400px;transform:translateY(-50%)}
+.sw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,7fr) minmax(0,1fr);transform:rotateY(-24deg) rotateZ(-7deg);filter:drop-shadow(0 40px 50px #000d) drop-shadow(0 0 50px #2fe39a44);animation:inR 1.4s cubic-bezier(.2,.8,.2,1) both,flt 6s ease-in-out 1.4s infinite}
+@keyframes inR{from{transform:translateX(70vw) rotateY(-50deg) rotateZ(-7deg);opacity:0}to{transform:rotateY(-24deg) rotateZ(-7deg);opacity:1}}
+@keyframes flt{50%{transform:rotateY(-20deg) rotateZ(-6deg) translateY(-12px)}}
+.jc{display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:6% 0}
+.jc.l{background:linear-gradient(160deg,#3fd0ea,#1a8fa8);border-radius:999px 0 0 999px/90px 0 0 90px}
+.jc.r{background:linear-gradient(200deg,#2fe39a,#16a36b);border-radius:0 999px 999px 0/0 90px 90px 0}
+.stk{width:46%;aspect-ratio:1;border-radius:50%;background:#0b0d12;box-shadow:inset 0 0 0 6px #22262f}
+.pad{width:62%;aspect-ratio:1;position:relative}.pad b{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;background:#0b0d12}
+.pad b:nth-child(1){top:0;left:33%}.pad b:nth-child(2){bottom:0;left:33%}.pad b:nth-child(3){left:0;top:33%}.pad b:nth-child(4){right:0;top:33%}
+.body{background:#15181f;padding:2.2%;border-block:2px solid #22262f}
+.scr{aspect-ratio:440/248;background:#000;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px #2fe39a33}
+.scr img{display:block;width:100%;height:100%;object-fit:contain}
+.htxt{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;padding:36px max(4vw,16px) 20px;color:#e9ebf0;animation:inL 1s ease-out both}
+@keyframes inL{from{transform:translateX(-40px);opacity:0}}
+.htxt h1{font-size:clamp(30px,4vw,52px);max-width:22ch;margin:14px auto 18px;text-transform:uppercase;text-shadow:0 4px 30px #000}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#05090b);z-index:1;pointer-events:none}
+.htxt .meta{justify-content:center;text-align:left}
+@media(max-width:760px){.hero{flex-direction:column;align-items:stretch;min-height:0}.stage{position:relative;right:auto;top:auto;transform:none;width:100%;padding:30px 6% 0}.hero::before{background:linear-gradient(transparent 30%,#05090bee)}.htxt{padding-top:10px}}
+.crumbs{font-size:14px;color:var(--mute);margin:18px 0}.crumbs a{color:var(--mute)}
+.cat{display:inline-block;font-size:13px;font-weight:700;background:var(--red);color:#04140d;padding:4px 10px;border-radius:6px;text-decoration:none}
+
+.meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.av{width:38px;height:38px;border-radius:50%;background:#14161c;display:grid;place-items:center;flex:none}
+</style>
+<section id="inicio">
+  <div class="hero" id="heroimg">
+    <div class="ghost" aria-hidden="true"><div class="gt"><span>OFFLINE UPDATE · CFW UPDATE · ANONYMUS OS · </span><span>OFFLINE UPDATE · CFW UPDATE · ANONYMUS OS · </span></div><div class="gt rev"><span>ATMOSPHÈRE · HEKATE · DAYBREAK · </span><span>ATMOSPHÈRE · HEKATE · DAYBREAK · </span></div></div>
+    <div class="htxt">
+      <a class="cat" href="#relacionados">GUÍAS Y TUTORIALES</a>
+      <h1>Actualizaciones offline + actualización de Anonymus OS</h1>
+      <div class="meta"><img class="av" src="icon.png" alt="" width="38" height="38"><span><b style="color:#e9ebf0">Anonymus</b><br>6 de diciembre de 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ba-sec{background:linear-gradient(180deg,#05090b,#0a1714 50%,#05090b);padding:10px 0 64px;text-align:center}
+.ba-sec .kick{color:#9aa1b2;font-size:15px}.ba-sec h2{font-size:clamp(24px,3vw,34px);margin:6px auto 30px;padding:0 16px;max-width:900px}
+.ba{position:relative;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.8fr) minmax(0,1fr);align-items:center;gap:24px;padding:0 max(3vw,12px)}
+.ba ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:16px}
+.ba h3{font:700 clamp(28px,3.4vw,44px) "Chakra Petch",sans-serif;margin:0 0 16px}
+.bl{text-align:right}.bl h3{color:#6b7280}.bl li{color:#7c8494;text-decoration:line-through;text-decoration-color:#e05a6a}
+.br{text-align:left}.br h3{background:linear-gradient(90deg,#3fd0ea,#2fe39a);-webkit-background-clip:text;background-clip:text;color:transparent}.br li{color:#e9ebf0}
+.cmp{position:relative;z-index:26;aspect-ratio:1000/430;touch-action:pan-y;user-select:none}
+.cmp .lay{position:absolute;inset:0}.cmp .lay svg{width:100%;height:100%;display:block;overflow:visible}
+.off svg{filter:drop-shadow(0 30px 30px #000c)}.on svg{filter:drop-shadow(0 30px 30px #000c) drop-shadow(0 0 30px #2fe39a40)}
+.cmp .on{clip-path:inset(0 0 0 var(--p,50%))}
+.sw2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,7fr) minmax(0,1fr);width:92%;filter:drop-shadow(0 26px 30px #000c)}
+.off .jc.l,.off .jc.r{background:linear-gradient(160deg,#3a3f4a,#22262f)}
+.off .scr{display:grid;place-items:center;color:#6b7280;font-size:15px;background:#050608}
+.on .sw2{filter:drop-shadow(0 26px 30px #000c) drop-shadow(0 0 40px #2fe39a55)}
+.cut{position:absolute;top:-6%;bottom:-6%;left:var(--p,50%);width:3px;transform:translateX(-50%);background:linear-gradient(transparent,#c8fff0,#2fe39a,#c8fff0,transparent);box-shadow:0 0 18px 4px #2fe39a88;pointer-events:none}
+.knob{position:absolute;top:50%;left:50%;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;background:#e9ebf0;color:#04140d;display:grid;place-items:center;font:700 18px Inter,sans-serif;box-shadow:0 0 0 6px #2fe39a44}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp input:focus-visible~.cut .knob{outline:3px solid #3fd0ea;outline-offset:4px}
+.hint{display:inline-flex;gap:8px;align-items:center;margin-top:26px;padding:10px 18px;border:1px solid #262b37;border-radius:999px;color:#b9c3cf;font-size:14px}
+@media(max-width:820px){.ba{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cmp{grid-column:1/-1;grid-row:1}.bl,.br{text-align:left}.ba ul{font-size:15px}}
+</style>
+<section class="ba-sec" id="antes-ahora" aria-labelledby="ba-t">
+  <p class="kick">Nintendo Switch · PlayStation 4 · PlayStation 5</p>
+  <h2 id="ba-t">Tu consola, antes y después de pasar por Anonymus</h2>
+  <div class="ctabs" id="ctabs" role="tablist" aria-label="Elegir consola"></div>
+  <div class="ba">
+    <div class="bl"><h3>Antes.</h3><ul id="baL"></ul></div>
+    <div class="cmp" id="cmp"><div class="cname" id="cname" aria-live="polite"></div>
+      <div class="lay off" id="cOff"></div>
+      <div class="lay on" id="cOn"></div>
+      <input type="range" id="cmpr" min="0" max="100" value="50" aria-label="Desliza para comparar antes y ahora">
+      <div class="cut"><span class="knob" aria-hidden="true">‹›</span></div>
+    </div>
+    <div class="br"><h3 id="baN">Ahora.</h3><ul id="baR"></ul></div>
+  </div>
+  <span class="hint">◐ Arrastra la luz</span>
+</section>
+
+<style>
+article{font-size:17px;padding-block:24px 10px}
+article h2{font-size:30px;margin:10px 0 12px}article h3{font-size:22px;margin:24px 0 10px}
+article hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.note{border-left:4px solid var(--red);background:var(--soft);border-radius:0 12px 12px 0;padding:14px 18px;margin:20px 0}
+ol.steps{padding-left:22px}ol.steps li{margin-bottom:10px}ol.steps li::marker{font-weight:700;color:var(--red)}
+.vid{aspect-ratio:16/9;border-radius:14px;background:linear-gradient(135deg,#14161c,#2a0f18);display:grid;place-items:center;color:#e9ebf0;margin:18px 0;text-align:center;padding:16px}
+.vid span{display:block;font-size:14px;color:#9aa1b2}
+.dl{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:18px;margin-top:30px}
+.tags a{padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none}
+</style>
+
+  
+<style>
+.xmas{position:relative;overflow:hidden;padding:64px 0;background:radial-gradient(ellipse at 20% 0%,#3a0d16 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,#0f3a2c 0%,transparent 50%),#07090c;border-block:1px solid rgba(255,255,255,.05)}
+.xmas .snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff8,transparent),radial-gradient(1.5px 1.5px at 120px 80px,#fff6,transparent),radial-gradient(2px 2px at 220px 150px,#fff5,transparent),radial-gradient(1px 1px at 320px 40px,#fff7,transparent),radial-gradient(1.5px 1.5px at 400px 120px,#fff5,transparent);background-size:440px 200px;animation:snow 18s linear infinite;opacity:.6}
+@keyframes snow{to{background-position:0 400px}}
+.xhead{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
+.xtag{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#ffd77a}
+.xmas h2{font-size:clamp(30px,4.4vw,52px);margin:8px 0 10px;color:#fff}.xmas h2 em{font-style:normal;background:linear-gradient(90deg,#ff5a6a,#ffd77a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xmas .lead{color:#c6ccd6;max-width:60ch;margin:0}
+.cd{display:flex;gap:10px;flex-wrap:wrap}.cd div{min-width:96px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);text-align:center}
+.cd b{display:block;font:700 30px "Chakra Petch",sans-serif;color:#ffd77a}.cd span{font-size:13px;color:#9aa1b2}
+.otabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.otabs button[aria-selected=true]{background:linear-gradient(135deg,#ff5a6a,#ffb13d)!important;color:#1a0505!important;box-shadow:0 6px 22px rgba(255,90,106,.35)}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.oc{padding:0!important;font-size:16px;position:relative;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.06);transition:transform .25s,box-shadow .25s}
+.oc:hover{transform:translateY(-4px);box-shadow:0 18px 40px #000a,0 0 0 1px rgba(255,215,122,.25)}
+.oc .im{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,#1a2333,#0a0d12 75%)}
+.oc .im>img,.oc .im>svg{position:absolute;left:8%;top:10%;width:84%;height:80%;object-fit:contain;filter:drop-shadow(0 16px 20px #000)}
+.oc .im>svg.oph{left:35%;top:35%;width:30%;height:30%}
+.oc .rib{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap}.oc .rib span{font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;letter-spacing:.5px}
+.r1{background:#c8102e;color:#fff}.r2{background:#ffd77a;color:#2a1a00}.r3{background:#2fe39a;color:#04140d}
+.oc .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.oc h3{font-size:20px;margin:0;color:#fff}.oc p{margin:0;color:#b9c3cf;font-size:14px}
+.oc .pr{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:8px}.oc .pr b{font:700 26px "Chakra Petch",sans-serif;color:#ffd77a}.oc .pr s{color:#7c8494;font-size:14px}
+.oc .btn{width:100%}
+.onote{color:#9aa1b2;font-size:13px;margin-top:16px}
+</style>
+<section class="xmas" id="ofertas" aria-labelledby="of-t">
+  <div class="snow" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <div class="xhead">
+      <div><span class="xtag">★ Navidad y Reyes Magos</span>
+      <h2 id="of-t">Consolas con la <em>magia ya hecha</em></h2>
+      <p class="lead">Este año regala una consola lista para jugar: revisada, limpia, con garantía y con la magia instalada. Unidades limitadas.</p></div>
+      <div class="cd" id="cd" aria-live="polite"></div>
+    </div>
+    <div class="otabs" id="otabs" role="tablist"></div>
+    <div class="ogrid" id="ogrid"></div>
+    <p class="onote">Precios y disponibilidad por WhatsApp. Envío o entrega en mano en Madrid.</p>
+  </div>
+</section>
+<div class="col">
+    <p class="crumbs"><a href="#inicio">Portada</a> » <a href="#relacionados">Blog</a> » Actualizaciones offline + CFW</p>
+  </div>
+<div class="col">
+  <article id="guia">
+    <p>Esta página es <b>universal</b>: cada vez que salga un firmware nuevo, los pasos serán los mismos y solo cambiará el pack que descargas. Sirve para consolas que arrancan por <b>RCM</b> y para las que llevan <b>chip</b>.</p>
+    <div class="note"><b>Importante:</b> no actualices nunca desde los servidores oficiales con el CFW cargado. Haz la actualización sin conexión y guarda antes una copia de la SD.</div>
+    <hr>
+    <h2>Proceso universal</h2>
+    <p>Tienes dos caminos:</p>
+    <ul><li><b>Update offline + CFW:</b> instalas el firmware nuevo sin internet y después actualizas Anonymus OS.</li><li><b>Solo CFW:</b> cambias únicamente los archivos del CFW y mantienes el firmware que ya tienes.</li></ul>
+    <hr>
+    <h2>Videotutorial 1: update offline + CFW</h2>
+    <div class="vid">Aquí va tu vídeo de YouTube<span>Mándame el enlace y lo coloco</span></div>
+    <h3>Pasos</h3>
+    <ol class="steps">
+      <li><b>Copia de seguridad:</b> copia al PC las carpetas <code>Nintendo</code> y <code>emuMMC</code> (si la usas).</li>
+      <li><b>Prepara los archivos:</b> descomprime el pack de Anonymus OS en la raíz de la SD y reemplaza <code>atmosphere</code>, <code>bootloader</code> y <code>switch</code>.</li>
+      <li><b>Copia el firmware</b> en la raíz, en una carpeta llamada <code>firmware</code>.</li>
+      <li><b>Arranca el CFW</b> desde Hekate, inyectando el payload o con el chip.</li>
+      <li><b>Instala el firmware offline</b> con Daybreak: elige la carpeta <code>firmware</code>, marca <i>Preserve settings</i> y confirma.</li>
+      <li><b>Verifica el arranque:</b> en Configuración › Sistema debe aparecer la versión nueva con la marca AMS.</li>
+    </ol>
+    <hr>
+    <h2>Videotutorial 2: solo CFW</h2>
+    <div class="vid">Aquí va tu vídeo de YouTube<span>Mándame el enlace y lo coloco</span></div>
+    <ol class="steps">
+      <li>Apaga la consola y conecta la SD al PC.</li>
+      <li>Sustituye solo <code>atmosphere</code>, <code>bootloader</code> y el payload. No toques <code>Nintendo</code> ni <code>emuMMC</code>.</li>
+      <li>Arranca el CFW: tus partidas, juegos y ajustes de homebrew se quedan igual.</li>
+    </ol>
+    <hr>
+    <h2 id="playstation-guia">Actualizaciones y magia en PS4 y PS5</h2>
+    <p>En PlayStation la magia depende siempre del <b>firmware</b> que tenga tu consola. Por eso lo primero es mirar la versión y no actualizar a ciegas.</p>
+    <div class="note"><b>Muy importante:</b> si quieres hacerle magia a tu PS4 o PS5, no la actualices. Desactiva las actualizaciones automáticas y pregúntame antes por tu versión.</div>
+    <ol class="steps">
+      <li><b>Mira tu versión:</b> Ajustes › Sistema › Información del sistema (PS4) o Ajustes › Sistema › Software del sistema (PS5).</li>
+      <li><b>Corta las actualizaciones:</b> desactiva la descarga e instalación automática y no aceptes avisos de actualización.</li>
+      <li><b>Copia de seguridad:</b> guarda tus partidas en un USB o en la nube antes de tocar nada.</li>
+      <li><b>Actualización offline a una versión concreta:</b> si hace falta, se instala por USB la versión exacta que necesitamos. No se puede bajar de versión, solo subir.</li>
+      <li><b>Magia:</b> en PS4 se carga GoldHEN y en PS5 el homebrew compatible con tu firmware. Te lo dejo instalado y te explico cómo arrancarlo.</li>
+    </ol>
+    <p>¿No sabes si tu consola es compatible? Escríbeme por WhatsApp con la versión y te lo digo antes de nada.</p>
+    <hr>
+    <h2 id="descargas">Descargas</h2>
+    <div class="dl"><div style="flex:1"><b>Packs actualizados de Anonymus OS</b><br><span style="color:var(--mute);font-size:15px">Descarga siempre la versión marcada como Latest.</span></div><a class="btn red" href="https://github.com/anonymusserver">Packs actualizados</a></div>
+    <div class="tags">Publicado en <a href="#relacionados">Guías y tutoriales</a> Etiquetas: <a href="#relacionados">Magia (Switch 1)</a><a href="#relacionados">Switch 1</a><a href="#relacionados">Anonymus OS</a></div>
+  </article>
+</div>
+
+<style>
+#comentarios{padding-block:30px}
+#comentarios h2{font-size:28px;margin:0 0 16px}
+.c{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.c .av{width:42px;height:42px;background:var(--soft);color:var(--ink);font-weight:700}
+.c small{color:var(--mute)}.c p{margin:6px 0}
+.c .rep{margin-left:54px;grid-column:1/-1}
+.lnk{background:none;border:0;color:var(--cyan);font:600 14px Inter,sans-serif;cursor:pointer;padding:6px 0;min-height:32px}
+form.cf{display:grid;gap:10px;margin-top:20px;background:var(--soft);padding:20px;border-radius:14px}
+form.cf .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+form.cf input,form.cf textarea{font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.empty{color:var(--mute)}
+</style>
+<section class="col" id="comentarios">
+  <h2 id="ccount">Comentarios</h2>
+  <div id="list"><p class="empty">Todavía no hay comentarios. Sé el primero en contar cómo te ha ido.</p></div>
+  <form class="cf" id="cf">
+    <b id="rto">Deja un comentario</b>
+    <textarea id="ct" required rows="4" placeholder="Comentario *" aria-label="Comentario"></textarea>
+    <div class="row"><input id="cn" required placeholder="Nombre *" aria-label="Nombre"><input id="ce" type="email" placeholder="Correo electrónico" aria-label="Correo electrónico"><input id="cw" placeholder="Web" aria-label="Web"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red">Publicar comentario</button><button type="button" class="btn" id="cancel" hidden>Cancelar respuesta</button></div>
+    <small class="empty">De momento los comentarios se guardan solo en este navegador.</small>
+  </form>
+</section>
+
+<style>
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-block:20px}
+.pn a{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.pn a:last-child{flex-direction:row-reverse;text-align:right}
+.pn i{width:84px;height:60px;border-radius:10px;flex:none}.pn small{color:var(--mute);display:block}
+@media(max-width:600px){.pn{grid-template-columns:minmax(0,1fr)}}
+.cta{background:#0b0d12;color:#e9ebf0;text-align:center;padding:60px 16px;margin-top:30px}
+.cta h2{font-size:clamp(28px,4vw,44px);margin:0 0 10px}.cta p{color:#9aa1b2;margin:0 0 22px}
+.rel{padding-block:50px}.rel h2{font-size:30px;margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;background:var(--bg)}
+.card .th{display:block;aspect-ratio:16/9}.card div{padding:14px}.card small{color:var(--mute)}.card h3{font-size:19px;margin:6px 0}
+</style>
+<nav class="col pn" aria-label="Entradas">
+  <a href="#relacionados"><i style="background:linear-gradient(135deg,#0aa7c6,#0b0d12)"></i><span><small>« Anterior</small><b>Configurar emuMMC paso a paso</b></span></a>
+  <a href="#relacionados"><i style="background:linear-gradient(135deg,#2fe39a,#0b0d12)"></i><span><small>Siguiente »</small><b>Conectar la Switch a Anonymus Server</b></span></a>
+</nav>
+<section class="cta" id="cta">
+  <h2>¿Listo para empezar tu partida?</h2>
+  <p>Únete a Anonymus Server o pide presupuesto para tu consola: 695 418 465.</p>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn red" data-acc="reg">Regístrate ahora</button><a class="btn wa" href="https://wa.me/34695418465">WhatsApp 695 418 465</a></div>
+</section>
+<section class="wrap rel" id="relacionados">
+  <h2>Puede que también te interesen</h2>
+  <div class="cards" id="cards"></div>
+  <p class="empty" id="none" hidden>No hay nada que coincida con tu búsqueda.</p>
+</section>
+
+<style>
+.taller{background:#0b0d12;color:#e9ebf0;padding:60px 0;border-top:1px solid #262b37}
+.taller h2{font-size:clamp(28px,4vw,44px);margin:0 0 10px}.taller h3{font-size:24px;margin:44px 0 14px}.taller .lead{color:#9aa1b2;max-width:64ch;margin:0 0 26px}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.areas div,.proc div{background:#171a22;border:1px solid #262b37;border-radius:14px;padding:16px}
+.areas b{display:block;font:700 18px "Chakra Petch",sans-serif;margin-bottom:4px;color:#3fd0ea}.areas span{color:#9aa1b2;font-size:15px}
+.ttabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ttabs button{background:#171a22;color:#e9ebf0;border-color:#262b37}.ttabs button[aria-selected=true]{background:#3fd0ea;color:#0b0d12;border-color:#3fd0ea}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plist li{display:flex;align-items:center;gap:14px;background:#14161c;border:1px solid #1f3a44;border-radius:12px;padding:12px 14px}
+.plist li span{flex:1}.plist li small{display:block;color:#9aa1b2}
+.price{flex:none;white-space:nowrap;background:#3fd0ea;color:#0b0d12;font:700 18px "Chakra Petch",sans-serif;padding:6px 12px;border-radius:8px;transform:skew(-8deg)}
+.price i{font:600 12px Inter,sans-serif;font-style:normal;margin-right:4px}.price.free{background:#36d46a}
+.pnote{color:#9aa1b2;font-size:14px;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:8px 14px;border-radius:999px;background:#171a22;border:1px solid #262b37;font-size:15px}
+.chips.pb span{border-color:#2fe39a55}
+.proc{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.proc b{display:block;color:#e9ebf0}.proc span{color:#9aa1b2;font-size:14px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;color:#e9ebf0;font-weight:600}.trust span::before{content:"✓ ";color:#36d46a}
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.filt button{background:#171a22;color:#e9ebf0;border-color:#262b37}.filt button[aria-pressed=true]{background:#2fe39a;border-color:#2fe39a}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.ph{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#1b1e26,#2a0f18);display:grid;place-items:center;margin:0;color:#fff}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;background:linear-gradient(transparent,#000c);font-size:14px}
+.badge{position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:#2fe39a;color:#04140d}.badge.r{background:#0a7f99}.badge.m{background:#6a4ee0}
+.add{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px;color:#9aa1b2;font-size:14px}.add input{position:absolute;opacity:0;width:1px;height:1px}
+.callbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:34px;background:#171a22;border:1px solid #262b37;border-radius:16px;padding:20px}
+.callbar b{font:700 clamp(24px,3vw,34px) "Chakra Petch",sans-serif;white-space:nowrap}
+</style>
+<section class="taller" id="taller">
+  <div class="wrap">
+    <h2>Servicio técnico: consolas, ordenadores y electrónica</h2>
+    <p class="lead">Reparo, mantengo y pongo a punto consolas, mandos, ordenadores y placas. También dejo las consolas con hack o magia si lo quieres. Diagnóstico y presupuesto sin compromiso.</p>
+    <div class="areas">
+      <div><b>Ordenadores y portátiles</b><span>Reparación, limpieza, sistemas, software y red.</span></div>
+      <div><b>Switch, PS4 y PS5</b><span>Joy-Con, DualShock, DualSense, drift, lectores, HDMI y sobrecalentamiento.</span></div>
+      <div><b>Electrónica</b><span>Microsoldadura, conectores, pistas y fuentes.</span></div>
+      <div><b>Mantenimiento y ampliaciones</b><span>SSD, RAM, gráfica, pasta térmica y optimización.</span></div>
+      <div><b>Hack o magia</b><span>Nintendo Switch, PS4 y PS5, además de 3DS, PSP, Vita, Wii, PS2 y PS3.</span></div>
+    </div>
+
+    <div class="psbox" id="playstation">
+      <div class="pstxt">
+        <span class="pstag">Especialidad</span>
+        <h3>PlayStation 4 y PlayStation 5</h3>
+        <p>Además de Nintendo, trabajo a fondo PS4 y PS5: reparación, mantenimiento, ampliación de almacenamiento, actualización offline y magia.</p>
+        <ul class="psl">
+          <li><b>Limpieza y mantenimiento</b><span>Pasta térmica en PS4 y metal líquido en PS5 para que no se caliente ni haga ruido.</span></li>
+          <li><b>HDMI, lector y fuente</b><span>Cambio de conector HDMI, reparación del lector de discos y de la fuente de alimentación.</span></li>
+          <li><b>Mandos DualShock 4 y DualSense</b><span>Drift, gatillos, botones, batería y puerto de carga.</span></li>
+          <li><b>Almacenamiento</b><span>Disco SSD en PS4 y ampliación M.2 en PS5, con tus juegos y partidas pasados.</span></li>
+          <li><b>Actualización offline</b><span>Instalación por USB de la versión exacta que necesitas, sin pasar por internet.</span></li>
+          <li><b>Hack o magia</b><span>GoldHEN en PS4 y homebrew en PS5 según tu firmware. Te digo antes si es compatible.</span></li>
+        </ul>
+        <a class="btn wa" href="https://wa.me/34695418465">Pregunta por tu PS4 o PS5</a>
+      </div>
+      <div class="psart" id="psart" aria-hidden="true"></div>
+    </div>
+
+    <h3 id="tarifas">Tarifas</h3>
+    <div class="ttabs" role="tablist" id="ttabs"></div>
+    <ul class="plist" id="plist"></ul>
+    <p class="pnote">Precios orientativos con IVA. Repuestos de ordenador y licencias no incluidos. Presupuesto previo y sin compromiso.</p>
+
+    <h3 id="retro">Consolas retro</h3>
+    <p class="lead" style="margin-bottom:14px">Reparo todas las consolas retro, de sobremesa y portátiles, y muchas más.</p>
+    <h4 class="rsub">Sobremesa</h4>
+    <div class="rgrid" id="sobremesa"></div>
+    <h4 class="rsub">Portátiles</h4>
+    <div class="rgrid" id="portatiles"></div>
+    <h3>Problemas que soluciono</h3>
+    <div class="chips pb" id="probs"></div>
+    <h3>Cómo trabajo</h3>
+    <div class="proc">
+      <div><b>Diagnóstico preciso</b><span>Encuentro la avería antes de tocar nada.</span></div>
+      <div><b>Reparación especializada</b><span>Soldadura y microsoldadura con buen equipo.</span></div>
+      <div><b>Componentes de calidad</b><span>Repuestos fiables para que dure.</span></div>
+      <div><b>Pruebas completas</b><span>Cada equipo se prueba antes de entregarlo.</span></div>
+      <div><b>Garantía</b><span>Todas las reparaciones tienen garantía.</span></div>
+    </div>
+    <div class="trust"><span>Rápido y eficaz</span><span>Precios justos</span><span>Trato honesto y personalizado</span><span>Recogida y entrega en mano en Madrid</span></div>
+
+    <h3>Trabajos del taller</h3>
+    <div class="filt" role="group" aria-label="Filtrar galería">
+      <button class="btn" data-f="todo" aria-pressed="true">Todo</button><button class="btn" data-f="Reparación" aria-pressed="false">Reparaciones</button><button class="btn" data-f="Magia" aria-pressed="false">Hack / magia</button><button class="btn" data-f="Retro" aria-pressed="false">Retro</button>
+    </div>
+    <div class="gal" id="gal"></div>
+    
+    <div class="callbar"><div><span style="color:#9aa1b2">Pide presupuesto por WhatsApp</span><br><b>695 418 465</b></div><a class="btn wa" href="https://wa.me/34695418465">Escribir por WhatsApp</a></div>
+  </div>
+</section>
+
+<style>
+footer{background:#08090d;color:#9aa1b2;padding:46px 0 24px;font-size:15px}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+footer h3{color:#e9ebf0;font-size:17px;margin:0 0 10px}footer a{display:block;color:#9aa1b2;text-decoration:none;padding:4px 0}footer a:hover{color:#fff}
+.legal{border-top:1px solid #20242e;margin-top:30px;padding-top:18px;font-size:13px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.legal nav{display:flex;gap:14px;flex-wrap:wrap}
+.pegi{display:flex;gap:6px}.pegi span{width:34px;height:40px;border-radius:4px;display:grid;place-items:center;font:700 13px Inter,sans-serif;color:#fff}
+dialog{border:0;border-radius:16px;padding:26px;max-width:400px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}
+#rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25;opacity:.16;mix-blend-mode:screen}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;display:none;z-index:30}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><span class="brand" style="color:#e9ebf0"><img src="icon.png" alt="" width="40" height="40" style="border-radius:10px"><span class="lt">ANONYMUS<small>SERVER</small></span></span><p>Nintendo Switch, PS4 y PS5: guías, actualizaciones, magia y servicio técnico de consolas y ordenadores en Madrid.</p><p style="color:#e9ebf0;font-weight:600">WhatsApp: 695 418 465</p></div>
+      <div><h3>Comunidad</h3><a href="#comentarios">Comentarios</a><a href="#cta">Acceso VIP</a><a href="#taller">Servicio técnico</a><a href="#tarifas">Tarifas</a><a href="#retro">Consolas retro</a></div>
+      <div><h3>Explora</h3><a href="#guia">Switch updates + CFW</a><a href="#playstation-guia">Magia PS4 y PS5</a><a href="#relacionados">Blog</a><a href="#descargas">Anonymus OS</a></div>
+      <div><h3>Únete a la comunidad</h3><a href="https://wa.me/34695418465">WhatsApp</a><a href="https://github.com/anonymusserver">GitHub</a><a href="#cta">Discord (próximamente)</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Anonymus Server. Proyecto no oficial, sin relación con Nintendo, Sony ni Sega. Las marcas pertenecen a sus dueños.</span>
+      <nav aria-label="Legal"><a href="#inicio">Términos</a><a href="#inicio">Privacidad</a><a href="#inicio">DMCA</a><a href="#inicio">Aviso legal</a></nav>
+      <div class="pegi" aria-label="Edades"><span style="background:#7fb71f">3</span><span style="background:#7fb71f">7</span><span style="background:#f4a000">12</span><span style="background:#f4a000">16</span><span style="background:#e3001b">18</span></div>
+    </div>
+  </div>
+</footer>
+<dialog id="acc"><h2 id="acct" style="margin:0 0 8px;font-size:26px">Registrarse</h2><p style="color:var(--mute)">Las cuentas de Anonymus Server se activan pronto. De momento pide tu acceso directamente al administrador.</p><button class="btn red" id="accx">Entendido</button></dialog>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<style>
+[hidden]{display:none!important}
+.plist li .price{flex:none}
+.editing [data-e]:empty::before{content:"Descripción (opcional)";color:#5b6170}
+.edbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:#0b0d12f2;border:1px solid #2fe39a55;border-radius:16px;padding:8px;box-shadow:0 10px 30px #000a;max-width:calc(100% - 24px)}
+.edbar #edOn:not([hidden]){display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}.edtip{color:#b9c3cf;font-size:13px;padding:0 6px}
+@media(min-width:900px){.edbar #edOn:not([hidden]){flex-wrap:nowrap}}@media(max-width:700px){.edtip{display:none}}
+.editing [contenteditable=true]{outline:1px dashed #2fe39a88;outline-offset:2px;border-radius:4px;cursor:text}
+.editing [contenteditable=true]:focus{outline:2px solid #3fd0ea;background:#3fd0ea14}
+.editing #rain{display:none}
+.xdel{min-height:32px;padding:0 10px;font-size:13px;color:#ff8a95;border-color:#ff8a9555;background:transparent}
+.btn.sm{min-height:32px;padding:0 10px;font-size:13px}.addb{border-style:dashed;color:#2fe39a;background:transparent}
+.gx{position:absolute;top:8px;right:8px;display:flex;gap:6px}.gx input{display:none}
+.editing .badge{cursor:pointer}
+.ein{display:block;width:100%;margin-top:6px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#14161c;color:var(--ink);font:16px Inter,sans-serif}
+#edset label{display:block;font-size:15px}
+.card[data-href]{display:block}
+</style>
+
+<style>
+.ctabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-10px 0 22px;position:relative;z-index:27}
+.ctabs button{background:#11151a;color:#b9c3cf;border-color:#262b37;position:relative;overflow:hidden}
+.ctabs button[aria-selected=true]{color:#04140d;background:linear-gradient(90deg,#3fd0ea,#2fe39a);border-color:transparent}
+.ctabs button i{position:absolute;left:0;bottom:0;height:3px;background:#04140d55;width:0}
+.ctabs button[aria-selected=true] i{animation:prog var(--dur,7s) linear forwards}.paused .ctabs button i{animation-play-state:paused}
+@keyframes prog{to{width:100%}}
+@media(max-width:480px){.ctabs{gap:6px;padding:0 8px}.ctabs button{padding:0 10px;font-size:13px}}
+.cname{display:none;position:absolute;top:-4px;left:50%;transform:translateX(-50%);z-index:3;font:700 13px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#9aa1b2;pointer-events:none}
+.cmp .lay svg{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s}
+.cmp.out .lay svg{transform:translateX(-14%) scale(.94);opacity:0;filter:blur(6px)}
+.cmp.in .lay svg{transform:translateX(14%) scale(.94);opacity:0;filter:blur(6px);transition:none}
+.ba ul{transition:opacity .5s}.cmp.out~.br ul,.ba.fade ul{opacity:0}
+.psbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:44px;padding:clamp(20px,3vw,36px);border-radius:22px;background:radial-gradient(ellipse at 85% 50%,#0f2f5a 0%,#0b1526 45%,#0b0d12 80%);border:1px solid #1e3a66;box-shadow:0 0 60px #2f6bff22 inset}
+.psbox h3{font-size:clamp(28px,3.6vw,44px);margin:8px 0 10px;color:#fff}.psbox p{color:#b9c3cf;margin:0 0 18px}
+.pstag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:6px;background:#2f6bff;color:#fff}
+.psl{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.psl li{background:#0d1a2e;border:1px solid #1e3a66;border-radius:12px;padding:12px 14px}.psl b{display:block;color:#7fb2ff}.psl span{color:#b9c3cf;font-size:14px}
+.psph{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:end}.psph img{width:100%;display:block;border-radius:16px;box-shadow:0 20px 40px #000a,0 0 0 1px #1e3a66}.psph img:first-child{aspect-ratio:3/4;object-fit:cover}.psph img:last-child{aspect-ratio:480/305;object-fit:cover}
+.psart svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 30px #000c) drop-shadow(0 0 40px #2f6bff44)}
+@media(max-width:860px){.psbox{grid-template-columns:minmax(0,1fr)}.psart{order:-1}}
+.rsub{font:600 15px Inter,sans-serif;color:#9aa1b2;margin:18px 0 10px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rc{position:relative;margin:0;background:#0d1117;border:1px solid #262b37;border-radius:14px;overflow:hidden;transition:transform .25s,border-color .25s}
+.rc:hover{transform:translateY(-3px);border-color:#2fe39a88}
+.rc img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#081018}
+.rc figcaption{padding:8px 10px;font:600 14px Inter,sans-serif;text-align:center;color:#e9ebf0}
+.rc .gx{top:6px;right:6px}
+.rc .ph0{aspect-ratio:4/3;display:grid;place-items:center;color:#5b6170;background:#081018}
+</style>
+
+<style>
+/* botones elegantes: sin recuadro marcado, brillo suave */
+.btn{border:1px solid rgba(255,255,255,.06)!important;background:rgba(255,255,255,.045);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.25);transition:transform .2s,box-shadow .25s,background .25s,filter .25s;color:#e9ebf0}
+.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 26px rgba(0,0,0,.35)}
+.btn.red,.ctabs button[aria-selected=true],.ttabs button[aria-selected=true],.filt button[aria-pressed=true]{background:linear-gradient(135deg,#3fd0ea,#2fe39a)!important;color:#04140d!important;border-color:transparent!important;box-shadow:0 6px 22px rgba(47,227,154,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.red:hover{box-shadow:0 10px 30px rgba(47,227,154,.5),inset 0 1px 0 rgba(255,255,255,.4);filter:brightness(1.05)}
+.btn.wa,.wa{background:linear-gradient(135deg,#25d366,#128c4a)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 6px 22px rgba(37,211,102,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.wa:hover{box-shadow:0 10px 30px rgba(37,211,102,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.xdel{background:rgba(255,90,110,.08)!important;color:#ff9aa5!important;box-shadow:none}
+.addb{background:rgba(47,227,154,.06)!important;color:#2fe39a!important;box-shadow:none}
+.acts input{border-color:rgba(255,255,255,.06)!important;background:rgba(255,255,255,.045)!important}
+.me{border-color:rgba(255,255,255,.06)!important}
+@media(max-width:700px){.edbar{right:50%!important;transform:translateX(50%)!important}}
+.edbar{left:auto!important;right:16px;transform:none!important;border:1px solid rgba(255,255,255,.06)!important;background:rgba(11,13,18,.72)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.editing [contenteditable=true]{outline:1px dashed transparent!important;transition:outline-color .2s,background .2s}
+.editing [contenteditable=true]:hover{outline-color:rgba(47,227,154,.45)!important}
+.editing [contenteditable=true]:focus{outline:1px solid rgba(63,208,234,.6)!important;background:rgba(63,208,234,.06)}
+.serv div,.areas div,.proc div,.plist li,.psl li,.rc,.card,.dl,.callbar,.vid,.ph,.pn a,.chips span,.req li{border-color:rgba(255,255,255,.05)!important}
+.hint{border-color:rgba(255,255,255,.06)!important;background:rgba(255,255,255,.03)}
+.knob{box-shadow:0 0 0 6px rgba(47,227,154,.18),0 6px 20px rgba(0,0,0,.4)!important}
+</style>
+<style>.ph img.sub{object-fit:contain;padding:16px 16px 44px;opacity:.32;filter:saturate(.7) drop-shadow(0 10px 18px #000);transition:opacity .35s,transform .35s}.ph:hover img.sub{opacity:.55;transform:scale(1.04)}.ph .sub~.phi{display:none}.ph .svgsub{position:absolute;inset:0;display:grid;place-items:center;padding:18px 18px 52px;opacity:.38;transition:opacity .35s,transform .35s}.ph:hover .svgsub{opacity:.6;transform:scale(1.04)}.svgsub svg{width:100%;height:auto}.ph{background:radial-gradient(ellipse at 50% 40%,#16222e,#0b0f14 70%)!important}</style>
+<style>@media(min-width:1181px){nav.main{gap:0;justify-content:space-between}.it>a,.it>button{padding:10px 6px;font-size:13px;gap:3px}.hl{font-size:10px;padding:2px 5px}}.badge.b2{left:auto;right:10px;background:#2fe39a;color:#04140d}.editing .gx~.badge.b2,.ph:has(.gx) .badge.b2{top:44px}</style>
+<style>.pscut{position:relative;aspect-ratio:1/1;max-width:520px;margin:0 auto}.pscut img{position:absolute;filter:drop-shadow(0 24px 24px #000c) drop-shadow(0 0 30px #2f6bff40)}.pscut .c5{height:92%;left:8%;bottom:4%}.pscut .c4{width:66%;right:0;bottom:2%}.pscut .glow{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,#2f6bff55,transparent 65%);filter:blur(10px)}.pscut .floor{position:absolute;left:4%;right:4%;bottom:0;height:8%;border-radius:50%;background:radial-gradient(ellipse,#7fb2ff55,transparent 70%)}</style>
+<div id="toast" role="status"></div>
+
+<script type="application/json" id="sd">{}</script>
+<script data-own>
+{
+const SNAP=document.documentElement.cloneNode(true);
+const SD=(()=>{try{return JSON.parse(document.getElementById("sd").textContent)||{}}catch(e){return {}}})();
+let EDIT=false;
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+const SKIP='script,style,svg,canvas,input,textarea,select,#ogrid,#otabs,#cd,#plist,#cards,#gal,#list,#sobremesa,#portatiles,#probs,#ttabs,#cOff,#cOn,#rain,#toast,.edbar,#edset,#baL,#baR,#ctabs,#cname,#psart';
+const ED=[];(()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.closest(SKIP))continue;if([...n.childNodes].some(c=>c.nodeType===3&&c.textContent.trim())&&!ED.some(p=>p.contains(n)))ED.push(n)}})();
+const clean=h=>{const t=document.createElement('template');t.innerHTML=String(h);t.content.querySelectorAll('script,style,iframe,object,embed,link,meta').forEach(x=>x.remove());t.content.querySelectorAll('*').forEach(el=>[...el.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))el.removeAttribute(a.name)}));return t.innerHTML};
+const hsh=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
+const KEYS=(()=>{const seen={};return ED.map(e=>{const b=e.tagName+hsh(e.textContent.trim());seen[b]=(seen[b]||0)+1;return b+'.'+seen[b]})})();
+SD.t=SD.t||{};KEYS.forEach((k,i)=>{if(k in SD.t)ED[i].innerHTML=clean(SD.t[k])});
+const okURL=u=>typeof u==='string'&&/^(\/_blob\/|https:\/\/)/.test(u);
+if(okURL(SD.hero))document.querySelectorAll('.scr img').forEach(i=>i.src=SD.hero);
+if(okURL(SD.icon))document.querySelectorAll('img[src="icon.png"]').forEach(i=>i.src=SD.icon);
+const WA=()=>'https://wa.me/34'+(SD.phone||'695418465');
+const applyLinks=()=>{document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>a.href=WA());if(okURL(SD.gh))document.querySelectorAll('a[href^="https://github.com/"]').forEach(a=>a.href=SD.gh)};applyLinks();
+
+const cv=document.getElementById('rain'),cx=cv.getContext('2d');let cols=[],fs=16;
+const sz=()=>{cv.width=innerWidth;cv.height=innerHeight;cols=Array(Math.ceil(cv.width/fs)).fill(0).map(()=>Math.random()*-60)};sz();addEventListener('resize',sz);
+const ch='アイウエオカキクケコサシスセソ0123456789ABCDEF<>/{}=#$%';
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick=()=>{cx.fillStyle='rgba(5,8,10,.12)';cx.fillRect(0,0,cv.width,cv.height);cx.font=fs+'px JetBrains Mono, monospace';cols.forEach((y,i)=>{cx.fillStyle=Math.random()<.08?'#c8fff0':(i%3?'#2fe39a':'#3fd0ea');cx.fillText(ch[Math.random()*ch.length|0],i*fs,y*fs);cols[i]=y*fs>cv.height&&Math.random()>.975?0:y+1})};
+if(!still)setInterval(tick,60);else for(let k=0;k<80;k++)tick();
+
+
+const consoleSVG=(id,on)=>{
+ const L=on?['#3a3e46','#1e2025','#0e0f12']:['#4a4e56','#33363c','#202226'];
+ const R=L;const AL=on?'#27b4f0':'#3a3d44',AR=on?'#ff3c4a':'#3a3d44';
+ const btn=(x,y,r)=>`<circle cx="${x}" cy="${y+2}" r="${r}" fill="#000" opacity=".45"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}b)"/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.35}" fill="#fff" opacity=".12"/>`;
+ const stick=(x,y,ac)=>`<circle cx="${x}" cy="${y}" r="40" fill="${ac||'#0a0b0d'}" opacity=".9"/><circle cx="${x}" cy="${y}" r="37" fill="#0a0b0d"/><circle cx="${x}" cy="${y+3}" r="31" fill="#000" opacity=".5"/><circle cx="${x}" cy="${y}" r="30" fill="url(#${id}s)"/><circle cx="${x}" cy="${y}" r="22" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2"/><ellipse cx="${x-8}" cy="${y-10}" rx="12" ry="7" fill="#fff" opacity=".1"/>`;
+ const scr=on?`<image href="${okURL(SD.hero)?SD.hero:'hero.jpg'}" x="200" y="47" width="600" height="338" preserveAspectRatio="xMidYMid meet"/>`:`<text x="500" y="300" text-anchor="middle" fill="#3b3f47" font-family="Inter,sans-serif" font-size="22">⏻ No enciende</text>`;
+ return `<svg viewBox="0 0 1000 430" aria-hidden="true"><defs>
+ <linearGradient id="${id}L" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${L[0]}"/><stop offset=".45" stop-color="${L[1]}"/><stop offset="1" stop-color="${L[2]}"/></linearGradient>
+ <linearGradient id="${id}R" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${R[0]}"/><stop offset=".45" stop-color="${R[1]}"/><stop offset="1" stop-color="${R[2]}"/></linearGradient>
+ <linearGradient id="${id}B" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2e34"/><stop offset=".08" stop-color="#16181c"/><stop offset="1" stop-color="#0d0e11"/></linearGradient>
+ <radialGradient id="${id}s" cx=".4" cy=".35"><stop offset="0" stop-color="#3a3d44"/><stop offset="1" stop-color="#141518"/></radialGradient>
+ <radialGradient id="${id}b" cx=".4" cy=".35"><stop offset="0" stop-color="#2c2f35"/><stop offset="1" stop-color="#0e0f12"/></radialGradient>
+ <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".38" stop-color="#fff" stop-opacity=".02"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="${id}e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".12" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <filter id="${id}gw" x="-200%" y="-10%" width="500%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
+ <clipPath id="${id}c"><rect x="196" y="44" width="608" height="344" rx="10"/></clipPath></defs>
+ <ellipse cx="500" cy="420" rx="460" ry="12" fill="#000" opacity=".6"/>
+ <path d="M150 10H96C42 10 8 52 8 108V322C8 378 42 420 96 420H150Z" fill="url(#${id}L)"/>
+ <path d="M150 10H96C42 10 8 52 8 108V322C8 378 42 420 96 420H150Z" fill="url(#${id}e)"/>
+ <path d="M850 10H904C958 10 992 52 992 108V322C992 378 958 420 904 420H850Z" fill="url(#${id}R)"/>
+ <path d="M850 10H904C958 10 992 52 992 108V322C992 378 958 420 904 420H850Z" fill="url(#${id}e)"/>
+ <rect x="138" y="30" width="8" height="370" rx="3" fill="${AL}"/><rect x="854" y="30" width="8" height="370" rx="3" fill="${AR}"/>${on?`<rect x="136" y="30" width="12" height="370" rx="4" fill="${AL}" opacity=".5" filter="url(#${id}gw)"/><rect x="852" y="30" width="12" height="370" rx="4" fill="${AR}" opacity=".5" filter="url(#${id}gw)"/>`:''}
+ <rect x="146" y="10" width="708" height="410" rx="6" fill="url(#${id}B)"/>
+ <rect x="146" y="10" width="708" height="3" fill="#fff" opacity=".12"/>
+ <rect x="146" y="10" width="5" height="410" fill="#000" opacity=".55"/><rect x="849" y="10" width="5" height="410" fill="#000" opacity=".55"/>
+ <rect x="190" y="38" width="620" height="356" rx="14" fill="#050608"/>
+ <rect x="196" y="44" width="608" height="344" rx="10" fill="${on?'#000':'#07080a'}"/>
+ <g clip-path="url(#${id}c)">${scr}<rect x="196" y="44" width="608" height="344" fill="url(#${id}g)"/></g>
+ <g fill="#000" opacity=".5">${[0,1,2,3,4,5].map(i=>`<rect x="${470+i*11}" y="17" width="6" height="2" rx="1"/>`).join('')}</g>
+ <rect x="112" y="40" width="18" height="5" rx="2" fill="#0e0f12"/>
+ ${stick(76,110,AL)}
+ ${btn(76,212,15)}${btn(48,240,15)}${btn(104,240,15)}${btn(76,268,15)}
+ <rect x="92" y="318" width="20" height="20" rx="4" fill="url(#${id}b)"/><circle cx="102" cy="328" r="6" fill="#000" opacity=".4"/>
+ <path d="M880 37h18M889 28v18" stroke="#0e0f12" stroke-width="5" stroke-linecap="round"/>
+ ${btn(924,84,15)}${btn(896,112,15)}${btn(952,112,15)}${btn(924,140,15)}
+ ${stick(924,250,AR)}
+ <circle cx="948" cy="328" r="9" fill="url(#${id}b)"/><text x="948" y="332" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#9aa1b2">C</text>
+ <circle cx="898" cy="328" r="13" fill="#9aa1b2"/><circle cx="898" cy="328" r="10" fill="url(#${id}b)"/><path d="M892 329l6-5 6 5v5h-12z" fill="#9aa1b2" opacity=".8"/>
+ ${on?'<circle cx="500" cy="405" r="2.5" fill="#2fe39a"/>':''}
+ </svg>`};
+const IMG=()=>okURL(SD.hero)?SD.hero:'hero.jpg';
+const tv=(id,on,txt)=>`<rect x="255" y="6" width="490" height="262" rx="10" fill="#0b0c0f"/><rect x="255" y="6" width="490" height="3" fill="#fff" opacity=".08"/><rect x="266" y="16" width="468" height="242" rx="4" fill="#030405"/>${on?`<image href="${IMG()}" x="266" y="16" width="468" height="242" preserveAspectRatio="xMidYMid meet"/>`:`<text x="500" y="145" text-anchor="middle" fill="#3b3f47" font-family="Inter,sans-serif" font-size="20">${txt}</text>`}<polygon points="266,16 520,16 380,258 266,258" fill="#fff" opacity=".04"/><rect x="470" y="268" width="60" height="10" fill="#0b0c0f"/>`;
+const ctrlPath='M-150-40C-150-62-128-74-104-74H-58C-52-80-46-82-40-82H40C46-82 52-80 58-74H104C128-74 150-62 150-40 152-10 160 40 168 78 176 112 158 130 136 126 118 123 106 104 96 84 88 68 78 58 62 56H-62C-78 58-88 68-96 84-106 104-118 123-136 126-158 130-176 112-168 78-160 40-152-10-150-40Z';
+const dpad=(cx,cy,fill,stroke)=>[0,90,180,270].map(r=>`<path transform="translate(${cx} ${cy}) rotate(${r})" d="M-8-31H8V-12L0-4-8-12Z" fill="${fill}" ${stroke?`stroke="${stroke}" stroke-width="1.6"`:''} stroke-linejoin="round"/>`).join('');
+const stk=(x,y,id)=>`<circle cx="${x}" cy="${y}" r="29" fill="#000" opacity=".45"/><circle cx="${x}" cy="${y-1}" r="27" fill="#0a0b0d"/><circle cx="${x}" cy="${y-2}" r="22" fill="url(#${id}st)"/><circle cx="${x}" cy="${y-2}" r="22" fill="none" stroke="#2c2f36" stroke-width="3" stroke-dasharray="2 3"/><circle cx="${x}" cy="${y-2}" r="13" fill="#15171b"/><ellipse cx="${x-6}" cy="${y-10}" rx="8" ry="4" fill="#fff" opacity=".1"/>`;
+const ctrl=(id,x,y,on,sc,ds)=>{const lb=on?(ds?'#4f8dff':'#3fa9ff'):'#2a2d33';
+ const body=ds?(on?`url(#${id}cw)`:`url(#${id}cwo)`):`url(#${id}cb)`;
+ const core=ds?'#111216':'#0f1013',fb=ds?'none':`url(#${id}fb)`;
+ const sym=ds?[on?'#9aa1ad':'#5d626b',on?'#9aa1ad':'#5d626b',on?'#9aa1ad':'#5d626b',on?'#9aa1ad':'#5d626b']:(on?['#3ccf9a','#ff4d5e','#6fb4ff','#ff8fd6']:['#4a4e56','#4a4e56','#4a4e56','#4a4e56']);
+ return `<g transform="translate(${x} ${y}) scale(${sc} ${sc*.84})">
+ <ellipse cx="0" cy="140" rx="170" ry="16" fill="#000" opacity=".55"/>
+ <path d="${ctrlPath}" transform="translate(0 14)" fill="${ds?(on?'#aeb4bd':'#4b5058'):'#060708'}"/>
+ <path d="M-138-72Q-132-88-108-88H-66L-62-74H-140Z" fill="${ds?'#1d1f24':'#2a2d33'}"/><path d="M138-72Q132-88 108-88H66L62-74H140Z" fill="${ds?'#1d1f24':'#2a2d33'}"/><path d="M-130-84Q-120-88-108-88H-70" fill="none" stroke="#fff" stroke-opacity=".15"/><path d="M130-84Q120-88 108-88H70" fill="none" stroke="#fff" stroke-opacity=".15"/>
+ <path d="${ctrlPath}" fill="${body}"/>
+ ${ds?`<path d="M-64-82H64L70 20Q74 52 52 62Q30 70 0 70Q-30 70-52 62-74 52-70 20Z" fill="${core}"/>`:''}
+ <path d="M-150-40C-150-62-128-74-104-74H-58C-52-80-46-82-40-82H40C46-82 52-80 58-74H104C128-74 150-62 150-40" fill="none" stroke="#fff" stroke-opacity="${ds?.8:.16}" stroke-width="2"/>
+ <path d="M-44-80H44V-30Q44-12 26-12H-26Q-44-12-44-30Z" fill="${ds?body:'#0c0d10'}"/><path d="M-44-80H44V-30Q44-12 26-12H-26Q-44-12-44-30Z" fill="url(#${id}tp)"/>
+ ${ds?`<path d="M-50-80V-20M50-80V-20" stroke="${lb}" stroke-width="3.5" stroke-linecap="round"/>${on?`<path d="M-50-80V-20M50-80V-20" stroke="${lb}" stroke-width="10" opacity=".55" filter="url(#${id}gl)"/>`:''}`:`<rect x="-40" y="-88" width="80" height="6" rx="3" fill="${lb}"/>${on?`<rect x="-44" y="-92" width="88" height="14" rx="6" fill="${lb}" opacity=".55" filter="url(#${id}gl)"/>`:''}`}
+ <rect x="-66" y="-76" width="9" height="17" rx="4" transform="rotate(-12 -61 -67)" fill="${ds?'#2b2e34':'#16171b'}"/><rect x="57" y="-76" width="9" height="17" rx="4" transform="rotate(12 61 -67)" fill="${ds?'#2b2e34':'#16171b'}"/>
+ <circle cx="-104" cy="-24" r="36" fill="#000" opacity="${ds?.06:.22}"/><circle cx="104" cy="-24" r="40" fill="#000" opacity="${ds?.06:.22}"/>
+ ${dpad(-104,-24,ds?'none':'#2a2d34',ds?sym[0]:null)}
+ ${[[0,-22],[22,0],[0,22],[-22,0]].map(([dx,dy])=>ds?`<circle cx="${104+dx}" cy="${-24+dy}" r="12" fill="none" stroke="${sym[0]}" stroke-width="1.6"/>`:`<circle cx="${104+dx}" cy="${-24+dy+1.5}" r="12.5" fill="#000" opacity=".5"/><circle cx="${104+dx}" cy="${-24+dy}" r="12" fill="url(#${id}fb)"/>`).join('')}
+ <path d="M104-52l5.5 9h-11z" fill="none" stroke="${sym[0]}" stroke-width="1.7" stroke-linejoin="round"/><circle cx="126" cy="-24" r="5" fill="none" stroke="${sym[1]}" stroke-width="1.7"/><path d="M100-6l8 8M108-6l-8 8" stroke="${sym[2]}" stroke-width="1.7"/><rect x="78" y="-28" width="8" height="8" fill="none" stroke="${sym[3]}" stroke-width="1.7"/>
+ ${ds?'':`<g fill="#000" opacity=".6">${[-12,-6,0,6,12].map(dx=>[-2,3].map(dy=>`<circle cx="${dx}" cy="${4+dy}" r="1.3"/>`).join('')).join('')}</g>`}
+ ${stk(-46,38,id)}${stk(46,38,id)}
+ <circle cx="0" cy="34" r="8" fill="${ds?'#2b2e34':'#121317'}"/><circle cx="0" cy="34" r="8" fill="none" stroke="#fff" stroke-opacity=".08"/>
+ ${ds?`<rect x="-9" y="47" width="18" height="4" rx="2" fill="${on?'#ff9a3c':'#2b2e34'}"/>`:''}</g>`};
+const ds4=(id,x,y,on,sc=1)=>{const lb=on?'#3fa9ff':'#262930',sy=on?['#3fd6a0','#ff5a6a','#7ab8ff','#ff94d8']:['#4a4e56','#4a4e56','#4a4e56','#4a4e56'];
+ const stick=(cx,cy)=>`<circle cx="${cx}" cy="${cy+6}" r="50" fill="#000" opacity=".45"/><circle cx="${cx}" cy="${cy}" r="48" fill="url(#${id}d1)"/><circle cx="${cx}" cy="${cy-4}" r="38" fill="#0c0d10"/><circle cx="${cx}" cy="${cy-6}" r="34" fill="url(#${id}d2)"/><circle cx="${cx}" cy="${cy-6}" r="34" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3" stroke-dasharray="2 3"/><circle cx="${cx}" cy="${cy-6}" r="22" fill="#2a2d33"/><ellipse cx="${cx-8}" cy="${cy-16}" rx="12" ry="6" fill="#fff" opacity=".12"/>`;
+ const fb=(cx,cy)=>`<circle cx="${cx}" cy="${cy+3}" r="20" fill="#000" opacity=".5"/><circle cx="${cx}" cy="${cy}" r="19" fill="url(#${id}d3)"/><ellipse cx="${cx-5}" cy="${cy-7}" rx="8" ry="4" fill="#fff" opacity=".14"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${sc}) translate(-320 -240)">
+ <ellipse cx="320" cy="440" rx="290" ry="18" fill="#000" opacity=".5"/>
+ <path d="M240 55H215C200 46 182 40 160 42C120 46 95 74 92 110C80 180 62 290 52 375C46 425 104 446 136 418C158 398 172 350 188 300C198 270 214 256 240 252C290 248 350 248 400 252C426 256 442 270 452 300C468 350 482 398 504 418C536 446 594 425 588 375C578 290 560 180 548 110C545 74 520 46 480 42C458 40 440 46 425 55H400Z" fill="url(#${id}d0)"/>
+ <path d="M160 44C120 48 98 76 94 110M480 44C520 48 542 76 546 110" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+ <path d="M70 300C64 340 58 380 62 400M570 300C576 340 582 380 578 400" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="6"/>
+ <circle cx="155" cy="125" r="66" fill="#000" opacity=".28"/><circle cx="485" cy="125" r="66" fill="#000" opacity=".28"/>
+ <path d="M246 58H434L428 146Q426 152 418 152H262Q254 152 252 146Z" fill="#0d0e11"/><path d="M246 58H434L432 90Q340 70 248 96Z" fill="#fff" opacity=".05"/>
+ <rect x="262" y="58" width="156" height="5" rx="2.5" fill="${lb}"/>${on?`<rect x="258" y="54" width="164" height="13" rx="6" fill="${lb}" opacity=".55" filter="url(#${id}gl)"/>`:''}
+ <rect x="219" y="64" width="11" height="22" rx="5" fill="#2a2d33"/><rect x="410" y="64" width="11" height="22" rx="5" fill="#2a2d33"/>
+ ${[0,90,180,270].map(r=>`<path transform="translate(155 125) rotate(${r})" d="M-13-50H13V-20L0-8-13-20Z" fill="#33363d" stroke="#111" stroke-width="1"/>`).join('')}
+ ${fb(485,84)}${fb(526,125)}${fb(485,166)}${fb(444,125)}
+ <path d="M485 75l8 13h-16z" fill="none" stroke="${sy[0]}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="526" cy="125" r="7" fill="none" stroke="${sy[1]}" stroke-width="2.4"/><path d="M479 160l12 12M491 160l-12 12" stroke="${sy[2]}" stroke-width="2.4"/><rect x="438" y="119" width="12" height="12" fill="none" stroke="${sy[3]}" stroke-width="2.4"/>
+ <g fill="#000" opacity=".7">${[-16,-8,0,8,16].map(dx=>[0,7].map(dy=>`<circle cx="${320+dx}" cy="${168+dy}" r="2"/>`).join('')).join('')}</g>
+ ${stick(238,200)}${stick(402,200)}
+ <circle cx="320" cy="212" r="14" fill="#121317"/><circle cx="320" cy="212" r="14" fill="none" stroke="#fff" stroke-opacity=".1"/>
+ </g>`};
+const dsense=(id,x,y,on,sc=1)=>{const lb=on?'#4f8dff':'#2c3037',W=on?`url(#${id}e0)`:`url(#${id}cwo)`,sym=on?'#8a919d':'#565b63';
+ const stick=(cx,cy)=>`<circle cx="${cx}" cy="${cy+5}" r="40" fill="#000" opacity=".4"/><circle cx="${cx}" cy="${cy}" r="38" fill="#0b0c0e"/><circle cx="${cx}" cy="${cy-3}" r="30" fill="url(#${id}d2)"/><circle cx="${cx}" cy="${cy-3}" r="30" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3" stroke-dasharray="2 3"/><circle cx="${cx}" cy="${cy-3}" r="19" fill="#22252b"/><ellipse cx="${cx-7}" cy="${cy-12}" rx="10" ry="5" fill="#fff" opacity=".12"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${sc}) translate(-292 -230)">
+ <ellipse cx="292" cy="428" rx="270" ry="16" fill="#000" opacity=".45"/>
+ <path d="M185 38H130C100 40 70 62 52 100C34 140 26 200 36 260C46 320 70 370 98 404C116 426 150 426 160 404C176 370 196 320 230 300C250 290 270 288 292 288S334 290 354 300C388 320 408 370 424 404C434 426 468 426 486 404C514 370 538 320 548 260C558 200 550 140 532 100C514 62 484 40 454 38H399Z" fill="${W}"/>
+ <path d="M130 40C100 42 72 64 54 100M454 40C484 42 512 64 530 100" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+ <path d="M176 142H408C452 150 462 192 452 232C444 262 470 330 492 396L466 408C440 344 420 290 384 274H200C164 290 144 344 118 408L92 396C114 330 140 262 132 232C122 192 132 150 176 142Z" fill="url(#${id}e1)"/>
+ <path d="M188 36H396L388 140Q386 146 378 146H206Q198 146 196 140Z" fill="${W}" stroke="#b9bfc8" stroke-width="2"/><path d="M188 36H396L394 70Q292 52 190 74Z" fill="#fff" opacity=".5"/>
+ <path d="M184 42L192 138M400 42L392 138" stroke="${lb}" stroke-width="5" stroke-linecap="round"/>${on?`<path d="M184 42L192 138M400 42L392 138" stroke="${lb}" stroke-width="14" opacity=".5" filter="url(#${id}gl)"/>`:''}
+ <rect x="162" y="52" width="7" height="22" rx="3.5" fill="#c3c8d0"/><rect x="415" y="52" width="7" height="22" rx="3.5" fill="#c3c8d0"/>
+ <g fill="none" stroke="${sym}" stroke-width="2">${[0,90,180,270].map(r=>`<path transform="translate(118 122) rotate(${r})" d="M-11-44H11V-20L0-9-11-20Z" stroke-linejoin="round"/>`).join('')}
+ ${[[466,82],[506,122],[466,162],[426,122]].map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="19"/>`).join('')}
+ <path d="M466 73l8 13h-16z" stroke-linejoin="round"/><circle cx="506" cy="122" r="8"/><path d="M460 156l12 12M472 156l-12 12"/><rect x="420" y="116" width="12" height="12"/></g>
+ <g fill="#000" opacity=".8">${[-14,-7,0,7,14].map(dx=>[0,6].map(dy=>`<circle cx="${292+dx}" cy="${158+dy}" r="1.8"/>`).join('')).join('')}</g>
+ ${stick(207,198)}${stick(377,198)}
+ <circle cx="292" cy="204" r="11" fill="#2a2d33"/><rect x="280" y="228" width="24" height="7" rx="3.5" fill="#2a2d33"/>${on?`<rect x="283" y="230" width="18" height="3" rx="1.5" fill="#ff9a3c" opacity=".8"/>`:''}
+ </g>`};
+const defsG=id=>`<defs><filter id="${id}gl" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+ <linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2f35"/><stop offset="1" stop-color="#15171a"/></linearGradient>
+ <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3e46"/><stop offset=".5" stop-color="#16181c"/><stop offset="1" stop-color="#2a2d33"/></linearGradient>
+ <linearGradient id="${id}cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2d33"/><stop offset="1" stop-color="#0f1013"/></linearGradient>
+ <linearGradient id="${id}tp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="${id}d0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2f35"/><stop offset=".5" stop-color="#17191d"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient><radialGradient id="${id}d1" cx=".5" cy=".3"><stop offset="0" stop-color="#202227"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient><radialGradient id="${id}d2" cx=".4" cy=".3"><stop offset="0" stop-color="#3b3e45"/><stop offset="1" stop-color="#141518"/></radialGradient><radialGradient id="${id}d3" cx=".38" cy=".3"><stop offset="0" stop-color="#3a3d44"/><stop offset=".7" stop-color="#16171b"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient><linearGradient id="${id}e0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef0f4"/><stop offset="1" stop-color="#c9ced6"/></linearGradient><linearGradient id="${id}e1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1f24"/><stop offset="1" stop-color="#0a0b0d"/></linearGradient>
+ <radialGradient id="${id}fb" cx=".35" cy=".3"><stop offset="0" stop-color="#3a3d44"/><stop offset=".6" stop-color="#121317"/><stop offset="1" stop-color="#08090b"/></radialGradient>
+ <radialGradient id="${id}st" cx=".4" cy=".35"><stop offset="0" stop-color="#3a3d44"/><stop offset="1" stop-color="#121316"/></radialGradient>
+ <linearGradient id="${id}cw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dde4"/></linearGradient>
+ <linearGradient id="${id}cwo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d929b"/><stop offset="1" stop-color="#666b74"/></linearGradient>
+ <linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9ced6"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e7ec"/></linearGradient>
+ <linearGradient id="${id}wo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d626b"/><stop offset=".35" stop-color="#8d929b"/><stop offset="1" stop-color="#737881"/></linearGradient></defs>`;
+const stage=(id,on,cx)=>{if(!on)return'';const C=['#ff3d8b','#7b5cff','#3fa9ff','#ffffff','#3fd0ea','#ffb13d','#ff4d5e','#9a6bff','#5b8cff','#ff7ad1'];let st='';for(let i=0;i<34;i++){const c=C[i%C.length],y=384+((i*13)%44),len=260+((i*71)%420),dir=i%2?1:-1,w=1+((i*7)%3);st+=`<rect x="${dir>0?cx:cx-len}" y="${y}" width="${len}" height="${w}" fill="url(#${id}${dir>0?'sr':'sl'}${i%C.length})"/>`}
+ return `<defs><radialGradient id="${id}hal" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6a95ff" stop-opacity=".85"/><stop offset=".4" stop-color="#2a3fd6" stop-opacity=".45"/><stop offset="1" stop-color="#0a0f40" stop-opacity="0"/></radialGradient>${C.map((c,k)=>`<linearGradient id="${id}sr${k}"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient><linearGradient id="${id}sl${k}"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset="1" stop-color="${c}" stop-opacity=".95"/></linearGradient>`).join('')}<filter id="${id}bl"><feGaussianBlur stdDeviation="1.5"/></filter><filter id="${id}bl2"><feGaussianBlur stdDeviation="8"/></filter></defs>
+ <ellipse cx="${cx}" cy="230" rx="300" ry="250" fill="url(#${id}hal)"/>
+ <g filter="url(#${id}bl)">${st}</g>
+ <ellipse cx="${cx}" cy="398" rx="190" ry="14" fill="#9fc0ff" opacity=".6" filter="url(#${id}bl2)"/><ellipse cx="${cx}" cy="398" rx="80" ry="5" fill="#fff" opacity=".9" filter="url(#${id}bl)"/>`};
+const wall=(id,on)=>{let br='';for(let r=0;r<9;r++){const y=r*46;for(let c=-1;c<9;c++){const x=c*130+(r%2?65:0);br+=`<rect x="${x+2}" y="${y+2}" width="126" height="42" rx="3" fill="${on?'#0d1a3a':'#141b18'}" opacity="${.5+((r*7+c*3)%5)/12}"/>`}}
+ return `<rect x="-40" y="-10" width="1080" height="450" fill="${on?'#070d22':'#0b100e'}"/><g opacity=".75">${br}</g>
+ <path d="M-40 26H1040" stroke="${on?'#1c2a52':'#2a332e'}" stroke-width="9"/><path d="M-40 22H1040" stroke="#fff" stroke-opacity=".06" stroke-width="2"/>
+ <rect x="-40" y="380" width="1080" height="60" fill="${on?'#050916':'#070a09'}"/>
+ <rect x="-40" y="-10" width="1080" height="450" fill="url(#${id}vig)"/>`};
+const bars=(id,x0,x1)=>{let b='';const n=Math.round((x1-x0)/34);for(let i=0;i<=n;i++){const x=x0+i*(x1-x0)/n;b+=`<rect x="${x-4}" y="10" width="8" height="390" rx="3" fill="url(#${id}bar)"/>`}
+ return `<g>${b}<rect x="${x0-10}" y="10" width="${x1-x0+20}" height="12" rx="3" fill="url(#${id}barh)"/><rect x="${x0-10}" y="150" width="${x1-x0+20}" height="10" rx="3" fill="url(#${id}barh)"/><rect x="${x0-10}" y="388" width="${x1-x0+20}" height="12" rx="3" fill="url(#${id}barh)"/><rect x="${x1-26}" y="200" width="22" height="34" rx="3" fill="#3a2a1c"/><circle cx="${x1-15}" cy="222" r="4" fill="#120c07"/></g>`};
+const door=(id,x1)=>{let b='';for(let i=0;i<=4;i++){const t=i/4;b+=`<polygon points="${x1+t*70-3.5},${10-t*14} ${x1+t*70+3.5},${10-t*14} ${x1+t*70+3.5},${400+t*20} ${x1+t*70-3.5},${400+t*20}" fill="url(#${id}bar)"/>`}
+ return `<path d="M${x1-30} 10H${x1}V400H${x1-30}Z" fill="#9fc0ff" opacity=".08"/><polygon points="${x1-24},10 ${x1+260},-10 ${x1+260},440 ${x1-24},400" fill="url(#${id}beam)"/>
+ <g opacity=".95">${b}<polygon points="${x1},8 ${x1+70},-6 ${x1+70},3 ${x1},17" fill="#4a3421"/><polygon points="${x1},146 ${x1+70},140 ${x1+70},149 ${x1},155" fill="#4a3421"/><polygon points="${x1},394 ${x1+70},414 ${x1+70},423 ${x1},403" fill="#4a3421"/></g>`};
+const cellDefs=id=>`<defs><linearGradient id="${id}bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a120b"/><stop offset=".45" stop-color="#6a4a2e"/><stop offset="1" stop-color="#1f150c"/></linearGradient><linearGradient id="${id}barh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3f27"/><stop offset="1" stop-color="#1c130b"/></linearGradient><radialGradient id="${id}vig" cx=".45" cy=".5" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient><linearGradient id="${id}beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fc0ff" stop-opacity=".35"/><stop offset="1" stop-color="#9fc0ff" stop-opacity="0"/></linearGradient></defs>`;
+const ps4SVG=(id,on)=>{const lc=on?'#3fa9ff':'#25282d';return `<svg viewBox="0 0 1000 430" aria-hidden="true">${defsG(id)}<defs><linearGradient id="${id}sd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c2f35"/><stop offset=".55" stop-color="#17191d"/><stop offset="1" stop-color="#0e0f12"/></linearGradient></defs>
+ ${stage(id,on,240)}<g transform="translate(170 0)">${tv(id,on,'⏻ No arranca')}</g>
+ <ellipse cx="240" cy="402" rx="170" ry="12" fill="#000" opacity=".6"/>
+ <path d="M104 392L330 384L352 396L96 404Z" fill="#0b0c0e"/>
+ <path d="M120 72Q120 62 130 62L152 60V388L130 390Q120 390 120 380Z" fill="#0d0e10"/>
+ <path d="M136 64V388" stroke="#000" stroke-width="2"/><path d="M128 66V386" stroke="#fff" stroke-opacity=".06"/>
+ <path d="M152 60L318 52Q330 52 330 64V374Q330 384 318 384L152 388Z" fill="url(#${id}sd)"/>
+ <path d="M152 60L318 52Q330 52 330 64" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.5"/>
+ <path d="M166 62V386" stroke="#000" stroke-opacity=".35" stroke-width="2"/><path d="M168 62V386" stroke="#fff" stroke-opacity=".05"/>
+ <path d="M152 60L318 52 330 64 330 150 152 210Z" fill="#fff" opacity=".035"/>
+ <rect x="128" y="82" width="4" height="10" rx="2" fill="${on?lc:'#1c1e22'}"/>${on?`<rect x="124" y="78" width="12" height="18" rx="5" fill="${lc}" opacity=".6" filter="url(#${id}gl)"/>`:''}
+ ${ds4(id,360,336,on,.36)}</svg>`};
+const ps5SVG=(id,on)=>{const lc=on?'#4f8dff':'#2a2d33',w=on?`url(#${id}w4)`:`url(#${id}wo)`;return `<svg viewBox="0 0 1000 430" aria-hidden="true">${defsG(id)}<defs><linearGradient id="${id}w4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef0f4"/><stop offset="1" stop-color="#cdd2da"/></linearGradient><linearGradient id="${id}k" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#08090b"/><stop offset=".6" stop-color="#1d2026"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient></defs>
+ ${stage(id,on,290)}<g transform="translate(180 0)">${tv(id,on,'⏻ No arranca')}</g>
+ <ellipse cx="300" cy="404" rx="150" ry="11" fill="#000" opacity=".6"/>
+ <ellipse cx="300" cy="396" rx="92" ry="9" fill="${on?'#c9ced6':'#5d626b'}"/><ellipse cx="300" cy="393" rx="88" ry="7" fill="${on?'#e9ecf1':'#6f747d'}"/>
+ <path d="M346 34C370 32 390 52 388 96L384 360C384 382 372 392 356 392H344Z" fill="url(#${id}k)"/>
+ <path d="M352 40C372 42 384 62 382 100L378 360" fill="none" stroke="${lc}" stroke-width="2.5"/>${on?`<path d="M352 40C372 42 384 62 382 100L378 360" fill="none" stroke="${lc}" stroke-width="9" opacity=".5" filter="url(#${id}gl)"/>`:''}
+ <rect x="364" y="250" width="5" height="12" rx="2" fill="#000"/><rect x="364" y="270" width="5" height="12" rx="2" fill="#000"/><rect x="366" y="300" width="3" height="70" rx="1.5" fill="#000"/>
+ <path d="M222 74Q222 50 244 48L332 36Q350 34 350 54V372Q350 388 334 388L236 392Q220 392 220 376Z" fill="${w}"/>
+ <path d="M236 50L332 37Q348 36 349 50" fill="none" stroke="#fff" stroke-width="2"/>
+ <path d="M220 268L350 246V254L220 277Z" fill="#0b0c0e"/>
+ <path d="M226 80Q226 60 246 58" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="3"/>
+ <path d="M350 54V372" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ ${dsense(id,145,336,on,.36)}</svg>`};
+const photoSVG=(src,ar)=>(id,on)=>{const W=1000,H=430,h=H,w=Math.min(W,h*ar),x=(W-w)/2;return `<svg viewBox="0 0 1000 430" aria-hidden="true"><defs>
+ <filter id="${id}bg" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="22"/>${on?'<feColorMatrix type="matrix" values=".55 0 0 0 0  0 .6 0 0 0.02  0 0 .85 0 .08  0 0 0 1 0"/>':'<feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".25"/><feFuncG type="linear" slope=".25"/><feFuncB type="linear" slope=".25"/></feComponentTransfer>'}</filter>
+ <filter id="${id}fx">${on?'<feColorMatrix type="saturate" values="1.15"/><feComponentTransfer><feFuncR type="linear" slope="1.02"/><feFuncG type="linear" slope="1.04"/><feFuncB type="linear" slope="1.12" intercept=".02"/></feComponentTransfer>':'<feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".42"/><feFuncG type="linear" slope=".42"/><feFuncB type="linear" slope=".45"/></feComponentTransfer>'}</filter>
+ <linearGradient id="${id}fd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="${id}mk"><rect x="${x}" y="0" width="${w}" height="${h}" fill="url(#${id}fd)"/></mask>
+ <radialGradient id="${id}hl" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#4f8dff" stop-opacity="${on?.28:0}"/><stop offset="1" stop-color="#4f8dff" stop-opacity="0"/></radialGradient>
+ <clipPath id="${id}cl"><rect x="0" y="0" width="1000" height="430" rx="18"/></clipPath></defs>
+ <g clip-path="url(#${id}cl)"><image href="${src}" x="-60" y="-60" width="1120" height="550" preserveAspectRatio="xMidYMid slice" filter="url(#${id}bg)"/><rect width="1000" height="430" fill="${on?'#040a26':'#000'}" opacity="${on?.62:.72}"/>
+ <image href="${src}" x="${x}" y="0" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" filter="url(#${id}fx)" mask="url(#${id}mk)"/>
+ <rect width="1000" height="430" fill="url(#${id}hl)"/>${on?'':`<text x="28" y="408" text-anchor="start" fill="#9aa1b2" font-family="Inter,sans-serif" font-size="16" letter-spacing="2">APAGADA · SIN MAGIA</text>`}${on?`<text x="972" y="408" text-anchor="end" fill="#cfe0ff" font-family="Inter,sans-serif" font-size="16" letter-spacing="2">LISTA · CON MAGIA</text>`:''}</g>
+ <rect x="1" y="1" width="998" height="428" rx="18" fill="none" stroke="${on?'#4f8dff':'#2a2d33'}" stroke-opacity="${on?.6:.6}" stroke-width="2"/></svg>`};
+const cutSVG=(src,cx,cy,cw,ch,tvx)=>(id,on)=>`<svg viewBox="0 0 1000 430" aria-hidden="true">${defsG(id)}<defs><filter id="${id}off"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".42"/><feFuncG type="linear" slope=".42"/><feFuncB type="linear" slope=".46"/></feComponentTransfer></filter><filter id="${id}on" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#4f8dff" flood-opacity=".45"/></filter></defs>
+ ${stage(id,on,cx+cw/2)}<g transform="translate(${tvx} 0)">${tv(id,on,'⏻ No arranca')}</g>
+ <ellipse cx="${cx+cw/2}" cy="${cy+ch-4}" rx="${cw*.55}" ry="12" fill="#000" opacity=".65"/>
+ ${on?`<ellipse cx="${cx+cw/2}" cy="${cy+ch/2}" rx="${cw*.6}" ry="${ch*.55}" fill="#4f8dff" opacity=".22" filter="url(#${id}bl2)"/>`:''}<image href="${on?src:src.replace('.png','_off.png')}" x="${cx}" y="${cy}" width="${cw}" height="${ch}" preserveAspectRatio="xMidYMid meet"/></svg>`;
+const SV={switch:consoleSVG,ps4:cutSVG('img/ps4cut.png',30,120,400,294,190),ps5:cutSVG('img/ps5cut.png',130,10,176,404,170)};
+const HS=SD.hs||[
+ {k:'switch',n:'Nintendo Switch 2',a:['Tutoriales de hace años.','Enlaces que ya no existen.','La carpeta equivocada.','Una consola que no enciende.'],b:['Reparada, limpia y probada.','Anonymus OS al día con un pack.','Descargas directas y comprobadas.','Cada archivo en su sitio.']},
+ {k:'ps4',n:'PlayStation 4',a:['Se calienta y suena como un avión.','Sin imagen por el HDMI.','Actualizada sin querer.','Disco lleno y lento.'],b:['Limpia y con pasta térmica nueva.','HDMI cambiado y probado.','Firmware revisado y GoldHEN si es compatible.','SSD instalado: mucho más rápida.']},
+ {k:'ps5',n:'PlayStation 5',a:['Ruido y temperaturas altas.','Lector que no lee discos.','DualSense con drift.','Sin espacio para juegos.'],b:['Metal líquido nuevo y silenciosa.','Lector reparado.','DualSense como nuevo.','M.2 ampliado y magia si tu versión lo permite.']}];
+let hsI=0,auto=!still,resumeT;const DUR=7000;
+const ctabs=document.getElementById('ctabs'),baL=document.getElementById('baL'),baR=document.getElementById('baR'),cname=document.getElementById('cname'),cOff=document.getElementById('cOff'),cOn=document.getElementById('cOn'),baBox=document.querySelector('.ba');
+const paintHS=i=>{const h=HS[i];cOff.innerHTML=(SV[h.k]||consoleSVG)('a'+i,0);cOn.innerHTML=(SV[h.k]||consoleSVG)('b'+i,1);cname.textContent=h.n;
+ baL.innerHTML=h.a.map((t,j)=>`<li data-e="hs.${i}.a.${j}">${esc(t)}</li>`).join('');baR.innerHTML=h.b.map((t,j)=>`<li data-e="hs.${i}.b.${j}">${esc(t)}</li>`).join('');
+ ctabs.innerHTML=HS.map((x,j)=>`<button class="btn" role="tab" aria-selected="${j===i}" data-hs="${j}" style="--dur:${DUR}ms">${esc(x.n)}<i></i></button>`).join('')};
+const drawHS=(i,now)=>{if(now||still){hsI=i;paintHS(i);return}cmp.classList.add('out');baBox.classList.add('fade');setTimeout(()=>{hsI=i;paintHS(i);cmp.classList.remove('out');cmp.classList.add('in');void cmp.offsetWidth;cmp.classList.remove('in');baBox.classList.remove('fade')},600)};
+paintHS(0);
+let timer=setInterval(()=>{if(auto&&!EDIT&&!document.hidden)drawHS((hsI+1)%HS.length)},DUR);
+const pauseHS=()=>{auto=false;document.getElementById('antes-ahora').classList.add('paused');clearTimeout(resumeT);resumeT=setTimeout(()=>{if(!still){auto=true;document.getElementById('antes-ahora').classList.remove('paused');paintHS(hsI)}},20000)};
+ctabs.addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(!b)return;pauseHS();drawHS(+b.dataset.hs)});
+document.getElementById('psart').innerHTML='<div class="pscut"><span class="glow"></span><img class="c5" src="img/ps5cut.png" alt="PS5 con DualSense"><img class="c4" src="img/ps4cut.png" alt="PS4 Pro con DualShock 4"><span class="floor"></span></div>';
+
+const cmp=document.getElementById('cmp'),cr=document.getElementById('cmpr');
+const setP=v=>cmp.style.setProperty('--p',v+'%');
+cr.addEventListener('input',()=>{setP(cr.value);cmp.dataset.t=1;if(typeof pauseHS==='function')pauseHS()});
+if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!cmp.dataset.t){io.disconnect();let t0=null;const an=t=>{t0??=t;const k=Math.min((t-t0)/2200,1);const v=50+40*Math.sin(k*Math.PI*2)*(1-k);if(!cmp.dataset.t){setP(v);cr.value=v}if(k<1)requestAnimationFrame(an)};requestAnimationFrame(an)}},{threshold:.5});io.observe(cmp)}
+const toast=document.getElementById('toast');let tm;
+const say=m=>{toast.textContent=m;toast.style.display='block';clearTimeout(tm);tm=setTimeout(()=>toast.style.display='none',2600)};
+document.querySelectorAll('.it>button').forEach(b=>b.addEventListener('click',e=>{const it=b.parentElement,o=!it.classList.contains('open');document.querySelectorAll('.it.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});if(o){it.classList.add('open');b.setAttribute('aria-expanded','true')}e.stopPropagation()}));
+document.addEventListener('click',()=>document.querySelectorAll('.it.open').forEach(x=>x.classList.remove('open')));
+const hd=document.querySelector('header'),bg=document.getElementById('burger');bg.addEventListener('click',e=>{e.stopPropagation();const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)});document.querySelectorAll('nav.main a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');bg.setAttribute('aria-expanded','false')}));
+const dlg=document.getElementById('acc');
+document.querySelectorAll('[data-acc]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('acct').textContent=b.dataset.acc==='login'?'Log in':'Registrarse';try{dlg.showModal()}catch(e){say('Las cuentas se activan pronto')}}));
+document.getElementById('accx').addEventListener('click',()=>dlg.close());
+const posts=SD.posts||[
+  {t:'Configurar emuMMC paso a paso',d:'Crea una emuNAND en la SD y juega sin tocar la memoria interna.',c:'#0aa7c6'},
+  {t:'Conectar la Switch a Anonymus Server',d:'Añade el servidor en la tienda con tu usuario y contraseña.',c:'#2fe39a'},
+  {t:'Formatear la SD en FAT32 sin perder nada',d:'Copia, formatea y restaura la tarjeta de forma segura.',c:'#3a3f4d'},
+  {t:'Bloquear los servidores oficiales con 90DNS',d:'Evita conexiones a Nintendo mientras usas el CFW.',c:'#6a4ee0'},
+  {t:'Restaurar una Game Boy Color con pantalla IPS',d:'Antes y después de una restauración completa en el taller.',c:'#0a7f99'},
+  {t:'PS2 con FreeMcBoot y juegos por USB',d:'Qué hace falta y cómo queda la consola al terminar.',c:'#14161c'}
+];
+const cards=document.getElementById('cards'),none=document.getElementById('none');
+const render=q=>{const f=posts.map((p,i)=>[p,i]).filter(([p])=>(p.t+p.d).toLowerCase().includes(q));cards.innerHTML=f.map(([p,i])=>`<div class="card" data-href="#inicio"><span class="th" style="background:linear-gradient(135deg,${/^#[0-9a-f]{3,8}$/i.test(p.c)?p.c:'#0a7f99'},#0b0d12)"></span><div><small>6 dic 2026 · Anonymus</small><h3 data-e="posts.${i}.t">${esc(p.t)}</h3><p style="margin:0;color:var(--mute)" data-e="posts.${i}.d">${esc(p.d)}</p>${EDIT?`<button class="btn xdel" data-del="posts.${i}">✕ Quitar</button>`:''}</div></div>`).join('')+(EDIT?'<button class="btn addb" data-add="posts">+ Añadir entrada</button>':'');none.hidden=f.length>0||EDIT};
+render('');
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{render(q.value.trim().toLowerCase());if(q.value)document.getElementById('relacionados').scrollIntoView()});
+const tarAll=SD.tar||{
+ 'PlayStation 4 y 5':[['Limpieza básica PS4','',20],['Mantenimiento completo PS4','Limpieza y cambio de pasta',30],['Limpieza básica PS5','Limpieza y pasta térmica',25],['Mantenimiento PS5','Con metal líquido',55,1],['Cambio de HDMI PS4','',45,1],['Cambio de HDMI PS5','Reparación del conector',60,1],['Reparación de lector de discos','PS4 y PS5',50,1],['Reparación de drift en mando','DualShock 4 y DualSense',20,1],['SSD en PS4 o M.2 en PS5','Instalación y paso de datos','Consultar'],['Actualización offline a versión concreta','Por USB, sin internet','Consultar'],['Magia PS4','GoldHEN según firmware','Consultar'],['Magia PS5','Homebrew según firmware','Consultar']],
+ 'Nintendo Switch':[['Mantenimiento Nintendo Switch','',30,1],['Joy-Con','Drift, botones y batería','Consultar'],['Actualización offline + Anonymus OS','Firmware y CFW al día','Consultar'],['Magia Nintendo Switch','RCM o chip según modelo','Consultar']],
+ 'Otras consolas':[['Cambio de HDMI Xbox','',60,1],['Mantenimiento Xbox','',35,1],['Consolas retro','Diagnóstico y presupuesto','Consultar']],
+ 'Informática':[['Diagnóstico básico y presupuesto','',0],['Formateo e instalación de Windows','Sistema y drivers',35],['Eliminación de virus','',25],['Limpieza y pasta térmica de sobremesa','',35],['Limpieza y pasta térmica de portátil','',40],['Instalación de SSD','Puesta en marcha y configuración',20,1],['Montaje de PC por componentes','',60,1],['Reparación de placa base','',90,1],['Cambio de componentes','RAM, gráfica y más','Consultar'],['Problemas de software y red','','Consultar']],
+ 'Electrónica y microsoldadura':[['Soldadura sencilla','',10,1],['Reparación de conectores','',20,1],['Sustitución de componentes electrónicos','',25,1],['Reparación de pistas de PCB','',30,1],['Fabricación de cableados','',15,1],['Reparación de fuentes de alimentación','',35,1],['Microsoldadura','Reparación de placa',40,1],['Diagnóstico electrónico avanzado','',20,1],['Mano de obra especializada','','35 €/hora']]
+};
+const pr=(r,p)=>{const v=typeof r[2]==='number'?(r[2]===0?'GRATIS':(r[3]?'desde ':'')+r[2]+' €'):String(r[2]);return `<span class="price${/gratis/i.test(v)?' free':''}" data-e="${p}">${esc(v)}</span>`};
+let tar=tarAll;const ttabs=document.getElementById('ttabs'),plist=document.getElementById('plist');let tsel=Object.keys(tar)[0];
+const drawT=()=>{const ks=Object.keys(tar);if(!ks.includes(tsel))tsel=ks[0];ttabs.innerHTML=ks.map(k=>`<button class="btn" role="tab" aria-selected="${k===tsel}">${esc(k)}</button>`).join('');plist.innerHTML=tar[tsel].map((r,i)=>`<li><span><b data-e="tar.${i}.0">${esc(r[0])}</b>${r[1]||EDIT?`<small data-e="tar.${i}.1">${esc(r[1])}</small>`:''}</span>${pr(r,'tar.'+i+'.2')}${EDIT?`<button class="btn xdel" data-del="tar.${i}" aria-label="Quitar">✕</button>`:''}</li>`).join('')+(EDIT?'<li style="background:none;border:0;padding:0"><button class="btn addb" data-add="tar">+ Añadir servicio</button></li>':'');ttabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{tsel=b.textContent;drawT()}))};
+drawT();
+const chips=id=>document.getElementById(id).innerHTML=CH[id].map((x,i)=>`<span data-e="ch.${id}.${i}">${esc(x)}</span>${EDIT?`<button class="btn xdel sm" data-del="ch.${id}.${i}" aria-label="Quitar">✕</button>`:''}`).join('')+(EDIT?`<button class="btn addb sm" data-add="ch.${id}">+ Añadir</button>`:'');
+const CH0={sobremesa:['NES','Super Nintendo','Mega Drive','PlayStation 1','Nintendo 64','Dreamcast','GameCube','Xbox','Xbox 360','PlayStation 2','Wii','Y muchas más'],portatiles:['Game Boy','Game Boy Color','Game Boy Advance','Game Gear','PSP','Nintendo DS / 3DS','Sega Nomad','Y muchas más'],probs:['No enciende','Pantalla sin imagen','Problemas de sonido','Puertos de carga dañados','Botones que no responden','Lectores ópticos y tarjetas','Sobrecalentamiento','Y más']};
+const CH=SD.ch||{probs:CH0.probs};
+const RT=SD.rt||{sobremesa:[['NES','nes'],['Super Nintendo','snes'],['Mega Drive','megadrive'],['PlayStation 1','ps1'],['Nintendo 64','n64'],['Dreamcast','dreamcast'],['GameCube','gamecube'],['Xbox','xbox'],['Xbox 360','xbox360'],['PlayStation 2','ps2'],['Wii','wii']].map(([n,f])=>({n,img:'retro/'+f+'.jpg'})),portatiles:[['Game Boy','gameboy'],['Game Boy Color','gbc'],['Game Boy Advance','gba'],['Game Gear','gamegear'],['PSP','psp'],['Nintendo DS / 3DS','ds'],['Sega Nomad','nomad']].map(([n,f])=>({n,img:'retro/'+f+'.jpg'}))};
+const imgOK=u=>typeof u==='string'&&/^(\/_blob\/|https:\/\/|retro\/[a-z0-9]+\.jpg$|img\/[a-z0-9_]+\.(png|jpg)$)/.test(u);
+const drawRT=id=>{document.getElementById(id).innerHTML=RT[id].map((r,i)=>`<figure class="rc">${imgOK(r.img)?`<img src="${esc(r.img)}" alt="${esc(r.n)}" loading="lazy">`:'<div class="ph0">Sin foto</div>'}<figcaption data-e="rt.${id}.${i}.n">${esc(r.n)}</figcaption>${EDIT?`<div class="gx"><label class="btn sm">📷<input type="file" accept="image/*" data-rpic="${id}.${i}"></label><button class="btn xdel sm" data-del="rt.${id}.${i}">✕</button></div>`:''}</figure>`).join('')+(EDIT?`<button class="btn addb" data-add="rt.${id}">+ Añadir consola</button>`:'')};
+['sobremesa','portatiles'].forEach(drawRT);chips('probs');
+const work=SD.work||[
+  {m:'PS5',k:'Reparación',d:'Metal líquido nuevo y limpieza'},{m:'PS4 Pro',k:'Magia',d:'Pasta térmica y GoldHEN'},{m:'PS3',k:'Magia',d:'Limpieza, pasta térmica y HEN'},
+  {m:'Game Boy Color',k:'Retro',d:'Pantalla IPS y batería recargable'},{m:'PlayStation 2',k:'Magia',d:'FreeMcBoot y juegos por USB'},
+  {m:'Nintendo 64',k:'Reparación',d:'Limpieza y cambio de stick'},{m:'Switch OLED',k:'Magia',d:'Chip instalado y Anonymus OS'},
+  {m:'Mega Drive',k:'Retro',d:'Recap y salida RGB'},{m:'PSP 3000',k:'Magia',d:'CFW permanente y batería nueva'},
+  {m:'Super Nintendo',k:'Reparación',d:'Puerto de cartucho y fuente'},{m:'Nintendo 3DS',k:'Magia',d:'Luma3DS con menú homebrew'}
+];
+const gal=document.getElementById('gal');let ff='todo';const cls={Reparación:'',Magia:'m',Retro:'r'};
+const SUB=[[/ps5|playstation 5/i,'img/ps5cut.png'],[/ps4|playstation 4/i,'img/ps4cut.png'],[/game ?boy color|gbc/i,'retro/gbc.jpg'],[/game ?boy advance|gba/i,'retro/gba.jpg'],[/game ?boy/i,'retro/gameboy.jpg'],[/ps2|playstation 2/i,'retro/ps2.jpg'],[/ps1|playstation 1|psx/i,'retro/ps1.jpg'],[/n64|nintendo 64/i,'retro/n64.jpg'],[/super nintendo|snes/i,'retro/snes.jpg'],[/nes\b/i,'retro/nes.jpg'],[/mega ?drive|genesis/i,'retro/megadrive.jpg'],[/psp/i,'retro/psp.jpg'],[/3ds|\bds\b/i,'retro/ds.jpg'],[/gamecube/i,'retro/gamecube.jpg'],[/dreamcast/i,'retro/dreamcast.jpg'],[/xbox 360/i,'retro/xbox360.jpg'],[/xbox/i,'retro/xbox.jpg'],[/wii/i,'retro/wii.jpg'],[/game ?gear/i,'retro/gamegear.jpg'],[/nomad/i,'retro/nomad.jpg']];
+const BOTH=/ps ?[2-5]|playstation ?[2-5]|switch|oled/i;
+const subImg=m=>{for(const[r,f]of SUB)if(r.test(m))return f;return null};
+const drawGal=()=>{gal.innerHTML=work.map((w,i)=>[w,i]).filter(([w])=>ff==='todo'||w.k===ff||(BOTH.test(w.m)&&(ff==='Magia'||ff==='Reparación'))).map(([w,i])=>`<figure class="ph">${w.src&&/^(\/_blob\/|https:\/\/|blob:)/.test(w.src)?`<img src="${esc(w.src)}" alt="${esc(w.m)}">`:(subImg(w.m)?`<img class="sub" src="${subImg(w.m)}" alt="">`:/switch|oled/i.test(w.m)?`<div class="sub svgsub">${consoleSVG('gs'+i,1)}</div>`:'')+`<svg class="phi" width="70" height="48" viewBox="0 0 70 48" aria-hidden="true"><rect x="2" y="6" width="66" height="36" rx="12" fill="#262b37"/><rect x="22" y="14" width="26" height="18" rx="3" fill="#3fd0ea" opacity=".5"/><circle cx="12" cy="24" r="4" fill="#9aa1b2"/><circle cx="58" cy="20" r="3" fill="#2fe39a"/><circle cx="58" cy="29" r="3" fill="#2fe39a"/></svg>`}${BOTH.test(w.m)?'<span class="badge m">Magia</span><span class="badge b2">Reparación</span>':`<span class="badge ${cls[w.k]||''}" ${EDIT?`data-cyc="${i}" title="Pulsa para cambiar categoría"`:''}>${esc(w.k)}</span>`}<figcaption><b data-e="work.${i}.m">${esc(w.m)}</b><br><span data-e="work.${i}.d">${esc(w.d)}</span></figcaption>${EDIT?`<div class="gx"><label class="btn sm">📷 Foto<input type="file" accept="image/*" data-pic="${i}"></label><button class="btn xdel sm" data-del="work.${i}">✕</button></div>`:''}</figure>`).join('')+(EDIT?'<button class="btn addb" data-add="work">+ Añadir trabajo</button>':'')};
+drawGal();
+const setF=f=>{ff=f;document.querySelectorAll('.filt button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));drawGal()};
+document.querySelectorAll('.filt button').forEach(b=>b.addEventListener('click',()=>setF(b.dataset.f)));
+let com=[];try{com=JSON.parse(localStorage.getItem('as-com2')||'[]')}catch(e){}
+let replyTo=null;const list=document.getElementById('list'),rto=document.getElementById('rto'),cancel=document.getElementById('cancel');
+const one=(c,i,r)=>`<div class="c${r?' rep':''}"><span class="av">${esc(c.n.charAt(0).toUpperCase())}</span><div><b>${esc(c.n)}</b> <small>${esc(c.f)}</small><p>${esc(c.t)}</p>${r?'':`<button class="lnk" data-r="${i}">Responder</button>`}</div></div>`;
+const draw=()=>{document.getElementById('ccount').textContent=com.length?`${com.reduce((a,c)=>a+1+c.r.length,0)} comentarios`:'Comentarios';if(!com.length)return;list.innerHTML=com.map((c,i)=>one(c,i)+c.r.map(r=>one(r,i,1)).join('')).join('');list.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{replyTo=+b.dataset.r;rto.textContent='Respondiendo a '+com[replyTo].n;cancel.hidden=false;document.getElementById('ct').focus()}))};
+draw();
+cancel.addEventListener('click',()=>{replyTo=null;rto.textContent='Deja un comentario';cancel.hidden=true});
+document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('cn'),t=document.getElementById('ct');const c={n:n.value,t:t.value,f:new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}),r:[]};if(replyTo!==null)com[replyTo].r.push(c);else com.push(c);try{localStorage.setItem('as-com2',JSON.stringify(com))}catch(err){}t.value='';cancel.click();draw();say('Comentario publicado')});
+
+/* ---------- Ofertas Navidad / Reyes ---------- */
+const OF=SD.of||[
+ {n:'Nintendo Switch V1',d:'Arranque RCM, sin chip · Anonymus OS · SD preparada · Joy-Con revisados',p:'Consultar',c:'ambas',img:'@switch'},
+ {n:'Nintendo Switch V2',d:'Chip instalado · Anonymus OS · SD preparada · batería mejorada',p:'Consultar',c:'ambas',img:'@switch'},
+ {n:'Nintendo Switch OLED',d:'Chip instalado · Anonymus OS · SD preparada · pantalla OLED',p:'Consultar',c:'ambas',img:'@switch'},
+ {n:'Nintendo Switch 2',d:'Revisada y con garantía · pregúntame por la magia disponible',p:'Consultar',c:'ambas',img:'@switch',r:'Pregunta por la magia'},
+ {n:'PS4 con magia',d:'GoldHEN · limpieza y pasta térmica nueva · mando DualShock 4',p:'Consultar',c:'ambas',img:'img/ps4cut.png'},
+ {n:'PS5 con magia',d:'Firmware compatible · homebrew instalado · DualSense incluido',p:'Consultar',c:'ambas',img:'img/ps5cut.png'}];
+const OT=[['todas','Todas'],['navidad','Oferta Navidad'],['reyes','Oferta Reyes Magos']];let osel='todas';
+const otabs=document.getElementById('otabs'),ogrid=document.getElementById('ogrid');
+const oimg=(o,i)=>o.img==='@switch'?consoleSVG('of'+i,1):(imgOK(o.img)||okURL(o.img)?`<img src="${esc(o.img)}" alt="${esc(o.n)}" loading="lazy">`:'<svg class="oph" width="90" height="60" viewBox="0 0 70 48" aria-hidden="true"><rect x="2" y="6" width="66" height="36" rx="12" fill="#262b37"/><rect x="22" y="14" width="26" height="18" rx="3" fill="#3fd0ea" opacity=".5"/><circle cx="12" cy="24" r="4" fill="#9aa1b2"/><circle cx="58" cy="20" r="3" fill="#2fe39a"/><circle cx="58" cy="29" r="3" fill="#2fe39a"/></svg>');
+const drawOF=()=>{otabs.innerHTML=OT.map(([k,l])=>`<button class="btn" role="tab" aria-selected="${k===osel}" data-ot="${k}">${l}</button>`).join('');
+ ogrid.innerHTML=OF.map((o,i)=>[o,i]).filter(([o])=>osel==='todas'||o.c==='ambas'||o.c===osel).map(([o,i])=>`<article class="oc"><div class="im">${oimg(o,i)}<div class="rib">${o.c!=='reyes'?'<span class="r1">Oferta Navidad</span>':''}${o.c!=='navidad'?'<span class="r2">Oferta Reyes</span>':''}<span class="r3">${esc(o.r||'Magia hecha')}</span></div>${EDIT?`<div class="gx"><label class="btn sm">📷<input type="file" accept="image/*" data-opic="${i}"></label><button class="btn sm" data-ocyc="${i}" title="Cambiar campaña">↻</button><button class="btn xdel sm" data-del="of.${i}">✕</button></div>`:''}</div>
+ <div class="bd"><h3 data-e="of.${i}.n">${esc(o.n)}</h3><p data-e="of.${i}.d">${esc(o.d)}</p><div class="pr"><b data-e="of.${i}.p">${esc(o.p)}</b></div>
+ <a class="btn wa" href="${WA()}?text=${encodeURIComponent('Hola, me interesa la oferta: '+o.n)}">Lo quiero por WhatsApp</a></div></article>`).join('')+(EDIT?'<button class="btn addb" data-add="of">+ Añadir oferta</button>':'')};
+otabs.addEventListener('click',e=>{const b=e.target.closest('[data-ot]');if(b){osel=b.dataset.ot;drawOF()}});
+drawOF();
+const cd=document.getElementById('cd');
+const tickCD=()=>{const now=new Date(),y=now.getMonth()===0&&now.getDate()>6?now.getFullYear():now.getFullYear()+(now.getMonth()===0?0:1);
+ const nav=new Date(now.getFullYear(),11,25),rey=new Date(now.getMonth()===0?now.getFullYear():now.getFullYear()+1,0,6);
+ const d=t=>Math.max(0,Math.ceil((t-now)/864e5));const items=[];if(now<=nav)items.push([d(nav),'días para Navidad']);if(now<=rey)items.push([d(rey),'días para Reyes']);
+ cd.innerHTML=items.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')};
+tickCD();setInterval(tickCD,36e5);
+
+/* ---------- Editor ---------- */
+const bar=document.createElement('div');bar.className='edbar';bar.hidden=true;
+bar.innerHTML='<button class="btn red" id="edGo">✎ Editar web</button><span id="edOn" hidden><span class="edtip">Modo edición: pulsa cualquier texto o precio para cambiarlo</span><button class="btn" id="edSet">⚙ Ajustes</button><button class="btn red" id="edSave">Guardar cambios</button><button class="btn" id="edX">Salir sin guardar</button></span>';
+document.body.appendChild(bar);
+const setD=document.createElement('dialog');setD.id='edset';
+setD.innerHTML='<h2 style="margin:0 0 14px;font-size:24px">Ajustes de la web</h2><form id="edF" style="display:grid;gap:12px"><label>Teléfono de WhatsApp (sin espacios)<input id="eP" inputmode="numeric" class="ein"></label><label>Enlace de GitHub<input id="eG" class="ein" placeholder="https://github.com/…"></label><label class="btn">🖼 Cambiar imagen de la consola<input type="file" accept="image/*" id="eH" hidden></label><label class="btn">🙂 Cambiar icono del logo<input type="file" accept="image/*" id="eI" hidden></label><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red">Aplicar</button><button type="button" class="btn" id="eC">Cerrar</button></div><small style="color:var(--mute)">Recuerda pulsar «Guardar cambios» al terminar.</small></form>';
+document.body.appendChild(setD);
+let ART=null,ASSETS=null,BACK=null,dirty=false;
+const fmt=d=>String(d).replace(/\D/g,'').replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3');
+const allDyn=()=>{drawT();render((q.value||'').trim().toLowerCase());chips('probs');['sobremesa','portatiles'].forEach(drawRT);drawGal();drawHS(hsI,true);drawOF()};
+const setEd=on=>{EDIT=on;document.documentElement.classList.toggle('editing',on);ED.forEach(e=>{if(on){e.contentEditable='true';e.dataset.k=KEYS[ED.indexOf(e)]}else e.removeAttribute('contenteditable')});allDyn();markDyn();document.getElementById('edGo').hidden=on;document.getElementById('edOn').hidden=!on};
+const markDyn=()=>document.querySelectorAll('[data-e]').forEach(e=>{if(EDIT)e.contentEditable='true';else e.removeAttribute('contenteditable')});
+new MutationObserver(()=>{if(EDIT)markDyn()}).observe(document.body,{childList:true,subtree:true});
+const getArr=p=>{const a=p.split('.');if(a[0]==='tar')return[tar[tsel],a.slice(1)];if(a[0]==='ch')return[CH[a[1]],a.slice(2)];if(a[0]==='hs')return[HS[+a[1]][a[2]],a.slice(3)];if(a[0]==='rt')return[RT[a[1]],a.slice(2)];if(a[0]==='of')return[OF,a.slice(1)];return[{posts,work}[a[0]],a.slice(1)]};
+document.addEventListener('input',e=>{if(!EDIT)return;const el=e.target.closest('[contenteditable=true]');if(!el)return;dirty=true;
+ if(el.dataset.e){const[arr,ix]=getArr(el.dataset.e);const v=el.textContent.trim();if(ix.length===1)arr[+ix[0]]=v;else{const row=arr[+ix[0]];const f=ix[1];if(el.dataset.e.startsWith('tar.')&&f==='2'){row[2]=v;row[3]=0}else row[isNaN(f)?f:+f]=v}}
+ else if(el.dataset.k!=null)SD.t[el.dataset.k]=el.innerHTML});
+document.addEventListener('click',e=>{if(!EDIT||e.target.closest('.edbar,#edset'))return;
+ const ad=e.target.closest('[data-add]'),dl=e.target.closest('[data-del]'),cy=e.target.closest('[data-cyc]');
+ if(ad){e.preventDefault();const p=ad.dataset.add;if(p==='tar')tar[tsel].push(['Nuevo servicio','','Consultar']);else if(p==='posts')posts.push({t:'Nueva entrada',d:'Escribe aquí el resumen.',c:'#0a7f99'});else if(p==='work')work.unshift({m:'Nueva consola',k:'Reparación',d:'Describe el trabajo'});else if(p==='of')OF.push({n:'Nueva oferta',d:'Qué incluye',p:'Consultar',c:'ambas',img:''});else if(p.startsWith('rt.'))RT[p.split('.')[1]].push({n:'Nueva consola',img:''});else CH[p.split('.')[1]].push('Nuevo');dirty=true;allDyn();return}
+ if(dl){e.preventDefault();const[arr,ix]=getArr(dl.dataset.del);arr.splice(+ix[0],1);dirty=true;allDyn();return}
+ const oc=e.target.closest('[data-ocyc]');if(oc){const o=OF[+oc.dataset.ocyc],l=['ambas','navidad','reyes'];o.c=l[(l.indexOf(o.c)+1)%3];dirty=true;drawOF();return}
+ if(cy){const w=work[+cy.dataset.cyc],o=['Reparación','Magia','Retro'];w.k=o[(o.indexOf(w.k)+1)%3];dirty=true;drawGal();return}
+ if(e.target.closest('a,[data-acc]')&&!e.target.closest('.it>button')){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('submit',e=>{if(EDIT&&!e.target.closest('#edset')){e.preventDefault();e.stopImmediatePropagation()}},true);
+const up=async f=>{if(!ASSETS){say('No se pueden subir imágenes aquí');return null}try{const r=await ASSETS.upload(f);return r.url}catch(err){say('No se pudo subir la imagen');return null}};
+document.addEventListener('change',async e=>{const op=e.target.closest('[data-opic]');if(op&&op.files[0]){say('Subiendo foto…');const u=await up(op.files[0]);if(u){OF[+op.dataset.opic].img=u;dirty=true;drawOF();say('Foto cambiada')}return}const rp=e.target.closest('[data-rpic]');if(rp&&rp.files[0]){say('Subiendo foto…');const u=await up(rp.files[0]);if(u){const[g,ix]=rp.dataset.rpic.split('.');RT[g][+ix].img=u;dirty=true;drawRT(g);say('Foto cambiada')}return}const i=e.target.closest('[data-pic]');if(!i||!i.files[0])return;say('Subiendo foto…');const u=await up(i.files[0]);if(u){work[+i.dataset.pic].src=u;dirty=true;drawGal();say('Foto añadida')}});
+document.getElementById('edGo').onclick=()=>{BACK={sd:JSON.stringify({...SD,posts,tar:tarAll,work,ch:CH,rt:RT,hs:HS,of:OF}),ed:ED.map(e=>e.innerHTML)};setEd(true);say('Modo edición activado')};
+document.getElementById('edX').onclick=()=>{if(BACK){const b=JSON.parse(BACK.sd);SD.t=b.t;posts.splice(0,posts.length,...b.posts);work.splice(0,work.length,...b.work);for(const k in tarAll)tarAll[k]=b.tar[k];for(const k in CH)CH[k]=b.ch[k];for(const k in RT)RT[k]=b.rt[k];b.hs.forEach((h,i)=>HS[i]=h);OF.splice(0,OF.length,...b.of);ED.forEach((e,i)=>e.innerHTML=BACK.ed[i])}dirty=false;setEd(false)};
+document.getElementById('edSet').onclick=()=>{document.getElementById('eP').value=SD.phone||'695418465';document.getElementById('eG').value=SD.gh||'https://github.com/anonymusserver';try{setD.showModal()}catch(err){}};
+document.getElementById('eC').onclick=()=>setD.close();
+document.getElementById('eH').onchange=async e=>{const u=e.target.files[0]&&await up(e.target.files[0]);if(u){SD.hero=u;document.querySelectorAll('.scr img,#cOn image').forEach(i=>i.tagName==='image'?i.setAttribute('href',u):i.src=u);dirty=true;say('Imagen de la consola cambiada')}};
+document.getElementById('eI').onchange=async e=>{const u=e.target.files[0]&&await up(e.target.files[0]);if(u){SD.icon=u;document.querySelectorAll('.brand img,.av,.hcap img,link[rel=icon]').forEach(i=>i.tagName==='LINK'?i.href=u:i.src=u);dirty=true;say('Icono cambiado')}};
+document.getElementById('edF').addEventListener('submit',e=>{e.preventDefault();const p=document.getElementById('eP').value.replace(/\D/g,'');const g=document.getElementById('eG').value.trim();
+ if(p.length===9&&p!==(SD.phone||'695418465')){const old=fmt(SD.phone||'695418465'),nw=fmt(p);ED.forEach((el,i)=>{if(el.innerHTML.includes(old)){el.innerHTML=el.innerHTML.split(old).join(nw);SD.t[KEYS[i]]=el.innerHTML}});SD.phone=p}
+ if(/^https:\/\//.test(g))SD.gh=g;applyLinks();dirty=true;setD.close();say('Ajustes aplicados')});
+document.getElementById('edSave').onclick=async()=>{if(!ART){say('No se puede guardar desde aquí');return}
+ const st={...SD,posts,tar:tarAll,work:work.filter(w=>!w.src||okURL(w.src)),ch:CH,rt:RT,hs:HS,of:OF};
+ const doc=SNAP.cloneNode(true);doc.removeAttribute('data-theme');doc.removeAttribute('class');
+ doc.querySelectorAll('script').forEach(x=>{if(!x.hasAttribute('data-own')&&x.id!=='sd')x.remove()});
+ doc.querySelector('#sd').textContent=JSON.stringify(st).replace(/</g,'\\u003c');
+ if(okURL(st.icon))doc.querySelectorAll('img[src="icon.png"]').forEach(i=>i.src=st.icon);
+ say('Guardando…');try{await ART.publish('<!DOCTYPE html>\n'+doc.outerHTML);dirty=false;say('Cambios guardados')}catch(err){say(err&&/conflict/.test(String(err.code||err.message))?'Otra persona guardó a la vez: recarga y repite':'No se pudo guardar')}};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+
+}
+</script>
+</body>
+</html>
