@@ -25,6 +25,7 @@ a{color:#C9A45C;text-decoration:none}a:hover{color:#E6C98A}
 .nav a{color:#A9A398;white-space:nowrap;padding:9px 14px;border:1px solid rgba(201,164,92,0.09);border-radius:999px;background:rgba(255,255,255,0.012);transition:color .3s,border-color .3s,background .3s}.nav a:hover{color:#E6C98A;border-color:rgba(201,164,92,0.28);background:rgba(201,164,92,0.05)}.nav::-webkit-scrollbar{display:none}
 @media(max-width:700px){.nav{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:40px}}
 .cab{background:rgba(7,7,7,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 100vmax rgba(7,7,7,.86);clip-path:inset(0 -100vmax -1px);border-bottom:1px solid rgba(201,164,92,.07)}
+#dlg-regalo::backdrop{background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.tr-op{transition:border-color .3s,transform .3s}.tr-op:hover{border-color:#E6C98A !important;transform:translateY(-2px)}
 .ancla{display:block;position:relative;top:-124px;height:0;width:0;overflow:hidden;visibility:hidden;pointer-events:none}.sec{position:relative}
 .mgrid>figure:last-child:nth-child(odd){grid-column:1/-1}
 @media(min-width:701px){.cab{flex-direction:column;justify-content:center !important;gap:12px !important;padding:16px 24px 14px !important}.cab>a{font-size:20px !important;letter-spacing:.32em !important}.nav{justify-content:center;font-size:12.5px !important;gap:10px !important}.nav a{padding:11px 22px !important}}
@@ -78,7 +79,7 @@ a{color:#C9A45C;text-decoration:none}a:hover{color:#E6C98A}
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px">
 <a class="hbtn" href="https://wa.me/34722557520?text=Hola%20Alberto%2C%20quiero%20pedir%20cita" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 30px; background: #C9A45C; color: #0A0A0A; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 2px">Pide tu cita</a>
 <a class="hbtn" href="#trabajos" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 30px; border: 1px solid rgba(201,164,92,0.45); color: #E8E6E1; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 2px">Ver trabajos</a>
-<a class="hbtn" href="#regalos" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 26px; border: 1px solid rgba(201,164,92,0.45); color: #E6C98A; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.6" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8c-1.5-3-5-4-5.5-1.5S9.5 8 12 8zM12 8c1.5-3 5-4 5.5-1.5S14.5 8 12 8z"/></svg>Tarjeta regalo</a>
+<a class="hbtn" href="#regalos" data-regalo-abrir style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 26px; border: 1px solid rgba(201,164,92,0.45); color: #E6C98A; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.6" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8c-1.5-3-5-4-5.5-1.5S9.5 8 12 8zM12 8c1.5-3 5-4 5.5-1.5S14.5 8 12 8z"/></svg>Tarjeta regalo</a>
 </div>
 </section>
 
@@ -198,7 +199,7 @@ a{color:#C9A45C;text-decoration:none}a:hover{color:#E6C98A}
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.35em; color: #C9A45C; text-transform: uppercase">Edición especial</p>
 <h2 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: clamp(32px, 4vw, 52px); color: #F1EEE8">Navidad en tinta</h2>
 <p style="margin: 0; max-width: 600px; font-size: 17px; line-height: 1.7; color: #B9B4AA">[Oferta de Navidad: qué incluye, precio y fechas.]</p>
-<a href="#regalos" style="font-size: 15px; color: #C9A45C; border-bottom: 1px solid rgba(201,164,92,0.5)">Tarjetas regalo desde 30 € · ver todas</a>
+<a href="#regalos" data-regalo-abrir style="font-size: 15px; color: #C9A45C; border-bottom: 1px solid rgba(201,164,92,0.5)">Tarjetas regalo desde 30 € · ver todas</a>
 </div>
 <div class="frase" style="display: flex; flex-direction: column; align-items: center; gap: 18px; margin: 56px auto 24px; text-align: center">
 <span aria-hidden="true" style="width: 64px; height: 1px; background: linear-gradient(90deg, transparent, #C9A45C, transparent)"></span>
@@ -495,6 +496,53 @@ a{color:#C9A45C;text-decoration:none}a:hover{color:#E6C98A}
 <span style="font-family: Cinzel, serif; letter-spacing: 0.18em; color: #BDB8AE">ALBERTO SEM TATTOO</span>
 <span>© 2026 · Todos los trabajos son originales del artista</span>
 </footer>
+<dialog id="dlg-regalo" aria-labelledby="dlg-regalo-t" style="width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid rgba(201,164,92,0.45); border-radius: 16px; background: #0a0a0a; color: #E8E6E1; box-sizing: border-box">
+<div style="padding: 24px clamp(16px, 4vw, 28px) 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div><p style="margin: 0 0 6px; font-size: 11px; letter-spacing: 0.32em; color: #C9A45C; text-transform: uppercase">Tarjeta regalo</p>
+<h2 id="dlg-regalo-t" style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: 24px; color: #F1EEE8">Elige la que quieres regalar</h2></div>
+<button type="button" data-regalo-cerrar aria-label="Cerrar" style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(201,164,92,0.35); background: transparent; color: #E6C98A; font-size: 20px; cursor: pointer">×</button>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #9F9A90">Al pulsar una tarjeta se abre WhatsApp con tu elección ya escrita.</p>
+<p style="margin: 8px 0 0; font-size: 11px; letter-spacing: 0.28em; color: #C9A45C; text-transform: uppercase">Tatuajes · con Alberto</p>
+<a href="https://wa.me/34722557520?text=Hola%20Alberto%2C%20quiero%20la%20tarjeta%20regalo%20%C2%ABMinitattoo%C2%BB%20de%2030%20%E2%82%AC.%20%C2%BFMe%20la%20preparas%3F" target="_blank" rel="noopener" class="tr-op" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(201,164,92,0.4); background: radial-gradient(ellipse 80% 90% at 100% 0%, rgba(201,164,92,0.16), transparent 60%), linear-gradient(135deg, #15120c, #090909 60%); color: #E8E6E1">
+<img width="1100" height="1023" src="img/logo.webp" alt="" style="width: 44px; height: auto; aspect-ratio: 1100 / 1023; flex: none; display: block">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1"><span style="font-family: Cinzel, serif; font-size: 16px; color: #F1EEE8">Minitattoo</span><span style="font-size: 12px; color: #9F9A90">1 diseño pequeño</span></span>
+<span style="font-family: Cinzel, serif; font-size: 20px; color: #E6C98A; white-space: nowrap">30 €</span>
+</a>
+<a href="https://wa.me/34722557520?text=Hola%20Alberto%2C%20quiero%20la%20tarjeta%20regalo%20%C2%ABPack%202%20minitattoos%C2%BB%20de%2050%20%E2%82%AC.%20%C2%BFMe%20la%20preparas%3F" target="_blank" rel="noopener" class="tr-op" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(201,164,92,0.4); background: radial-gradient(ellipse 80% 90% at 100% 0%, rgba(201,164,92,0.16), transparent 60%), linear-gradient(135deg, #15120c, #090909 60%); color: #E8E6E1">
+<img width="1100" height="1023" src="img/logo.webp" alt="" style="width: 44px; height: auto; aspect-ratio: 1100 / 1023; flex: none; display: block">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1"><span style="font-family: Cinzel, serif; font-size: 16px; color: #F1EEE8">Pack 2 minitattoos</span><span style="font-size: 12px; color: #9F9A90">2 diseños pequeños</span></span>
+<span style="font-family: Cinzel, serif; font-size: 20px; color: #E6C98A; white-space: nowrap">50 €</span>
+</a>
+<a href="https://wa.me/34722557520?text=Hola%20Alberto%2C%20quiero%20la%20tarjeta%20regalo%20%C2%ABPack%203%20minitattoos%C2%BB%20de%2060%20%E2%82%AC.%20%C2%BFMe%20la%20preparas%3F" target="_blank" rel="noopener" class="tr-op" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(201,164,92,0.4); background: radial-gradient(ellipse 80% 90% at 100% 0%, rgba(201,164,92,0.16), transparent 60%), linear-gradient(135deg, #15120c, #090909 60%); color: #E8E6E1">
+<img width="1100" height="1023" src="img/logo.webp" alt="" style="width: 44px; height: auto; aspect-ratio: 1100 / 1023; flex: none; display: block">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1"><span style="font-family: Cinzel, serif; font-size: 16px; color: #F1EEE8">Pack 3 minitattoos</span><span style="font-size: 12px; color: #9F9A90">3 diseños pequeños</span></span>
+<span style="font-family: Cinzel, serif; font-size: 20px; color: #E6C98A; white-space: nowrap">60 €</span>
+</a>
+<a href="https://wa.me/34722557520?text=Hola%20Alberto%2C%20quiero%20la%20tarjeta%20regalo%20%C2%ABAntebrazo%20completo%C2%BB%20de%20170%20%E2%82%AC.%20%C2%BFMe%20la%20preparas%3F" target="_blank" rel="noopener" class="tr-op" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(201,164,92,0.4); background: radial-gradient(ellipse 80% 90% at 100% 0%, rgba(201,164,92,0.16), transparent 60%), linear-gradient(135deg, #15120c, #090909 60%); color: #E8E6E1">
+<img width="1100" height="1023" src="img/logo.webp" alt="" style="width: 44px; height: auto; aspect-ratio: 1100 / 1023; flex: none; display: block">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1"><span style="font-family: Cinzel, serif; font-size: 16px; color: #F1EEE8">Antebrazo completo</span><span style="font-size: 12px; color: #9F9A90">Promoción del mes</span></span>
+<span style="font-family: Cinzel, serif; font-size: 20px; color: #E6C98A; white-space: nowrap">170 €</span>
+</a>
+<a href="https://wa.me/34722557520?text=Hola%20Alberto%2C%20quiero%20la%20tarjeta%20regalo%20%C2%ABImporte%20libre%C2%BB.%20%C2%BFMe%20la%20preparas%3F" target="_blank" rel="noopener" class="tr-op" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(201,164,92,0.4); background: radial-gradient(ellipse 80% 90% at 100% 0%, rgba(201,164,92,0.16), transparent 60%), linear-gradient(135deg, #15120c, #090909 60%); color: #E8E6E1">
+<img width="1100" height="1023" src="img/logo.webp" alt="" style="width: 44px; height: auto; aspect-ratio: 1100 / 1023; flex: none; display: block">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1"><span style="font-family: Cinzel, serif; font-size: 16px; color: #F1EEE8">Importe libre</span><span style="font-size: 12px; color: #9F9A90">50 €, 100 €, 150 €…</span></span>
+<span style="font-family: Cinzel, serif; font-size: 20px; color: #E6C98A; white-space: nowrap">Tú eliges</span>
+</a>
+<p style="margin: 8px 0 0; font-size: 11px; letter-spacing: 0.28em; color: #C9A45C; text-transform: uppercase">Consolas · con Rubén</p>
+<a href="https://wa.me/34695418465?text=Hola%20Rub%C3%A9n%2C%20quiero%20la%20tarjeta%20regalo%20%C2%ABMagia%20Nintendo%20Switch%C2%BB.%20%C2%BFMe%20la%20preparas%3F" target="_blank" rel="noopener" class="tr-op" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(201,164,92,0.4); background: radial-gradient(ellipse 80% 90% at 100% 0%, rgba(201,164,92,0.16), transparent 60%), linear-gradient(135deg, #15120c, #090909 60%); color: #E8E6E1">
+<img width="1100" height="1023" src="img/logo.webp" alt="" style="width: 44px; height: auto; aspect-ratio: 1100 / 1023; flex: none; display: block">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1"><span style="font-family: Cinzel, serif; font-size: 16px; color: #F1EEE8">Magia Nintendo Switch</span><span style="font-size: 12px; color: #9F9A90">Para su consola, sin tatuaje</span></span>
+<span style="font-family: Cinzel, serif; font-size: 20px; color: #E6C98A; white-space: nowrap">Consultar</span>
+</a>
+<a href="https://wa.me/34695418465?text=Hola%20Rub%C3%A9n%2C%20quiero%20la%20tarjeta%20regalo%20%C2%ABReparaci%C3%B3n%20de%20consola%C2%BB.%20%C2%BFMe%20la%20preparas%3F" target="_blank" rel="noopener" class="tr-op" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(201,164,92,0.4); background: radial-gradient(ellipse 80% 90% at 100% 0%, rgba(201,164,92,0.16), transparent 60%), linear-gradient(135deg, #15120c, #090909 60%); color: #E8E6E1">
+<img width="1100" height="1023" src="img/logo.webp" alt="" style="width: 44px; height: auto; aspect-ratio: 1100 / 1023; flex: none; display: block">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1"><span style="font-family: Cinzel, serif; font-size: 16px; color: #F1EEE8">Reparación de consola</span><span style="font-size: 12px; color: #9F9A90">PS4, PS5, Switch y retro</span></span>
+<span style="font-family: Cinzel, serif; font-size: 20px; color: #E6C98A; white-space: nowrap">Consultar</span>
+</a>
+</div>
+</dialog>
 </div>
 
 
@@ -665,7 +713,14 @@ function navFix(doc) {
     if (Math.abs(d) > 3) win.scrollBy(0, d);
   }
   var h = function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    var t = e.target && e.target.closest ? e.target : null;
+    var dlg = doc.getElementById('dlg-regalo');
+    if (t && dlg) {
+      if (t.closest('[data-regalo-abrir]')) { e.preventDefault(); e.stopPropagation(); if (dlg.showModal) { dlg.showModal(); dlg.scrollTop = 0; } else { dlg.setAttribute('open', ''); } return; }
+      if (t.closest('[data-regalo-cerrar]') || t === dlg) { e.preventDefault(); e.stopPropagation(); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); return; }
+      if (t.closest('#dlg-regalo a[href^="https://wa.me"]')) { setTimeout(function () { if (dlg.close) dlg.close(); }, 300); return; }
+    }
+    var a = t ? t.closest('a[href^="#"]') : null;
     if (!a || a.id === 'entrar') return;
     var id = a.getAttribute('href').slice(1), el = id && doc.getElementById(id);
     if (!el) return;
