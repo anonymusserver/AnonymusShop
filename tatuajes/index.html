@@ -25,10 +25,10 @@ a{color:#C9A45C;text-decoration:none}a:hover{color:#E6C98A}
 .nav a{color:#A9A398;white-space:nowrap;padding:9px 14px;border:1px solid rgba(201,164,92,0.09);border-radius:999px;background:rgba(255,255,255,0.012);transition:color .3s,border-color .3s,background .3s}.nav a:hover{color:#E6C98A;border-color:rgba(201,164,92,0.28);background:rgba(201,164,92,0.05)}.nav::-webkit-scrollbar{display:none}
 @media(max-width:700px){.nav{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:40px}}
 .cab{background:rgba(7,7,7,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 100vmax rgba(7,7,7,.86);clip-path:inset(0 -100vmax -1px);border-bottom:1px solid rgba(201,164,92,.07)}
-section[id]{scroll-margin-top:124px}
+.ancla{display:block;position:relative;top:-124px;height:0;width:0;overflow:hidden;visibility:hidden;pointer-events:none}.sec{position:relative}
 .mgrid>figure:last-child:nth-child(odd){grid-column:1/-1}
 @media(min-width:701px){.cab{flex-direction:column;justify-content:center !important;gap:12px !important;padding:16px 24px 14px !important}.cab>a{font-size:20px !important;letter-spacing:.32em !important}.nav{justify-content:center;font-size:12.5px !important;gap:10px !important}.nav a{padding:11px 22px !important}}
-@media(max-width:700px){.cab{padding:10px 16px !important;gap:8px !important}section[id]{scroll-margin-top:104px}}
+@media(max-width:700px){.cab{padding:10px 16px !important;gap:8px !important}.ancla{top:-104px}}
 
 
 
@@ -71,7 +71,7 @@ section[id]{scroll-margin-top:124px}
 
 <section id="inicio" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 24px 24px 120px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
 <canvas id="herocv" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none"></canvas>
-<img id="herologo" src="img/logo.webp" alt="Logo Alberto SEM Tattoo" style="width: min(400px, 78%, 44vh); height: auto; aspect-ratio: 1100 / 1023; display: block">
+<img id="herologo" src="img/logo.webp" alt="Logo Alberto SEM Tattoo" style="width: min(360px, 70%, 44vh); height: auto; aspect-ratio: 1100 / 1023; display: block">
 <p style="margin: 0; font-family: Cinzel, serif; font-size: 13px; letter-spacing: 0.4em; color: #C9A45C; text-transform: uppercase">Realismo · Blackwork · Cuadros · Muebles</p>
 <h1 style="margin: 0; max-width: 760px; font-family: Cinzel, serif; font-weight: 400; font-size: clamp(30px, 4.2vw, 50px); line-height: 1.2; color: #F1EEE8">Tinta con alma. Cada pieza, única como quien la lleva.</h1>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px">
@@ -86,7 +86,8 @@ section[id]{scroll-margin-top:124px}
 <p style="margin: 0; font-size: 18px; line-height: 1.75; color: #B9B4AA; font-weight: 300">[Escribe aquí en dos o tres frases quién eres como tatuador: cómo empezaste, qué te mueve y cómo trabajas cada diseño con el cliente.]</p>
 </section>
 
-<section id="trabajos" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<section class="sec" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<span id="trabajos" class="ancla" aria-hidden="true"></span>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 44px">
 <div>
 <p style="margin: 0 0 10px; font-size: 12px; letter-spacing: 0.35em; color: #C9A45C; text-transform: uppercase">Portfolio</p>
@@ -155,7 +156,8 @@ section[id]{scroll-margin-top:124px}
 </div>
 </section>
 
-<section id="ofertas" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<section class="sec" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<span id="ofertas" class="ancla" aria-hidden="true"></span>
 <p style="margin: 0 0 10px; font-size: 12px; letter-spacing: 0.35em; color: #C9A45C; text-transform: uppercase; text-align: center">Este mes</p>
 <h2 style="margin: 0 0 14px; font-family: Cinzel, serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 44px); color: #F1EEE8; text-align: center">Ofertas del mes</h2>
 <p style="margin: 0 auto 48px; max-width: 560px; text-align: center; font-size: 16px; line-height: 1.6; color: #9F9A90">Aprovecha para hacerte ese tattoo que siempre has querido a un muy buen precio.</p>
@@ -179,7 +181,8 @@ section[id]{scroll-margin-top:124px}
 </div>
 </section>
 
-<section id="navidad" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<section class="sec" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<span id="navidad" class="ancla" aria-hidden="true"></span>
 <div style="position: relative; padding: clamp(40px, 8vw, 72px) clamp(20px, 5vw, 40px); text-align: center; border-top: 1px solid rgba(201,164,92,0.3); border-bottom: 1px solid rgba(201,164,92,0.3); background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,164,92,0.08), transparent 70%); display: flex; flex-direction: column; align-items: center; gap: 16px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.2" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.35em; color: #C9A45C; text-transform: uppercase">Edición especial</p>
@@ -202,7 +205,8 @@ section[id]{scroll-margin-top:124px}
 </div>
 </section>
 
-<section id="consolas" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<section class="sec" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<span id="consolas" class="ancla" aria-hidden="true"></span>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 44px">
 <div>
 <p style="margin: 0 0 10px; font-size: 12px; letter-spacing: 0.35em; color: #C9A45C; text-transform: uppercase">En colaboración</p>
@@ -233,7 +237,8 @@ section[id]{scroll-margin-top:124px}
 <p style="margin: 28px 0 0; font-size: 15px; color: #9F9A90">Contacto del técnico: <a href="https://wa.me/34695418465?text=Hola%20Rub%C3%A9n%2C%20vengo%20de%20la%20web%20de%20Alberto%20SEM%20Tattoo" target="_blank" rel="noopener" style="color: #E8E6E1; border-bottom: 1px solid rgba(201,164,92,0.5)">WhatsApp 695 418 465 · Rubén</a> · <a href="https://anonymusserver.github.io/AnonymusShop/" target="_blank" rel="noopener" style="color: #E8E6E1; border-bottom: 1px solid rgba(201,164,92,0.5)">Ver su web de consolas</a></p>
 </section>
 
-<section id="lienzos" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<section class="sec" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<span id="lienzos" class="ancla" aria-hidden="true"></span>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 44px">
 <div>
 <p style="margin: 0 0 10px; font-size: 12px; letter-spacing: 0.35em; color: #C9A45C; text-transform: uppercase">Más allá de la piel</p>
@@ -274,7 +279,8 @@ section[id]{scroll-margin-top:124px}
 <p style="margin: 36px 0 0; text-align: center; font-size: 15px; color: #9F9A90">Cada cuadro es una pieza única. Pregunta por disponibilidad o encarga el tuyo.</p>
 </section>
 
-<section id="muebles" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<section class="sec" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<span id="muebles" class="ancla" aria-hidden="true"></span>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 44px">
 <div>
 <p style="margin: 0 0 10px; font-size: 12px; letter-spacing: 0.35em; color: #C9A45C; text-transform: uppercase">Arte para tu casa</p>
@@ -322,7 +328,8 @@ section[id]{scroll-margin-top:124px}
 </div>
 </section>
 
-<section id="contacto" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 120px">
+<section class="sec" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 120px">
+<span id="contacto" class="ancla" aria-hidden="true"></span>
 <div style="padding: clamp(32px, 7vw, 64px) clamp(20px, 5vw, 40px); border: 1px solid rgba(201,164,92,0.22); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 40px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.35em; color: #C9A45C; text-transform: uppercase">Contacto</p>
@@ -509,15 +516,16 @@ function navFix(doc) {
     if (!a || a.id === 'entrar') return;
     var id = a.getAttribute('href').slice(1), el = id && doc.getElementById(id);
     if (!el) return;
-    e.preventDefault();
+    if (el.classList.contains('ancla')) el = el.parentElement;
+    e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
     var cab = doc.querySelector('.cab');
     var off = (cab ? cab.getBoundingClientRect().height : 0) + 18;
     el.style.scrollMarginTop = off + 'px';
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(function () { var t = el.getBoundingClientRect().top; if (Math.abs(t - off) > 4) el.scrollIntoView({ block: 'start' }); }, 1100);
   };
-  doc.addEventListener('click', h);
-  return function () { doc.removeEventListener('click', h); };
+  doc.addEventListener('click', h, true);
+  return function () { doc.removeEventListener('click', h, true); };
 }
 
 navFix(document);
