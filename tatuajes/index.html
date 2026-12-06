@@ -71,7 +71,7 @@ section[id]{scroll-margin-top:124px}
 
 <section id="inicio" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 24px 24px 120px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
 <canvas id="herocv" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none"></canvas>
-<img id="herologo" src="img/logo.webp" alt="Logo Alberto SEM Tattoo" style="width: min(560px, 88%); height: auto; aspect-ratio: 1100 / 1023; display: block">
+<img id="herologo" src="img/logo.webp" alt="Logo Alberto SEM Tattoo" style="width: min(400px, 78%, 44vh); height: auto; aspect-ratio: 1100 / 1023; display: block">
 <p style="margin: 0; font-family: Cinzel, serif; font-size: 13px; letter-spacing: 0.4em; color: #C9A45C; text-transform: uppercase">Realismo · Blackwork · Cuadros · Muebles</p>
 <h1 style="margin: 0; max-width: 760px; font-family: Cinzel, serif; font-weight: 400; font-size: clamp(30px, 4.2vw, 50px); line-height: 1.2; color: #F1EEE8">Tinta con alma. Cada pieza, única como quien la lleva.</h1>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px">
@@ -503,6 +503,24 @@ function heroConst(root, cv, img, PTS, pal, delay, slow, period) {
   at(delay || 0, cycle);
   return function () { dead = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); };
 }
+function navFix(doc) {
+  var h = function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || a.id === 'entrar') return;
+    var id = a.getAttribute('href').slice(1), el = id && doc.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    var cab = doc.querySelector('.cab');
+    var off = (cab ? cab.getBoundingClientRect().height : 0) + 18;
+    el.style.scrollMarginTop = off + 'px';
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { var t = el.getBoundingClientRect().top; if (Math.abs(t - off) > 4) el.scrollIntoView({ block: 'start' }); }, 1100);
+  };
+  doc.addEventListener('click', h);
+  return function () { doc.removeEventListener('click', h); };
+}
+
+navFix(document);
 
 var __hs=false; function startHero(){ if(__hs) return; __hs=true; heroConst(document.getElementById('inicio'),document.getElementById('herocv'),document.getElementById('herologo'),PTS_H,PAL_H,20000,2.2,20000); }
 document.getElementById('entrar').addEventListener('click',startHero);
