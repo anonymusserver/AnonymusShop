@@ -735,6 +735,12 @@ function navFix(doc) {
     var stop = function () { tk++; win.removeEventListener('wheel', stop); win.removeEventListener('touchstart', stop); };
     setTimeout(function () { win.addEventListener('wheel', stop, { once: true }); win.addEventListener('touchstart', stop, { once: true }); }, 50);
   };
+  win.__atrasApp = function () {
+    var d = doc.getElementById('dlg-regalo');
+    if (d && d.open) { d.close(); return true; }
+    if (!doc.getElementById('intro') && win.scrollY > 300) { win.scrollTo({ top: 0, behavior: 'smooth' }); return true; }
+    return false;
+  };
   doc.addEventListener('click', h, true);
   return function () { doc.removeEventListener('click', h, true); };
 }
