@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alberto SEM Tattoo · Tatuajes, cuadros y muebles artísticos</title>
+<meta name="description" content="Alberto SEM Tattoo: realismo, blackwork, lettering y retratos. Cuadros y lienzos pintados a mano, muebles artísticos y ofertas cada mes.">
+<meta property="og:title" content="Alberto SEM Tattoo">
+<meta property="og:description" content="Tatuajes, cuadros y muebles artísticos. Ofertas cada mes.">
+<meta property="og:image" content="img/portada.jpg">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;background:#070707;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;overflow-x:clip;max-width:100%}
+img{max-width:100%}
+*{-webkit-tap-highlight-color:transparent}
+
+body{margin:0;background:#070707}
+a{color:#C9A45C;text-decoration:none}a:hover{color:#E6C98A}
+.pieza img{-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 78%,transparent);mask-composite:intersect;transition:transform .6s ease}
+.pieza:hover img{transform:scale(1.03)}
+.nav a{color:#A9A398;white-space:nowrap;padding:9px 14px;border:1px solid rgba(201,164,92,0.09);border-radius:999px;background:rgba(255,255,255,0.012);transition:color .3s,border-color .3s,background .3s}.nav a:hover{color:#E6C98A;border-color:rgba(201,164,92,0.28);background:rgba(201,164,92,0.05)}.nav::-webkit-scrollbar{display:none}
+@media(max-width:700px){.nav{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:40px}}
+.cab{background:rgba(7,7,7,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 100vmax rgba(7,7,7,.86);clip-path:inset(0 -100vmax -1px);border-bottom:1px solid rgba(201,164,92,.07)}
+section[id]{scroll-margin-top:124px}
+.mgrid>figure:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:701px){.cab{flex-direction:column;justify-content:center !important;gap:12px !important;padding:16px 24px 14px !important}.cab>a{font-size:20px !important;letter-spacing:.32em !important}.nav{justify-content:center;font-size:12.5px !important;gap:10px !important}.nav a{padding:11px 22px !important}}
+@media(max-width:700px){.cab{padding:10px 16px !important;gap:8px !important}section[id]{scroll-margin-top:104px}}
+
+
+
+.ix-smoke{position:absolute;border-radius:50%;filter:blur(70px);animation:ixDrift 16s ease-in-out infinite alternate}
+@keyframes ixDrift{from{transform:translate(-6%,3%) scale(1)}to{transform:translate(6%,-4%) scale(1.2)}}
+.ix-logo{animation:ixIn 3.1s 7.7s ease-out both}
+@keyframes ixIn{from{opacity:0;filter:blur(6px) brightness(1.9)}to{opacity:1;filter:blur(0) brightness(1)}}
+.ix-shine{-webkit-mask:url(img/logo-brillo.webp) center/contain no-repeat;mask:url(img/logo-brillo.webp) center/contain no-repeat;background:linear-gradient(110deg,transparent 42%,rgba(255,232,180,.9) 50%,transparent 58%) 0 0/300% 100% no-repeat;mix-blend-mode:screen;animation:ixShine 6s 10.6s ease-in-out infinite both}
+@keyframes ixShine{0%{background-position:100% 0}40%,100%{background-position:0% 0}}
+.ix-ring{animation:ixSpin 80s linear infinite,ixFade 4.4s 7.3s both}
+@keyframes ixSpin{to{transform:rotate(360deg)}}
+.ix-spark{position:absolute;bottom:-12px;border-radius:50%;background:#F0D9A4;box-shadow:0 0 10px 2px rgba(201,164,92,.7);animation-name:ixRise;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes ixRise{0%{transform:translate(0,0);opacity:0}12%{opacity:.95}100%{transform:translate(30px,-110vh);opacity:0}}
+.ix-late{animation:ixFade 2s 9.9s both}
+@keyframes ixFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ix-btn{transition:background .4s,color .4s,box-shadow .4s}
+.ix-btn:hover{background:#C9A45C;color:#0A0A0A !important;box-shadow:0 0 40px rgba(201,164,92,.45)}
+@media (max-width:640px){p.ix-late{letter-spacing:.3em !important;font-size:11px !important;text-align:center}}
+@media (prefers-reduced-motion:reduce){.ix-smoke,.ix-spark,.ix-shine,.ix-ring,.ix-logo,.ix-late{animation:none}}
+
+@media (max-width:640px){#intro p{letter-spacing:.3em !important;font-size:11px !important;text-align:center}}
+</style>
+</head>
+<body>
+
+<div style="min-height: 100vh; min-height: 100svh; background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(201,164,92,0.07), transparent 70%), #070707; color: #E8E6E1; font-family: Inter, system-ui, sans-serif; overflow-x: clip">
+
+<header class="cab" style="position: sticky; top: 0; z-index: 50; max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#inicio" style="font-family: Cinzel, serif; font-weight: 700; letter-spacing: 0.18em; font-size: 15px; color: #E8E6E1">ALBERTO SEM</a>
+<nav class="nav" style="display: flex; gap: 6px; max-width: 100%; overflow-x: auto; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; scrollbar-width: none">
+<a href="#trabajos">Trabajos</a>
+<a href="#ofertas">Ofertas</a>
+<a href="#navidad">Navidad</a>
+<a href="#consolas">Consolas</a>
+<a href="#lienzos">Cuadros</a>
+<a href="#muebles">Muebles</a>
+<a href="#contacto">Contacto</a>
+</nav>
+</header>
+
+<section id="inicio" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 24px 24px 120px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
+<canvas id="herocv" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none"></canvas>
+<img id="herologo" src="img/logo.webp" alt="Logo Alberto SEM Tattoo" style="width: min(560px, 88%); height: auto; aspect-ratio: 1100 / 1023; display: block">
+<p style="margin: 0; font-family: Cinzel, serif; font-size: 13px; letter-spacing: 0.4em; color: #C9A45C; text-transform: uppercase">Realismo · Blackwork · Cuadros · Muebles</p>
+<h1 style="margin: 0; max-width: 760px; font-family: Cinzel, serif; font-weight: 400; font-size: clamp(30px, 4.2vw, 50px); line-height: 1.2; color: #F1EEE8">Tinta con alma. Cada pieza, única como quien la lleva.</h1>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px">
+<a href="https://wa.me/34722557520?text=Hola%20Alberto%2C%20quiero%20pedir%20cita" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 30px; background: #C9A45C; color: #0A0A0A; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 2px">Pide tu cita</a>
+<a href="#trabajos" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 30px; border: 1px solid rgba(201,164,92,0.45); color: #E8E6E1; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 2px">Ver trabajos</a>
+</div>
+</section>
+
+<section style="max-width: 820px; margin: 0 auto; padding: 0 24px 120px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<div style="width: 1px; height: 64px; background: linear-gradient(to bottom, transparent, #C9A45C)"></div>
+<h2 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: 28px; letter-spacing: 0.08em; color: #F1EEE8">Mi esencia</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.75; color: #B9B4AA; font-weight: 300">[Escribe aquí en dos o tres frases quién eres como tatuador: cómo empezaste, qué te mueve y cómo trabajas cada diseño con el cliente.]</p>
+</section>
+
+<section id="trabajos" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 44px">
+<div>
+<p style="margin: 0 0 10px; font-size: 12px; letter-spacing: 0.35em; color: #C9A45C; text-transform: uppercase">Portfolio</p>
+<h2 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 44px); color: #F1EEE8">Trabajos</h2>
+</div>
+<p style="margin: 0; max-width: 380px; font-size: 15px; line-height: 1.6; color: #9F9A90">Realismo en negro y gris, color, blackwork, lettering y retratos de mascotas. Diseños hechos a medida.</p>
+</div>
+<div style="columns: 280px 4; column-gap: 18px">
+
+<figure class="pieza" style="margin: 0 0 18px; break-inside: avoid; position: relative; overflow: hidden; background: transparent">
+<img loading="lazy" src="img/fenix.webp" alt="Fénix" style="width: 100%; height: auto; display: block">
+<figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: Cinzel, serif; font-size: 16px; color: #F1EEE8">Fénix</span>
+<span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #C9A45C">Realismo black & grey</span>
+</figcaption>
+</figure>
+
+<figure class="pieza" style="margin: 0 0 18px; break-inside: avoid; position: relative; overflow: hidden; background: transparent">
+<img loading="lazy" src="img/bola-de-dragon.webp" alt="Bola de Dragón" style="width: 100%; height: auto; display: block">
+<figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: Cinzel, serif; font-size: 16px; color: #F1EEE8">Bola de Dragón</span>
+<span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #C9A45C">Manga completa</span>
+</figcaption>
+</figure>
+
+<figure class="pieza" style="margin: 0 0 18px; break-inside: avoid; position: relative; overflow: hidden; background: transparent">
+<img loading="lazy" src="img/angel-one-life.webp" alt="One Life" style="width: 100%; height: auto; display: block">
+<figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: Cinzel, serif; font-size: 16px; color: #F1EEE8">One Life</span>
+<span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #C9A45C">Realismo y lettering</span>
+</figcaption>
+</figure>
+
+<figure class="pieza" style="margin: 0 0 18px; break-inside: avoid; position: relative; overflow: hidden; background: transparent">
+<img loading="lazy" src="img/vikingo.webp" alt="Vikingo" style="width: 100%; height: auto; display: block">
+<figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: Cinzel, serif; font-size: 16px; color: #F1EEE8">Vikingo</span>
+<span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #C9A45C">Realismo</span>
+</figcaption>
+</figure>
+
+<figure class="pieza" style="margin: 0 0 18px; break-inside: avoid; position: relative; overflow: hidden; background: transparent">
+<img loading="lazy" src="img/gracias-padres.webp" alt="Gracias a mis padres" style="width: 100%; height: auto; display: block">
+<figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: Cinzel, serif; font-size: 16px; color: #F1EEE8">Gracias a mis padres</span>
+<span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #C9A45C">Lettering · brazo completo</span>
+</figcaption>
+</figure>
+
+<figure class="pieza" style="margin: 0 0 18px; break-inside: avoid; position: relative; overflow: hidden; background: transparent">
+<img loading="lazy" src="img/faro-reloj.webp" alt="Faro y reloj" style="width: 100%; height: auto; display: block">
+<figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: Cinzel, serif; font-size: 16px; color: #F1EEE8">Faro y reloj</span>
+<span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #C9A45C">Realismo</span>
+</figcaption>
+</figure>
+
+<figure class="pieza" style="margin: 0 0 18px; break-inside: avoid; position: relative; overflow: hidden; background: transparent">
+<img loading="lazy" src="img/rosa-columna.webp" alt="Rosa y columna" style="width: 100%; height: auto; display: block">
+<figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: Cinzel, serif; font-size: 16px; color: #F1EEE8">Rosa y columna</span>
+<span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #C9A45C">Fine line · lettering</span>
+</figcaption>
+</figure>
+
+</div>
+</section>
+
+<section id="ofertas" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<p style="margin: 0 0 10px; font-size: 12px; letter-spacing: 0.35em; color: #C9A45C; text-transform: uppercase; text-align: center">Este mes</p>
+<h2 style="margin: 0 0 14px; font-family: Cinzel, serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 44px); color: #F1EEE8; text-align: center">Ofertas del mes</h2>
+<p style="margin: 0 auto 48px; max-width: 560px; text-align: center; font-size: 16px; line-height: 1.6; color: #9F9A90">Aprovecha para hacerte ese tattoo que siempre has querido a un muy buen precio.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px">
+<article style="position: relative; padding: clamp(28px, 6vw, 48px) clamp(20px, 5vw, 40px); border: 1px solid rgba(201,164,92,0.28); background: linear-gradient(160deg, rgba(201,164,92,0.06), rgba(0,0,0,0) 55%); display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #C9A45C">Promoción tattoo</span>
+<h3 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: 30px; color: #F1EEE8">Antebrazo completo</h3>
+<p style="margin: 6px 0 0; font-family: Cinzel, serif; font-size: 72px; line-height: 1; color: #E6C98A">170€</p>
+<p style="margin: 8px 0 0; font-size: 14px; color: #9F9A90">Pregunta sin compromiso.</p>
+</article>
+<article style="position: relative; padding: clamp(28px, 6vw, 48px) clamp(20px, 5vw, 40px); border: 1px solid rgba(201,164,92,0.28); background: linear-gradient(160deg, rgba(201,164,92,0.06), rgba(0,0,0,0) 55%); display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #C9A45C">Promoción</span>
+<h3 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: 30px; color: #F1EEE8">Minitattoos</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; margin-top: 6px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; letter-spacing: 0.15em; color: #9F9A90">1 TATTOO</span><span style="font-family: Cinzel, serif; font-size: 44px; color: #E6C98A">30€</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; letter-spacing: 0.15em; color: #9F9A90">2 TATTOOS</span><span style="font-family: Cinzel, serif; font-size: 44px; color: #E6C98A">50€</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; letter-spacing: 0.15em; color: #9F9A90">3 TATTOOS</span><span style="font-family: Cinzel, serif; font-size: 44px; color: #E6C98A">60€</span></div>
+</div>
+<p style="margin: 8px 0 0; font-size: 14px; color: #9F9A90">Nombres, símbolos, líneas finas y pequeños diseños.</p>
+</article>
+</div>
+</section>
+
+<section id="navidad" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<div style="position: relative; padding: clamp(40px, 8vw, 72px) clamp(20px, 5vw, 40px); text-align: center; border-top: 1px solid rgba(201,164,92,0.3); border-bottom: 1px solid rgba(201,164,92,0.3); background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,164,92,0.08), transparent 70%); display: flex; flex-direction: column; align-items: center; gap: 16px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.2" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.35em; color: #C9A45C; text-transform: uppercase">Edición especial</p>
+<h2 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: clamp(32px, 4vw, 52px); color: #F1EEE8">Navidad en tinta</h2>
+<p style="margin: 0; max-width: 600px; font-size: 17px; line-height: 1.7; color: #B9B4AA">[Oferta de Navidad: qué incluye, precio y fechas.]</p>
+<p style="margin: 0; font-size: 15px; color: #C9A45C">[Tarjetas regalo: precio]</p>
+</div>
+<div style="margin-top: 32px; padding: clamp(28px, 6vw, 48px) clamp(20px, 5vw, 40px); border: 1px solid rgba(201,164,92,0.45); background: radial-gradient(ellipse 70% 90% at 100% 0%, rgba(201,164,92,0.10), transparent 60%); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Pack Navidad · En colaboración</span>
+<h3 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; color: #F1EEE8">Hazte tu tatuaje y la magia de tu consola te sale gratis</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B9B4AA">Este diciembre, con tu tatuaje te llevas gratis la magia de tu consola, de la mano de nuestro técnico colaborador.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #B9B4AA">
+<span style="display: flex; gap: 12px; align-items: baseline"><span style="color: #C9A45C">01</span>[Qué tatuajes entran: tamaño o precio mínimo]</span>
+<span style="display: flex; gap: 12px; align-items: baseline"><span style="color: #C9A45C">02</span>[Qué consolas entran: PS4, PS5, Switch…]</span>
+<span style="display: flex; gap: 12px; align-items: baseline"><span style="color: #C9A45C">03</span>[Fechas de la promoción]</span>
+<a href="#contacto" style="margin-top: 10px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; background: #C9A45C; color: #0A0A0A; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 2px">Reservar el pack</a>
+</div>
+</div>
+</section>
+
+<section id="consolas" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 44px">
+<div>
+<p style="margin: 0 0 10px; font-size: 12px; letter-spacing: 0.35em; color: #C9A45C; text-transform: uppercase">En colaboración</p>
+<h2 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 44px); color: #F1EEE8">Consolas: reparación y magia</h2>
+</div>
+<p style="margin: 0; max-width: 420px; font-size: 15px; line-height: 1.6; color: #9F9A90">Rubén Blanco Sevilla, técnico informático, repara tu consola y le hace magia. También tiene consolas a la venta para regalar en Navidad.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px">
+<article style="padding: 36px 30px; border: 1px solid rgba(201,164,92,0.22); display: flex; flex-direction: column; gap: 12px">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.4" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+<h3 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: 22px; color: #F1EEE8">Reparación</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9F9A90">PS4, PS5, Nintendo Switch y consolas retro.</p>
+<p style="margin: 4px 0 0; font-size: 14px; color: #C9A45C">[Desde … €]</p>
+</article>
+<article style="padding: 36px 30px; border: 1px solid rgba(201,164,92,0.22); display: flex; flex-direction: column; gap: 12px">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.4" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+<h3 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: 22px; color: #F1EEE8">Magia en consolas</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9F9A90">[Qué incluye la magia]</p>
+<p style="margin: 4px 0 0; font-size: 14px; color: #C9A45C">Gratis con tu tatuaje en el Pack Navidad</p>
+</article>
+<article style="padding: 36px 30px; border: 1px solid rgba(201,164,92,0.22); display: flex; flex-direction: column; gap: 12px">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="0.9"/><circle cx="18" cy="13" r="0.9"/></svg>
+<h3 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: 22px; color: #F1EEE8">Consolas a la venta</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9F9A90">[Modelos disponibles para Navidad]</p>
+<p style="margin: 4px 0 0; font-size: 14px; color: #C9A45C">[Precios]</p>
+</article>
+</div>
+<p style="margin: 28px 0 0; font-size: 15px; color: #9F9A90">Contacto del técnico: <a href="https://wa.me/34695418465?text=Hola%20Rub%C3%A9n%2C%20vengo%20de%20la%20web%20de%20Alberto%20SEM%20Tattoo" target="_blank" rel="noopener" style="color: #E8E6E1; border-bottom: 1px solid rgba(201,164,92,0.5)">WhatsApp 695 418 465 · Rubén</a> · <a href="https://anonymusserver.github.io/AnonymusShop/" target="_blank" rel="noopener" style="color: #E8E6E1; border-bottom: 1px solid rgba(201,164,92,0.5)">Ver su web de consolas</a></p>
+</section>
+
+<section id="lienzos" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 44px">
+<div>
+<p style="margin: 0 0 10px; font-size: 12px; letter-spacing: 0.35em; color: #C9A45C; text-transform: uppercase">Más allá de la piel</p>
+<h2 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 44px); color: #F1EEE8">Cuadros y lienzos</h2>
+</div>
+<p style="margin: 0; max-width: 380px; font-size: 15px; line-height: 1.6; color: #9F9A90">Pintura a mano sobre lienzo: color, carácter y el mismo estilo que llevo a la piel. También por encargo.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 18px">
+<figure class="obra" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 20px 8px 26px">
+<div style="height: 420px; width: 100%; display: flex; align-items: center; justify-content: center"><img loading="lazy" src="img/reina-africana-halo.webp" alt="Reina africana" style="max-width: 100%; max-height: 420px; width: auto; height: auto; display: block"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">Reina africana</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Lienzo</span></figcaption>
+</figure>
+<figure class="obra" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 20px 8px 26px">
+<div style="height: 420px; width: 100%; display: flex; align-items: center; justify-content: center"><img loading="lazy" src="img/oni-hexagonal-halo.webp" alt="Oni" style="max-width: 100%; max-height: 420px; width: auto; height: auto; display: block"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">Oni</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Lienzo hexagonal</span></figcaption>
+</figure>
+<figure class="obra" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 20px 8px 26px">
+<div style="height: 420px; width: 100%; display: flex; align-items: center; justify-content: center"><img loading="lazy" src="img/gorila-puro-halo.webp" alt="Gorila con puro" style="max-width: 100%; max-height: 420px; width: auto; height: auto; display: block"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">Gorila con puro</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Lienzo</span></figcaption>
+</figure>
+<figure class="obra" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 20px 8px 26px">
+<div style="height: 420px; width: 100%; display: flex; align-items: center; justify-content: center"><img loading="lazy" src="img/calavera-corona-halo.webp" alt="Calavera coronada" style="max-width: 100%; max-height: 420px; width: auto; height: auto; display: block"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">Calavera coronada</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Lienzo vertical</span></figcaption>
+</figure>
+<figure class="obra" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 20px 8px 26px">
+<div style="height: 420px; width: 100%; display: flex; align-items: center; justify-content: center"><img loading="lazy" src="img/gorila-katana-halo.webp" alt="Gorila samurái" style="max-width: 100%; max-height: 420px; width: auto; height: auto; display: block"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">Gorila samurái</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Lienzo vertical</span></figcaption>
+</figure>
+<figure class="obra" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 20px 8px 26px">
+<div style="height: 420px; width: 100%; display: flex; align-items: center; justify-content: center"><img loading="lazy" src="img/rana-samurai-halo.webp" alt="Rana samurái" style="max-width: 100%; max-height: 420px; width: auto; height: auto; display: block"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">Rana samurái</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Lienzo</span></figcaption>
+</figure>
+<figure class="obra" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 20px 8px 26px">
+<div style="height: 420px; width: 100%; display: flex; align-items: center; justify-content: center"><img loading="lazy" src="img/my-baby-girl-halo.webp" alt="My Baby Girl" style="max-width: 100%; max-height: 420px; width: auto; height: auto; display: block"></div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">My Baby Girl</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Lienzo</span></figcaption>
+</figure>
+</div>
+<p style="margin: 36px 0 0; text-align: center; font-size: 15px; color: #9F9A90">Cada cuadro es una pieza única. Pregunta por disponibilidad o encarga el tuyo.</p>
+</section>
+
+<section id="muebles" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 140px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 44px">
+<div>
+<p style="margin: 0 0 10px; font-size: 12px; letter-spacing: 0.35em; color: #C9A45C; text-transform: uppercase">Arte para tu casa</p>
+<h2 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 44px); color: #F1EEE8">Muebles artísticos</h2>
+</div>
+<p style="margin: 0; max-width: 420px; font-size: 15px; line-height: 1.6; color: #9F9A90">Cómodas, aparadores y cajoneras pintados a mano que se convierten en piezas únicas. Trae tu mueble o encárgame uno.</p>
+</div>
+<div class="mgrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); align-items: end; gap: 56px 32px; max-width: 1100px; margin: 0 auto">
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%">
+<img src="img/mueble-flamenco-fade.webp" alt="Flamenco" style="display: block; width: auto; max-width: 100%; height: auto; max-height: min(900px, 165vw, 68svh)">
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">Flamenco</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Cómoda alta · graffiti</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%">
+<img src="img/mueble-cajonera-luna-fade.webp" alt="Cajonera Flores, fuego y luna" style="display: block; width: 100%; max-width: 900px; height: auto">
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">Flores, fuego y luna</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Cajonera · pintada a mano</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%">
+<img src="img/mueble-mesa-gafas-fade.webp" alt="Mesa auxiliar pop art" style="display: block; width: auto; max-width: 100%; height: auto; max-height: min(820px, 150vw, 68svh)">
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">Mirada pop</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Mesa auxiliar · pop art</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%">
+<img src="img/mueble-comoda-sonrisa-fade.webp" alt="Cómoda Sonrisa pop" style="display: block; width: auto; max-width: 100%; height: auto; max-height: min(820px, 150vw, 68svh)">
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">Sonrisa pop</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Cómoda · pintada a mano</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%">
+<img src="img/mueble-labios-bala.webp" alt="Labios y bala" style="display: block; width: auto; max-width: 100%; height: auto; max-height: min(820px, 150vw, 68svh)">
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">Labios y bala</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Mesilla · pop art</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%">
+<img src="img/mueble-miradas.webp" alt="Miradas" style="display: block; width: auto; max-width: 100%; height: auto; max-height: min(820px, 150vw, 68svh)">
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">Miradas</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Cómoda · blanco y negro</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%">
+<img src="img/puerta-flores.webp" alt="Flores" style="display: block; width: auto; max-width: 100%; height: auto; max-height: min(820px, 150vw, 68svh)">
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">Flores</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Puerta pintada a mano</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%">
+<img src="img/puerta-hojas.webp" alt="Hojas" style="display: block; width: auto; max-width: 100%; height: auto; max-height: min(820px, 150vw, 68svh)">
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">Hojas</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Puerta pintada a mano</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%">
+<img src="img/pieza-amapolas.webp" alt="Amapolas" style="display: block; width: auto; max-width: 100%; height: auto; max-height: min(820px, 150vw, 68svh)">
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span style="font-family: Cinzel, serif; font-size: 18px; color: #F1EEE8">Amapolas</span><span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A45C">Pieza mural con marco</span></figcaption>
+</figure>
+</div>
+</section>
+
+<section id="contacto" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 120px">
+<div style="padding: clamp(32px, 7vw, 64px) clamp(20px, 5vw, 40px); border: 1px solid rgba(201,164,92,0.22); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 40px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.35em; color: #C9A45C; text-transform: uppercase">Contacto</p>
+<h2 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: clamp(28px, 3.2vw, 40px); color: #F1EEE8">Cuéntame tu idea</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #9F9A90">Escríbeme y diseñamos juntos tu próximo tatuaje. Pregunta sin compromiso.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 16px">
+<a href="https://www.instagram.com/alberto_tattoosem/" style="display: flex; align-items: center; gap: 12px; min-height: 44px; color: #E8E6E1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="#C9A45C"/></svg>@alberto_tattoosem</a>
+<a href="https://wa.me/34722557520?text=Hola%20Alberto%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20tatuaje" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 44px; color: #E8E6E1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp 722 55 75 20 · Alberto</a>
+<span style="display: flex; align-items: center; gap: 12px; min-height: 44px; color: #B9B4AA"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>[Dirección o ciudad]</span>
+<span style="display: flex; align-items: center; gap: 12px; min-height: 44px; color: #B9B4AA"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>[Horario · solo con cita previa]</span>
+</div>
+</div>
+</section>
+
+<footer style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 13px; color: #8A857C">
+<span style="font-family: Cinzel, serif; letter-spacing: 0.18em; color: #BDB8AE">ALBERTO SEM TATTOO</span>
+<span>© 2026 · Todos los trabajos son originales del artista</span>
+</footer>
+</div>
+
+
+<div id="intro" style="position: fixed; inset: 0; z-index: 100; min-height: 100vh; overflow-y: auto; min-height: 100svh; box-sizing: border-box; padding: max(32px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); background: radial-gradient(ellipse 55% 50% at 50% 48%, #121008 0%, #050505 70%); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; color: #E8E6E1; font-family: Inter, system-ui, sans-serif">
+<div class="ix-smoke" aria-hidden="true" style="width: 70vw; height: 70vw; left: -25vw; top: -35vw; background: rgba(201,164,92,0.10)"></div>
+<div class="ix-smoke" aria-hidden="true" style="width: 60vw; height: 60vw; right: -22vw; bottom: -30vw; background: rgba(150,150,150,0.08); animation-delay: -7s"></div>
+<div class="ix-smoke" aria-hidden="true" style="width: 40vw; height: 40vw; left: 30vw; top: 20vh; background: rgba(201,164,92,0.06); animation-duration: 22s"></div>
+
+<span class="ix-spark" aria-hidden="true" style="left: 18%; width: 1.1px; height: 1.1px; animation-duration: 10.7s; animation-delay: -3.8s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 74%; width: 1.2px; height: 1.2px; animation-duration: 12.2s; animation-delay: -14.9s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 56%; width: 1.9px; height: 1.9px; animation-duration: 11.0s; animation-delay: -9.7s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 45%; width: 1.8px; height: 1.8px; animation-duration: 17.0s; animation-delay: -0.6s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 27%; width: 3.4px; height: 3.4px; animation-duration: 14.2s; animation-delay: -1.9s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 82%; width: 2.3px; height: 2.3px; animation-duration: 17.1s; animation-delay: -4.8s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 75%; width: 2.4px; height: 2.4px; animation-duration: 14.9s; animation-delay: -17.5s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 50%; width: 2.4px; height: 2.4px; animation-duration: 9.2s; animation-delay: -7.7s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 52%; width: 2.4px; height: 2.4px; animation-duration: 16.4s; animation-delay: -0.1s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 52%; width: 2.4px; height: 2.4px; animation-duration: 8.6s; animation-delay: -9.0s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 2%; width: 1.9px; height: 1.9px; animation-duration: 10.9s; animation-delay: -10.4s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 59%; width: 3.3px; height: 3.3px; animation-duration: 15.4s; animation-delay: -13.3s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 61%; width: 3.0px; height: 3.0px; animation-duration: 14.3s; animation-delay: -11.4s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 40%; width: 1.5px; height: 1.5px; animation-duration: 9.3s; animation-delay: -0.4s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 85%; width: 2.9px; height: 2.9px; animation-duration: 8.6s; animation-delay: -7.6s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 34%; width: 2.7px; height: 2.7px; animation-duration: 10.1s; animation-delay: -6.3s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 42%; width: 3.4px; height: 3.4px; animation-duration: 12.9s; animation-delay: -4.4s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 24%; width: 2.1px; height: 2.1px; animation-duration: 12.4s; animation-delay: -8.4s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 99%; width: 3.3px; height: 3.3px; animation-duration: 9.6s; animation-delay: -6.0s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 71%; width: 2.3px; height: 2.3px; animation-duration: 8.3s; animation-delay: -16.1s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 87%; width: 2.3px; height: 2.3px; animation-duration: 9.4s; animation-delay: -14.7s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 85%; width: 2.2px; height: 2.2px; animation-duration: 14.2s; animation-delay: -7.7s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 4%; width: 1.3px; height: 1.3px; animation-duration: 15.9s; animation-delay: -17.2s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 63%; width: 1.2px; height: 1.2px; animation-duration: 9.9s; animation-delay: -7.7s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 93%; width: 2.0px; height: 2.0px; animation-duration: 9.8s; animation-delay: -14.2s"></span>
+
+<span class="ix-spark" aria-hidden="true" style="left: 23%; width: 3.2px; height: 3.2px; animation-duration: 9.0s; animation-delay: -8.0s"></span>
+
+<canvas id="ixcv" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none"></canvas>
+<div style="position: relative; z-index: 2; width: min(640px, 86vw, 58vh)">
+<svg class="ix-ring" viewBox="0 0 200 200" aria-hidden="true" style="position: absolute; left: -9%; top: -12%; width: 118%; height: 124%; overflow: visible"><circle cx="100" cy="100" r="96" fill="none" stroke="rgba(201,164,92,0.35)" stroke-width="0.4" stroke-dasharray="1 3.2"/><circle cx="100" cy="100" r="99" fill="none" stroke="rgba(201,164,92,0.18)" stroke-width="0.25"/></svg>
+<img id="ixlogo" class="ix-logo" src="img/logo.webp" alt="Alberto SEM Tattoo" style="position: relative; width: 100%; height: auto; aspect-ratio: 1100 / 1023; display: block">
+<div class="ix-shine" aria-hidden="true" style="position: absolute; inset: 0"></div>
+</div>
+<p class="ix-late" style="position: relative; z-index: 2; margin: 0; font-family: Cinzel, serif; font-size: 13px; letter-spacing: 0.5em; text-transform: uppercase; color: #C9A45C">Tattoo · Cuadros · Muebles</p>
+<a class="ix-late ix-btn" href="#inicio" id="entrar" style="position: relative; z-index: 4; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 46px; border: 1px solid rgba(201,164,92,0.6); color: #E8E6E1; font-family: Cinzel, serif; font-size: 15px; letter-spacing: 0.35em; text-transform: uppercase; border-radius: 2px">Entrar</a>
+</div>
+
+<script>
+(function(){
+var root=document.getElementById('intro'), cv=document.getElementById('ixcv'), img=document.getElementById('ixlogo');
+document.documentElement.style.overflow='hidden';
+function salir(e){ if(e) e.preventDefault(); root.style.transition='opacity .9s ease, filter .9s ease'; root.style.opacity='0'; root.style.filter='blur(6px)'; document.documentElement.style.overflow=''; setTimeout(function(){ root.remove(); },900); window.scrollTo(0,0); }
+document.getElementById('entrar').addEventListener('click',salir);
+function heroConst(root, cv, img, PTS, pal, delay, slow, period) {
+  slow = slow || 1; period = period || 20000;
+  if (!root || !cv || !img) return function () {};
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { cv.style.display = 'none'; return function () {}; }
+  var B = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
+  var seed = 11, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  var ps = [];
+  for (var i = 0; i < PTS.length / 5; i++) {
+    var s = PTS.substr(i * 5, 5);
+    ps.push({ u: (B.indexOf(s[0]) * 64 + B.indexOf(s[1])) / 4095, v: (B.indexOf(s[2]) * 64 + B.indexOf(s[3])) / 4095, c: B.indexOf(s[4]), a: rnd() * Math.PI * 2, ph: Math.acos(2 * rnd() - 1), d: rnd(), w: 0.6 + rnd() * 1.2, X: rnd(), Y: rnd(), n: i % 11 === 0 });
+  }
+  ps.sort(function (p, q) { return p.c - q.c; });
+  var glow = document.createElement('canvas'); glow.width = glow.height = 48;
+  (function () { var g = glow.getContext('2d'), gr = g.createRadialGradient(24, 24, 0, 24, 24, 24); gr.addColorStop(0, 'rgba(255,236,190,1)'); gr.addColorStop(0.3, 'rgba(230,201,138,0.45)'); gr.addColorStop(1, 'rgba(201,164,92,0)'); g.fillStyle = gr; g.fillRect(0, 0, 48, 48); })();
+  var ctx = cv.getContext('2d'), b, dpr, raf, timers = [], dead = false;
+  function layout() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var rr = root.getBoundingClientRect(), ir = img.getBoundingClientRect();
+    cv.width = Math.round(rr.width * dpr); cv.height = Math.round(rr.height * dpr);
+    b = { x: ir.left - rr.left, y: ir.top - rr.top, w: ir.width, h: ir.height, W: rr.width, H: rr.height };
+  }
+  function clamp(x) { return Math.min(1, Math.max(0, x)); }
+  function draw(t) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, b.W, b.H);
+    ctx.globalCompositeOperation = 'lighter';
+    var size = Math.max(1.2, b.w / 260 * 0.95);
+    var fade = t < 3.5 ? 1 : Math.max(0, 1 - (t - 3.5) / 1.2);
+    var nodes = [], cur = -1;
+    for (var i = 0; i < ps.length; i++) {
+      var p = ps[i], tx = b.x + p.u * b.w, ty = b.y + p.v * b.h;
+      var dx = Math.sin(t * 0.7 * p.w + p.a) * 18, dy = Math.cos(t * 0.6 * p.w + p.ph * 3) * 14;
+      var sx = p.X * b.W + dx, sy = p.Y * b.H + dy;
+      var k = clamp((t - 2.3 - p.d * 0.3) / 0.75), e = k < 0.5 ? 8 * k * k * k * k : 1 - Math.pow(-2 * k + 2, 4) / 2;
+      var tw = 0.55 + 0.45 * Math.sin(t * 3 + p.a * 5);
+      var q = { x: sx + (tx - sx) * e, y: sy + (ty - sy) * e, a: Math.min(1, t * 1.2) * (p.n ? 1 : (0.35 + 0.65 * e) * (e > 0.99 ? 1 : tw)), s: size * (p.n ? 1.8 - e * 0.8 : 0.9 + e * 0.1), e: e };
+      if (p.n) nodes.push(q);
+      if (q.a <= 0) continue;
+      ctx.globalAlpha = Math.min(1, q.a) * fade;
+      if (p.c !== cur) { cur = p.c; ctx.fillStyle = pal[cur]; }
+      ctx.fillRect(q.x - q.s / 2, q.y - q.s / 2, q.s, q.s);
+    }
+    if (fade > 0) {
+      var D = Math.min(150, b.W * 0.11);
+      ctx.lineWidth = 0.7; ctx.strokeStyle = '#C9A45C';
+      for (var a = 0; a < nodes.length; a++) {
+        var A = nodes[a], lf = 1 - A.e;
+        if (lf <= 0.02) continue;
+        for (var j = a + 1; j < nodes.length; j++) {
+          var C = nodes[j], ddx = A.x - C.x, ddy = A.y - C.y;
+          if (Math.abs(ddx) > D || Math.abs(ddy) > D) continue;
+          var dd = Math.sqrt(ddx * ddx + ddy * ddy);
+          if (dd > D) continue;
+          ctx.globalAlpha = (1 - dd / D) * 0.55 * Math.min(lf, 1 - C.e) * fade * Math.min(1, t);
+          ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(C.x, C.y); ctx.stroke();
+        }
+        ctx.globalAlpha = 0.5 * lf * fade * Math.min(1, t);
+        ctx.drawImage(glow, A.x - 12, A.y - 12, 24, 24);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  function at(ms, f) { timers.push(setTimeout(f, ms)); }
+  function cycle() {
+    if (dead) return;
+    img.style.transition = 'opacity .7s ease, filter .7s ease';
+    img.style.opacity = '0'; img.style.filter = 'blur(6px) brightness(1.9)';
+    at(700, function () {
+      layout(); cv.style.opacity = '1';
+      var t0 = performance.now();
+      at(3200 * slow, function () { img.style.transition = 'opacity ' + (1.4 * slow) + 's ease-out, filter ' + (1.4 * slow) + 's ease-out'; img.style.opacity = '1'; img.style.filter = 'none'; });
+      var tick = function (now) {
+        var t = (now - t0) / 1000 / slow;
+        draw(t);
+        if (t < 4.8 && !dead) raf = requestAnimationFrame(tick);
+        else { ctx.clearRect(0, 0, cv.width, cv.height); }
+      };
+      raf = requestAnimationFrame(tick);
+    });
+    at(period, cycle);
+  }
+  window.addEventListener('resize', function () { if (!dead) layout(); });
+  at(delay || 0, cycle);
+  return function () { dead = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); };
+}
+
+var __hs=false; function startHero(){ if(__hs) return; __hs=true; heroConst(document.getElementById('inicio'),document.getElementById('herocv'),document.getElementById('herologo'),PTS_H,PAL_H,20000,2.2,20000); }
+document.getElementById('entrar').addEventListener('click',startHero);
+var PTS_H="ExPv8BdUB5Jgrh7DAIm93zE12xbrO7oqK8141GA7UpnZ5xbtk92nBK3UpHl9NikV9FJhB9weVm7ExO-8HnLa86pj71kSQg7lAyX7RzkF27Bpf3xbf22BH5m2aGmY5E3jU7aGFz5BdD01Exim083gk9viLa9acE13DlHS91GI61zOUS3C9sz3PrKF6xbSP2QDw70FueO5Lpfz9tTLG1sHTQ2wYG35IOrh03kD03eeB-0c5GQ7hNnZ1QnGk6Uaod7Ex8a8C99r0FYas8i0ul3ivzr1ntCv790Bd3Fub-82nH51SwBK3we8q4xbW76IOeO84Lqg7OJF26J-ID6A-aZ8QnBd6oFAJ9xqtk1pCxp2neq03u6Vm2bot33v2zI5ROrh5S-hB4J-xp1h4jn1g7Pf4t9ID3D6Fi0uAyq0SLjn0kDyX9nIxp6hyim9h4ex8KdyG2Jgf26TXhS4mMxp0nXxV1SLfP8C9xF1CEzr6TdG35BsW71Fu9r4J1gA4BdxF2EiNJ46ala0fplG3xFtA5C9zr0A1bK3J-Ou4Uarh2TdGQ6v2CL1g7jn8BHgk9tTUl0OJj72IOK86yRPL0ntpf5y8Sj9E_Fz6OYLa8iZvD7W3yX0rZK83Izq05KXGQ5yCS20PcAJ3CpxV7aVwE35Xq09QSgk8WyuB6PVyq0rgGk1CpEO1O0rh3m2AZ1S-fP7JwMI6vxCL7OYpf0m_cv9yn8G1c5J77t9Kp7uP9r3Fffi8tTFz3GGMY4qyxV090vD790Ey1gBPL4BHQN4wtE13BdEy3bDou2bomI6oqQw9CECL3Ofu50KHsP39Jla3arG37FYHS5DQIm3zOGQ1u6yX7oUIm1Hnfi58ilX0AvIm1wetA7qNg326ElX0jcgA9jWMI8sHJo5m_b-8IkwU2UpkF60fFi5HCs279fLa1zjPv11bI63JLr13wtQw5hjvT2fUyq2V7hB6m2U53qNwE9v_t30Cpw79QSAJ9FJCL3J-yX0cPq07ifvD5AgvD2nXuS2d2v67tDx89ulvT3m28a99fzb6Bsu53q4GQ3uPGQ1oF9b5acHl7g7Nt4IkK88uPXV4nIqg3v_nc7R5gk4ifq09czs20dwJ71tDsi7oF674tDtA0sHAt2lPdw3xq7V7D6rO9ROqw5iZzr7V7uB3TXnZ3v_Cf5mMs20m_ya2v_dw0Cpwn9ckzb7tT5T6c5q02FuRh4SLAZ1Kdrh0-AmY5mMqN0xUU50lPHS1m_qw7llCL1zjTA8FJIm9ROw71R5IT5HCwE2v29r2mw8X1D67V9Eis21NNsP6IOiC7q4fi2v2La9tDtQ0i0qN0Q8HB8A1xp7lPg39k9Mr0lAeO2TdjU0rKH52y8tQ0D6B-5Rkxp3zjSj85snc7O0La8v2782xqe126EID1uPvm5vi567PrlG9pCuS935zY7l5eh2UEq07llPf8jGLX0DAyG3r1bd8Jwzb5rKtA028BK7tTI63ifzr0v2yX7tT8X4v_FP3oFCL9xFdw2oqFz2ll8G8gmiC8Kskp6CEID1J1Jo8OfuB041Im59ZIm1c5r13BHg39oqim3tocf2nXdw9E_iT1E3xV7yndw96TAt3Vmvm3tDns0lPTQ0v2cf2xqsz7uP2i0qNgk7ulns0mhxF7J1J75vMw70Jgg35eeyG9qyQg09uvm0qNuS9z4Qg5weR18VQxF5obB-5scQg3dwxp1kS9H7fFzb3l5Q07mMxV028Dw3BWim7BdDw3vi2P7xb8X3zOHB5C9uS7oF5m1i0vD7rZgQ9rKxp0rvEy1NNcL6xqTQ2QDAJ3PVtQ1A-s23BdO-8E3x83arpL1v_dg9xbID5iKod1bSLG56pyq7hytA0Upu53BWV68r1xF7z49Y7aGw73vxD00pRAt79uw71PVBu1MQsz5i0tA7z4tk0CpUl4cPwE7l5ns0tTQ00dhwn3TIiC6UpjU6nerO3GbfP5d2uS0qNSz1bDnJ9oF8X0m2rx2lPHB1netk1RzHS5QDvD0J1nc1A1Q05aco-1VBpv6C9sP3N3v60xqSz9OJpf3v2VT9gmO-4ntCL5oqS20lAcv8qyU51JLi65GqmI5OJIT6EMt309fGA0MmvT0rKu50OJxp7Tthl6qjAt7bSod1qjSP0Yrod5tTSP0lPLa1q4nc05XHl0koSj0CEbu0IkKp8tTQw5ntUB0zO9H9ntqg5pCCf1RzHB8lPCf1toya7I5Kp8BWu51Nxnc0oqGA7Xfsi7lPqg0bDEO7hNnc9CEQN5MmwU0pCtA3CExV9rgUB2lPoK9EME15neGQ3vMKV3ckya3hju52Jwtk0iZfi1jWmb9scI61q4HS5mMKV5nXFP3DQeh4v2-J9nXE157Qpv3jcsz0pCg39Izrx2p7ID1FJD09k9g390YFP5Avbd4DlDw2CTyq5wY9r4fFjn1SLvm2mhvT2BHya6kSeh27BCv36EGA4DQsz7Jwgk6oFfi3FYg38N3rO1virO3g7dM8fak80FfkF69fFz1fUd08Swv63-AnZ6pmIT3r1x835Xlq77Bod3weHB5h4uB0PcFP4Bszr3yn9r7llNJ0rgwU5rZKV3tDRh0iZrh0ss8X6jGLG1xUdw3UaqN3p7f237mI62jcq09BWtk74wzY3_2tA6OYr10J1zY0vM5C7aVG37m_O-09Zq06mwb-79Jq09FuID19JIT0QDpv3Exf289uJ73Bdwn2zzPv8Rko-0Iku57OJHB4gBzb2D6Rh3vxAt2NNrx3wJTA2FYQg8i0fi1wJJU1NNya5rKGA2yRJE377pf0jcns7tDxV7lloK7nePv0R5rh0pRQ07m2dM7p7s201VH569ft33R5fP5xqU53V7pf0SLkF1q4HB1bDxV0xFcv0JLfi5sW565Ksfi8Dl8q2D6E192CCv7falq3zzFz1hNNt8DQID7EMhS1gBOK6nt788lAEy0v25C3Q8I61jcqN7gBzr2nXsP2botQ3u6ns0qycL2zzf211GGQ5tT9r4rgGQ1KsNZ41GHl6netQ1qN7F5iZex0J1si7xb8G1PcLq6WNE14S2I65J-Pf4pCID1uPxV5gBgQ4v_Wo7wYrO19uzI7mwT33PGG38NxLX65Xzr7NNeh6hjQ035dH50d2kF2arGA88ygk0v_Gk3VmHB0we5C6mhPv0uAul2b8nJ7aGqg0W3ID5DQFi0tDex3p7HS7JwoK0NikF2EMe19DAKp1nttQ2wYeh0uP679lPgA2rZJ72obFz9DAi62Swo-0MmLa5yntk9Jwyq0Lprh37QtA7rvQw0dLu53obKF3kDNt077yq7ynT33ivxF54hAZ1D6ID3BWFz1BdaJ0DAcf00uEy5oFHS7d2JE0xbsz1pCPv9gmQ06PVGA4C9dw7E3h50WNI66qjHS5jcwU0rKTk241Gk39ZrO3i0vm7EMHS5W3qw1SLpL5hysP0yCh53xqWE5wJtQ0C9xp3etxF0SLrx28iqw7AghB3FuPv8mwpv0v24l6mwCv3CTR17czuS7eIJ73jcpf9TIwn3CEEO1v_US2kSS2790kV2t9Sj9ulnc7Q8JU1MBkp7BstQ3u6sz3E3Nt5xqTA19Znc1MQEO0yRQg6J1vm6N3KF6Jgi643zr11yCAJ1qyvm9DQG35jcex0Vmq02XfDg6ifnJ9IOgQ59fw73gmMY5C95m9bolX3WjyG3ExFi6oqR14oFJE5hjo-3E3rh7M6Ey1bDuB7A-Qg8Wjv60qyfz2p7Im5wtK816Tj76jceO8Q8hl1JLgk8dhw77qNu50jcvD7oqnZ2etkF9vitA9v2Qg2p7zb3A-F29czG37zOJE5ko9r0tDeh7BdAJ1kobu4y8AJ1jcu57pRSz7CE787gmjE8wJWE6Q8LG1J-fP86agQ8gQ9H6jcBK0Izzr2JLj74uPDN5HCqN2-kr16Mmwn0v_G37xqyG1pmyX3YGD06vMrO7qNnc0AKEy9QDH58wttA2X0DN4YcGA5oFW70c5G33CpuB9m2nc7nXvD2AKnc3Q8lq2NNwn2mhvm2xbb-1ulIT35dlX3gQNc4DlGQ9A1tA3gBNt4Oulq2Q8lG15spf0r17V7TIEO3llJE5cPJU9Gqmb1viAc79uGA8TIpf0C9fz26aHB2lPTA88yx83neOe0oUQN4c5t39A-Fi9R5u57xFLa1zOaZ9hyw70Agbu0nIGA5nens0TtjE0Fuex7boxV7Xfs23yC9H0nIIm5Jwex8etJE0dwlq6gmnc3uPQg2weH51rKxF08yzb7hNzb2Jgex4IOxF3wJsi7wYGk19ZAJ12CH51Izns5ulLG1TdIm7KHs21rKwn04-DN3qyxF9YrDw6r1JU57QyX9qjd07vxwn7DQxp3pCsi5kD9r4ROk85OfIm5N3zb2pCf22OJoK3J1gQ5v2_e07Bya9CEQ05wYul5sc7p1h4vm08ykV2ulSj7Ffbd59uFi7oFsP9lPNJ4J1v66FJgA3TItQ3m_BK5CTsi06aim4MmxV9v_KV1k9fP2uPYX9FuaJ8h4wn0u69b69fAc9lPou9Jwo-9wt8X483yX7obtQ9NxsP5zjHl1r1g32xFs20v_7V5FYRO8FuMI8uAns0uPaJ9d2La4faDg6oURh7O0G38viw75p7eO0DQJU5Eicv8qNID19ftk1qj7V4uADN1cPu53Uprx26TmY0r1ns0dhns5boqw06TIm9Bdul9t9Eh5ExtQ1JLzb1y8Rh7m_HS1yRAJ1BHf29J-k80lPwE7ntLa5Swpf7QDAZ6IzKp6Rztk1Q8At5hjnZ3uAHl3DAr19GbJ77AKJ73GGf28NiKV4llE11DlCL3D6bu3wt9b4qNQg0DQg32viHS5h4uS0zOTk8TXH586EHB79ZGQ8i0q00IOim4A-d08IOoK0Z9FP6qyTk7nItk0CTyX6XZDw5kocf1v2X94i0xp0PGuB7mwEO3lPh52Rkkp6FYBu39uHS9v2wn5hNKp8J1Cv1A-K81LTDg6q48a8ssJE9t9G33R5KF3aVsi1Ize15jWbd3Rzo-0uA4547Qxp7oFR14S-nJ65XAt7uA4R9HCrh9zOT38SLns9tDDN5i0Kp86pGQ8xFU52z49r7kS8G990KF7cPtk0qNS28gmg34kSF21cPw70hyex8fUk81TdtA7Nxw73FJ9b1rZHS0Swou3toHB3xbGk19JFi6DAFz0y8Q09czmY690EO7xU7p33Oou1viF25FJac4vMG33nILa1v2456OJLX3r1R17nesz38yyq7UEu57ulGA2viuB2QnOu1FJb-877mI0k9K85nexV5Agxp1dwx87DAFP0v2TQ2OYmI0JgJ78gmI66ExfP7TXpf0O0GA4Uah54koQw4c5o-5wYTQ1ssdw3Lpkp2TtfP6Ff9r8rgF21rKmI68yIm3tDuB7BHac8OfqN3yR7F1wYuS5nexF1viwn9CTOu7PcAt5KXmb5pRGA5qyTQ9O0eO6BHex2OYiT5sW7V8mhO-0OYjU7J1vT5oq5C7GGLX8NNul7rvuS0i0i60TdoK9hyu59IOMY4v_KF3R5xF3TtAZ3zjAJ1FYbd8OYIm4ift37viQg2y8U55Excf0nXqw9Dlhl2mMF20h4J75BWt30k9R18KsO-6oUaZ890JE1rvGk0viD03uP1h3SwHS5A1TA7c5rO6vi456LaGA6iZpv79ZuB0bSH50GqMI4DQ7V7etBd9R5F2435Im5I5yG0tT562mMU54A-AJ1vMCv6ntdw19JzY1zOQN84LqN9iKxV7CTDg3qy9H4BWD01xFe17jGf20E_Pv4BHVT8pCzr75Ilq9LEJo8l5fz1WNtk9ckyG1J1Nt4d2J77oUi63dLxF2TIq03Ttou6OuLa8UUsP9oqCf5viCL6Qnqw9HCwn2Ofd05oqFi73OH53g7e18tow7283AJ3Vmpv7S-gQ8DAH53bSIT7qNh52oUAZ3RkIm5Ofpv1xqK85u6G30zOsi09Jlq2ulID3ul5C26pI69pCnc0ExTQ5OYBd7d-yX7uPzr1y8IT1-ko-6v2wE3uPGA5sWAt2r1ul7obou2zOJo5viAt2l5Tk0OYIT4HCv629fKF3gQfP5ZSAJ6Ikt37yCcL1AvAt1uldg2weEh3oUt36tTsP3hjNJ4eezb9mMsP1E3g32v2220J-zb0mwTA5m2G31KXxp2A1Pv09ZLq1M6uB31GG365szI0pm6U7oUUB3zzGA1uAxV28ikV24-mb1ntHB7UpvT1FJ9Y4m2F29E_ex1uA4l6weTA3oFdg2g7yG7kSe11VQpv1d-yG2QDwE7jWLX1DQcf9sWKF0h4t37wYns0kScf7FuQN4q4zb9llGA2rKgA1fFd06vM4l8BWtA39JpL6Upim64-t30k99Y0J-j70bDiC7xU9b1Hnr17XKDw4ntD07rKJo7neb-9yRGk5IOwU5fpfi4HCyG3PGul7tTKF3vMGk1bSqN6jcrx7HRyG2E_8q7Agul2vxtQ783pL0t9fz2v2x859ZF21S2sz7Lak89mwuS7dhya3mhGQ9ynns7d2wU7Xfsz78NID1wJGk7oFd01IOpf0scK87Ouw70FJJ77xq9b3C9D07tTVm3ulwE3OuzY7obdw2obID5m_Kp3M6uS1EiG31mhTQ0hyxp0FfMI4eezY6v_Sj0nXqg9mhGA7OfGQ8VmxF74wGQ9N3tA7mw7F0O0wU9ifeO4Q8la0ExNZ4RkID1S2k87IzuS0R5tk7KHla09JLq9zzfz7JwwU0Uaj768Nqg7l59r1CpDg1Hnns59fBK74hH52ntyG28NBu7FuRO8WNsP3X0uB3R5q07FYFz1rKya0llMb5MQns6A-Pv5h4MY4boqg7xbIT5zjmI6DlNZ1LEnc0EiID5BHt30O0x82Kdkp7JLjn6g7Im4AKAJ1neas1yRQ03gQyX9A1G33mwim3wJvm0dwLa0ifsi0UUqN77Bpv3V7tk1R5AZ3EMF23qjyX9t9dg7ulsP0oq9b0BsUS8boJo8S2kp9CEEh3m2mI6boHB7uPAt2qjnc0mhNJ04wH59jWRh7l5Bd7IktA7iKqw56pou0fpfz86aDw0BWya3bDJ76Bsdg0Dljn3gBIT8Ksyq2C9AJ1vMzY5KHxV9mwfz2CTUl4qyCL1tTac4q4fz2l5gA7OfiC71rDN5cPFi0hyyX341sP0mMTA2v_zY3tTJo3etJU02nBu0BWSz8-kzY6bSo-2dLBd1Bdzb3v26U9VmvD1wtb-7cztk5i0oK9hyx80zj9Y7obyq135Eh2ko9b0v2ZY24Lr10kDgQ7obD07CEFi3ckns1fakp4tT8a6OuJE8ROvT1H8gA5PVvm2tDaZ4lPLG5UaEy6Kslq6OJla2AgT38DQBd1PGGQ4HCsz3ivtk6qjTk8FfkV7czFz7IzbK1wJ9r5dLEO7rv9r4czzY3mMsi3JwiC4VQrO5Nxns6BHFz3S-Bu9m_Ul0J1PL61bIm0dwxV59uyX7sWfP7QnGA883nc3Kddw8nIx86EiDg3vxtA7g7jE6jGMb7E_Cf7dhJo0kDQg8Ofdw590F21qNyG6GGmY5UUoK5lA8G9JLb-8S-k89A1rO9tDvD0sWyX09JwE3uAdg9M6Dw8pRDg16Ti67oUzb7sWT30Agsi3xUt35pRv60D6I63rKsP9WNEh6b8jU0zzS28zjTQ0AvaZ9kSGA5HRKV84Lns0nIKp2qyRO7I5yX2g7ns3WyEy5toSj0ynHl1sWcf2Nxs23tDeO0Agf22-As267Bqg3NNEh6AgEh1ulRh7Q8qw7r1j76jcxF2S-Im3uPzI3jco-9nXH51zOJ71GbR14dwwU9k9eO9tTTQ1SLsz2Fucf8GGnc8aVHl7weQN0TIGQ8cPlq9AgTk1Bd5T3oUzr1gmOK4X0rh3W3xV5C9dM7kDPL8BWSj4m_rx0TXns3pmrO9mhex2FuD09LTkV0ob5m9r1U53v_R123kpv79uIT1BHGA3Swsz3c5nZ1k9yq73OEO1C9im7sHWo5m2K81M6vD2Nxya0Bdrh9DlF22JwhB44Lq03lACv1v2Gk1ntt30FuiC3iZyG1b8HB0q4sP3Gqnc4iZq07l5SP4vMdM19fzr9lAH51nXtk1pCeO2k9aZ8botk3IOCf3EMGA1FYHl5E_IT1wt8q6cPqg0BHx811GDN6oq9Y7R5Hl4tDfP3pCzI0Gbs20lPhS0ulEh0BHVm8PVAc36azr7t9T32SLqg2V7la6sHDg5mw8a3y89H3FJex8viKV1gmoK3Exkp1VQyq6vMyq7pCDN1fUdM8obVD5HCx899ZzI1web-0Vmo-3KdO-4EMdM5RkkV9u6SP3Z9Fz5tT8q55dnc9E3nc1oFAZ7v2ul5D6FP0nXG31c5Lq7rvwE0obul7sWcv7bojn9H8Nc883kF2gQjE3rgv65iZsP7A-eh7b8IT8VBIm6sW9Y8J1jn6J-cf8lPcv8O0sz5ZSv668NEy38iEy1oUQg9R5uB7-kmY6m_aJ7JLNt4nepL3dLKV7rvUB9NxqN3FYF212nAZ3SwrO3neQN2Ikw79nXHB7i0zb9H8sP3xURh9ulVT5AvJ71Hnh57fUHS8neod7KHxF9FYJU5zz7F3HChl7CTzb3uPDg5wtRy190J71vMLq34wmI7X0E16uP5m0tTEy32SFz2oFaZ4wtSP8Bsw73Larh2GGeO8oUex2m2u52xblq6d-F23JLIT6Agbd4Vmx81vMXp7z4U5190zb3BHRO8E3Pv45IHS2mMt35Tdkp6xbsP1JLPf4q4Hl7ROqg5UpjE6AvtQ9HCf28EM8G4SLwn1v_cf2Jgt30zzQw4pmhS7DQeO5mhs27qyyG0xFKV5m2wn2Mmu50ShjU7z4bu3yRcf59ukV5QDJE4qyh59rg7V79fla2PczI6H8r17ob6E6J1sz3CpAc3A-e10p7GQ1E3NZ4neOu2SLjE8kDbK8xUQ02Pcqg3TdpL55dpv9Mmul7yC8a0lPex7kola15sCL3E3rx1A1HS7toKp7X0si3BHwn5pmFP7Xfv69koS28BdvD9ifNt5d2zY3Fuac8Oufz66TkV0kSH553kI66oFID1rZFz7sWW76bDya7oUFz0J-fi1m2xF2Ikex8llKp5TdnZ9bDHl9C9Rh1lPiC1sHJE5sWzb0NNFz8boq07iKeO8IzCf3dwla0ckr12oFQN4oUJU15XmY0DAns1DAeh7tTTA190Jo1kDas7tTaJ4SwzI7yntQ0LajU5rgAJ3HCuB2Bsrh7mM9b1BdrO1iZgA1CTQN0AvEh1QSG34OfcL5BdFP5t9K87zzfP1Jgya0g7b-4hNim0Bd8G7Cpsz7z4AJ1iZLG3rZSj2aGHB2v2KV1R5HB6Jwq09iZxV3A1gk2BsSz6DlIm9rKI62PGFP4c5mI7Ttnc1D6787ivsi1ExcL0p7tQ7R5rO0cPkF2A1eO2BWVm8S-w71d-KF0Nxwn1I5eO8XuH55Ksrh0DQAZ1arnc5yRaZ7QDBK08yqN7ifMr4nXDw17mDw0BdvT9kD9b8DAHS0nXvT2k9yG5tTVD3fFns3qNU53EMEO5PGzI9fFH56boJE4Ikul7v2u56vMXF3FYDg3yRjU6GblX3bDk82aGE179ZBu3xFSP1A1EO3h4Nc4gmbK6toyq783Im7hyJU8nIUB7fpns3zzzb3mwvD7gBi668yHB7nIOK9viZr0Jgj78xFKF5OfHB5hjNc4BWac4iZzb9DlBd1Rkv62m_aZ18imY7mwzb3D6t33DlgA0acI63gmb-8Q8ID5oF781LaGk4Rktk2p7yX3Bd6U2TthS6pReh2UEwn3kSf21h4g36BsRy5czsP0sWJo13zBu9ifNc8MBlq1v_zb69Zs20Z9EO6QnJE8acKV3t98a4uPzY7pmE13nXEh3Rzv61Gbns5etJ72mMzb3yRAt0R5kV28Nnc7tDwU9ntsz39JqN3czF27FuEh3SLrO2UpzY7cPLa7hjeO8oUT30cPns6uADw1FJgQ99fpL7Xfw70oqSz9ivKF5fUkp9UpnJ2zjsP0vxgA1h4tQ7J1ul6Jwb-8viWU4pRrx2fFdg635Ac9AvUS7OYkV2Shkp9VBzI3H8f28ntrx5nXiC7I5ex80uFi1rv8a7qNw79-5vD6MQla2mMCf2UpID1M6wE9ulv67bSlX7wtnc7qNyq7GVyX2TIIm4MBLa8A1Ey3mMLa1tTE178NkF36pGA8D6DN0sH7V8pRID1M6vT2xbWo5aruB0xb7V8toE15WyxF5sc9b4mhsz0RkJ73IzrO28NHl7yCG35viwU9lPsz7nIB-5uPtA5FJbu8vMjn6gQIT4bDIT4ulGQ2b8ou7J1Cf5d-Eh1ExID5dwwE9m_bK9obGA1etDw6PVrO06EAt7eIkF8C9Fi1BWsP0BH9Y9y8Kp5uPCL1-krh5mhcL9tDgA0cks23uPya5wtRh0xFul3k9eh3jWbu5tDxF2RzHl88Nzr1N3J78qjhl9aGwE3kSgA7xUxF0Q8Gk8WjE167mou38iI62Lpmr0u6KF3kDGk6mwex0AKGQ9eIzI0LEIT7J1qg3ssQ02vxb-9PGlG0l5Sz9wYQg9m2O-0cPul5AvQw4BH9r0nXdM2FfDw5DQJ72TtGQ8tTDN1yCns7DQtQ7_hxV6FuDN7bSvT3vM4B1wtTA1AgtQ2uAw72DlcL9IOiT8SLvT0Cpul9q4D01t9dw2uluB0wYdw7etAJ3W3rx9FYJE3pRu52hjsP9Nxla2obR19z4jn6ssnc0OusP9mwyX1S2tQ7UpiC6oqzr9Mmvm7qN6U5NNla2BsJU5_2si5CTBK5A1tk7d-ns4DlyX3xbfP7JgOe6i0qw0mhH57sHDN5p7JE1oFRh0yCJ70pCdg7DQE15S2q079ZFz1ROr15wJ4B46pmY0C9UB8bDFz07BzI7d2rx09JyX2wedg2HRhl4arrh7BszI3M6xp3fUyG9gmIT6ntQg7pCbd8oUHl3m_ID5DQrO1GVzb04LGQ3fFla0nIAc3H8rx6nXJU3QnH56weT30rvHS9pCxV2FJJo19JHB11GEO2SwqN36Tgk49Zla1yncf7DlTk8uP2P0fUNZ4QnIT8nIvD6Swq03l5e10IkJU5BswE1HCrO9m_EO1Avbu0zOg30d-xF1gBNc4uAYq7TIFP0KXjU7OfkV2AvPf8rKFi9hye15dhEy1obi67rKHS2Hnw70DlQ069utk3Nxrh1CEIm0PGw71qyfP2nXxF3nXHS3BHbd9obRO4zj9H8BHas4rv7p5jrMY4oqyq1I5KF8Bdns3hyeO85sDw0LTKF6touS2jW9Y3FJla6b8LX9toul2h4pf2oFdw9b8F215IrO3mwKp190zr7t9lG6OukV98iCv3mwPv7u6562TIu51N3wE76ahB4dLAJ7d2Ac1GbCL5pCe17u65m9araZ6tTJ73Wjt36Uppv6Fula7fpnc33zrO7DlFz2IOqw0RztQ1t9e12xqsP3aVt3741zb0PcGk6cksz6neuB1oUns0O0qw1wJQN2ifns2falX0E_si2to8X6zzUB1pCI61aVsz1mwhS9D6H57hjrO0MmxF2KHkV5wtt31BW789Dlns1J-yq1CTCf077im4zOyq2O0r13mMns7ROs25FuDg0WjF259fFP1A19H3RzvD5m_7F6tTHB3Q8Im5OJFi8FuMr5r1u57O0la2xqJE1cPsz1gBo-3tob-7i0ex7i0zr7lPK81A1Qg8S-ou7ulxV7v2ID1jcLa5sHJU0qNG31r1wU3vMas6FJSz1bDoK2gQJ78M6wn9gBe18i0eO4obhl5neo-9neHl9A-gQ0yC780fUCL5h4s27yRcv9iZf20etkp0GbRO69ut31PVvT7r1bu57BxV7weHS1JLID4S-pf39JG36ivqN3D6Hl7xbWU4sWWU8IOzb7ifo-3cPJE8iKrh5vMDN32SE154hmI0r1im6Avns3OuyG077tQ1Ofvm0EMns1oqVD9fFHS6BHO-7q4Im1AK6E1QDtA0QnI68Ouzb6IObK3m2I65QnAZ35srx3uPZr7ulF29iKMY4v2xp69uGQ8GGsi7obSz9ifpv0mMPL9QDFP8SwkV69fFi7h4qN95Xsi0qjsz3Rkwn9v2Ul2X0wE0XKH55FJG37m_pv1Ag6U2DAGA3mhrx39JGk5BHyG7ivB-1YGB-6dwKp16Eg3883x83jGyX9C9wU0czkp3to9r5lPuB7vMgA3t9R13rvu59FYJ70jWyG7p7Qw4JLk88oq783jcou9A1xV7eIzb7h4Nt4qjfP2X0uS3AgbK7KXla6nXKp7scEh7h4si3FuNc4uP5688Nv67R5si0mheh0ntsP7l5Bu7mhOK6vi6n9BdDg5FJaZ8xqeO2obFi0ssJ73wJKp1NxJU8BHF23pCAJ2Wjul9PVOu5Dlcv8BdxV9D68a0pRGk3eeEy6nXyq3pRdg1UEHS1viEh1HCya3N3Fi6E_Nt4WytA1Tdg38lAMb5hje11S-fz59JLG5SwsP3ivNt5zzsz08iBd3OJk89Bdw79nIpL3wJSz9xFfP7wtGQ190Dw3Swwn3lPeO2Uapf6BdQN4koNt7XfiT6IOJo5vMWo3toAt2rKJ77zj9b1W3r12v_7p6FYQN4A-GQ2bomr5k9lG2mMHl3aVyG7t9GA35ss20aGKV71GGk6WyFi1xbJo57BgA05Xo-5sHb-1A-G32LpkF0wJ9b1DlTA8CEe18NimY5rvx80JwzI0v2YX4-Asz58yHl1Q8AJ5iveO4SwwE3NNlG7lPwn79fsP7czJE0E_Gk66TCv7obdg3S2Ey6AKEh9Q8r17m2vm2DQIT29uAc3CTJo19JHS2eXzr3Rkt32NNG31xbIm5iKwU5FuSj4nIe13ckmY62nFi0zOGA1D6Oe8qj9b4vM9r6k9Q03qNuB0obVm0QnG36Q8xF7iZt30mhfz0N3sz1ssAJ3boLG6Swzb7O0Jo8xFt338inc9zO6U9bSmb0uPtQ5nIrx3_2yG677fz6JgNc4czLq7Nixp7jcuB7I5Nt4QDrO7nXCf9D6hl3v21x26atA3NxFz7v2Lq7jGBK9C9uB07QHS0S-hS46aDg3lAJE1PVnJ7Kdd04gQdM8BW671FYGA1R5s201bEy9Izt32h4oK0Mmns5wYsi1C9ya7hyPL5p7g39ckLG8m2ns0acAt7wJT30E_fi7v2672oFFz2we568xq5m6z4G35hjrx2iKpv5S-tk3k9yX5ckJU7rgPv1g7ID6S2rh7BH5C7mhcv8Agex2xbyG090Kp0KdPf4sH5m53OEy5BHzY3p76U7YGE16u6QN1A-bd4ntyq7TXID19fBd3J1Q08EisP7tDR19J-sz2FuSz8u6Sz977Ac3hjpL2DQGk1Iksz7wJAt2v_U57mhrO3EMiC97Qpf3RkrO2CEFP1ssU52Dlj73IOsi3mMSP9O0t31Rzul14hAt3SwpL1DA7V04-yG7Jwsz19JH51kDzb3A-IT3vMLa3xqJU17mlX0WNv61oFCv7RkAZ0HCt39V7oK15Iqg2koKp1TXr10oFEO7FYfP8scHB16TFz69uAt0W3tk0uAzI7qyIm5MQEy5LpmY8dhAc3TXo-6Cpzr0E_kp6y8S27gBeh8qybd8SLvD9Ttjn8NNmY5cPzb3CEPL5R5x81uA3A0mMo-3Hnu508Ng30Nxv60m_NZ1we9H4CEt39W3wE7pCrx9ZSEy6zzhl3qyu52Bdu59A-aJ9iKrx6nIV65QngQ5E_bK8v26E7qjtQ3wJH51Nins6u6Hl0dLAZ3i0s23SLq09uAF23tT9b4b8ns9FJEy7Ttw731GE17viFz5Dl8X9A-Pf7J-xF2Oukp26pGk3oqKp3W3si5zOPv7C9eO3vMns0PGOu6czlG5gBiT6nIvm6J1r13koas8JLrO3ntIm1pmtk7aGGk8z4UB3CEns8b8j70llDw1z4k86QnJU8SwoK3IOJE8nIuS6QDBd5fpjE1OYFP8oU8X5Jgqg5CEJo5neyq2OfAJ0wJnc7tT6n6hjJo5lPNZ0t9JE1Eisi1Upod6vxw70oUUS2zObu9YVGA6AKIm9IkNc4FuRy4jrzr5lllq6BHVD7gBnc3xbT30S2qN7LTK88lAns0AKyX7boul1NNEO1nIsP7PVH58OuHS8J-kp7nXOu7RkuS2nerx1wYDg7uA5m5g7iC5qjSz8OJID4toH53DAgA2mhv62A1T34kSFi1FYMb4SLw79EMeh7jcLX5CpdM0sW8X8A-Hl2wYyX0SwwU3pmR13b8H57YVyG6S2HS79Jqg7oqJU5tT7p6llEh1kSBu9nXKF3cPtQ0c5tk0rgFi1DQH55yncv9JghS6A1I67yRnc7CTb-0uPns0QDGQ8aVFP4zO7V0R5wU0tovD2ROt350fHS0DAd09q4sz7iZMI8ulsz5BHu55yRK85BWGk1c5JE5m_cL0Ksfz8lPxF7l5Pf0ExkV6Q8xV3ROkV3JgQ08FJbd8rZU51oboK0iZv60bDqw3etzb9lAKp1ivMI8UUHB2vM5m7sHLa5JgPL5GGMr6CTeh5BHfz2A1QN8AKQ01hyJE5lAGA9xFsP3DlK85ul457GVsP9DAE17koBK3v2Q07vMya2tovT2KXxV7XfvD01GEh7pRSj1nXKV3llkp2ynGQ5aVrh3CEdM7JgJo4nXS20rvyq7rgJE5t9cv7xU9r0I5ns5PrxV7MBE112SAJ1-kxV5gQiT5zOh53m_HB3g7PL5scGk1gQzb0q4QN9pCxF2gQJo5g7O-4h4eh8tDLa0BWFP5viGk3tDu57C9OK7kDS289JD09kSo-3ntpL64-pL9bSwU3wtR17lAh52JwtQ3u6Rh8CTDN5mMEO3SwI67czvD7dLkF9QSxV0fazI6SLk88vias9nezI0vxLa7OJiT2nIzY7hjex8i0pf9A1JE37QF25IOJU8gQNJ4E_eh0zjQ06bDLX0ynH51iZtk0TIiT4fUNJ4uAAt28Nr17z4Fz5HReO80JF23J1iT7JguS2KdjE8mMj70OYzY6ntH50v2At95stk0Rkg38DQJo7xbWE4XfwU6S2fz8Rzqw1rvFP7vMrx0yCTQ7UUqg1qNUB7jGmI1HnrO6hNnJ5u6aJ6ifya7vMS2783lX9AvGk3E3tQ1uA5C1M6la1g7dg84wtk0d2JU1ROou0IkxV2MQsP5m2jE7FukV6ulH59ssTQ3EMPv4AKbu0O0tk5dwnc8ExD05qN9H4JgtA2ntHS5qNJo5Kdyq36apf5llTA7pmzI2EMkp7Jgpv6KssP3m2hS9VQlX6A18X4YVyX6v_TQ0Ff9Y5v_Dw3X0u53boIT4wt9r6M6kF2C96E9QDx83m2Pv0ifrO9wtW73QSKV7XfwE5TdGA1N3vD0AgaZ9mMas7obQN7c5rh1NiLG1NxuS0etxp7lPt37MBkF2E3U55nIs27KdkF0uAVT9O0pL39ftQ0gmk80ivxV5pR9b8mwTk7ROvD1-AxF6Agtk3zjKp5FJDw0gmhB5mMhS7zOFz1nXpL9ll8X9OuHl4PrAZ0mhG353OAJ2obDN7FY9H8v2GQ1AKgA3i0f27czKV5FYhB7rKR10BsvT7OYLq4ZSpf6Jgw72Upwn3BsaZ4yR7V2ssSP1vxWU0rgR17neeh3jWmr5-Ppf6wtzI3tTF233kqw9W3yG7A-yG6viJ710YIm1rvnc0aroK7eXlX0ntLG57mfz1DAg3790Ac777pv7b8pv0m2uB2lPzb0tDWU0Prxp1m_8a7AKQw4AgPf1ul5m0h4NZ6r1AJ3UEnZ283At33zG37H8La4A-ns3DQNJ8dwBd7aVLa0dhwU6l5cL3faAc0gmIm4AKDw7g7HS5qy9Y4zOS27xbQg0TXNc6iftA1hjxF2pmQ07PVod3Mmx89J-OK4PVla7kDaJ3viUS7NNxV5lPjU0v2Yq4oq5T8m2KV5etg33Cp6U0rvGQ0-PyX5HReh5jWyX0OuvT0JgyG7tTAt2HCrx9BsPf4xbI63pCbu8falG9Kdcf6v_S27MBKF8GVsz2oUdw3C99H0scgQ0UEHB2OYHS4sWE15p7Eh7oqHS7vi4l6neD03v2Ya4lPvD7pmzY7sWe10xF9Y6SwAJ3bDJo6faLG6J-rx5S-q07ivpv1z4HS1X0Im6pCIm1UanJ18yI62OuID4qjbu8A-EO9weUl0DAT31HCKV7p7R109uNZ6fUOu4v_Qg2scPL7gBdg6ulR11IzwE3Ofnc0Sws236Thl8mhPf4Cp6E1UUsi0oU671v_vT0LaDg5EicL05IHl9CEEy7c5pL99Zlq7etfP7TIjU6OfJ78CpJo1sWnc0mhCv3obG31llDN1rZgA7NxxF3OJmY2hyb-3llns0FfNt8mwUl7QngA0rKUB7Ikv67E37V8qjPf190K839fs27m2zb3nXnc7h4w70DlTQ4fUHB4t9IT1jWRy1wYt39DATk1rvsP7bSrO0wYJE5Izxp3vMsi77mgk5gmjU9YGya5E3xp2d-nc8sHfP5tDWo67mh58ifoK3kS9b4m_SP0iKr157QAJ1uP1O7zOyX1i0Nc4xUac1new71qy9b4v2JE1uP8X3BWwE1DlO-8bSE13dLwE5CT7V3JwJ753kq00nXGk6lPEy7bSnZ5obuS3vi4B6H8rO5jrLq5kDRO0etK87m2t32Ff8G8V7o-1yRHl3fUI65uPtk5A1g32Gqns4Z9Eh6boJ74iKw76CTbu9Qngk3rKtQ0hjs27xbS29J1hB1KdxV5O0EO7mhwn2AKd00DASP5qNv69koSz3bDkp2XZDN6A1Sz4arHl6Vmul5FuhB0eex80r1PL2JwnJ9kSGk3u69H4uP3Q6Avya5neUB0HnvD9zjFz1kSQw19ftA0pRya7bSIm5scAt2S2pf3bDLa7OfH54p7zr1l5GQ5ZSrx6rKxV0HCsi7fafz7oFI63rgtk5aVtk7l5gk9A-yq3OuFi8J-jU4IzpL5", PAL_H=["#e7e6dd", "#a5a49f", "#ffffff", "#bcbbb8", "#b1a271", "#8f8b84", "#787262", "#d3d2ca", "#cec197", "#fbfbf4"];
+if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { cv.style.display='none'; return; }
+const PTS="ExPv8BdUB5Jgrh7DAIm93zE12xbrO7oqK8141GA7UpnZ5xbtk92nBK3UpHl9NikV9FJhB9weVm7ExO-8HnLa86pj71kSQg7lAyX7RzkF27Bpf3xbf22BH5m2aGmY5E3jU7aGFz5BdD01Exim083gk9viLa9acE13DlHS91GI61zOUS3C9sz3PrKF6xbSP2QDw70FueO5Lpfz9tTLG1sHTQ2wYG35IOrh03kD03eeB-0c5GQ7hNnZ1QnGk6Uaod7Ex8a8C99r0FYas8i0ul3ivzr1ntCv790Bd3Fub-82nH51SwBK3we8q4xbW76IOeO84Lqg7OJF26J-ID6A-aZ8QnBd6oFAJ9xqtk1pCxp2neq03u6Vm2bot33v2zI5ROrh5S-hB4J-xp1h4jn1g7Pf4t9ID3D6Fi0uAyq0SLjn0kDyX9nIxp6hyim9h4ex8KdyG2Jgf26TXhS4mMxp0nXxV1SLfP8C9xF1CEzr6TdG35BsW71Fu9r4J1gA4BdxF2EiNJ46ala0fplG3xFtA5C9zr0A1bK3J-Ou4Uarh2TdGQ6v2CL1g7jn8BHgk9tTUl0OJj72IOK86yRPL0ntpf5y8Sj9E_Fz6OYLa8iZvD7W3yX0rZK83Izq05KXGQ5yCS20PcAJ3CpxV7aVwE35Xq09QSgk8WyuB6PVyq0rgGk1CpEO1O0rh3m2AZ1S-fP7JwMI6vxCL7OYpf0m_cv9yn8G1c5J77t9Kp7uP9r3Fffi8tTFz3GGMY4qyxV090vD790Ey1gBPL4BHQN4wtE13BdEy3bDou2bomI6oqQw9CECL3Ofu50KHsP39Jla3arG37FYHS5DQIm3zOGQ1u6yX7oUIm1Hnfi58ilX0AvIm1wetA7qNg326ElX0jcgA9jWMI8sHJo5m_b-8IkwU2UpkF60fFi5HCs279fLa1zjPv11bI63JLr13wtQw5hjvT2fUyq2V7hB6m2U53qNwE9v_t30Cpw79QSAJ9FJCL3J-yX0cPq07ifvD5AgvD2nXuS2d2v67tDx89ulvT3m28a99fzb6Bsu53q4GQ3uPGQ1oF9b5acHl7g7Nt4IkK88uPXV4nIqg3v_nc7R5gk4ifq09czs20dwJ71tDsi7oF674tDtA0sHAt2lPdw3xq7V7D6rO9ROqw5iZzr7V7uB3TXnZ3v_Cf5mMs20m_ya2v_dw0Cpwn9ckzb7tT5T6c5q02FuRh4SLAZ1Kdrh0-AmY5mMqN0xUU50lPHS1m_qw7llCL1zjTA8FJIm9ROw71R5IT5HCwE2v29r2mw8X1D67V9Eis21NNsP6IOiC7q4fi2v2La9tDtQ0i0qN0Q8HB8A1xp7lPg39k9Mr0lAeO2TdjU0rKH52y8tQ0D6B-5Rkxp3zjSj85snc7O0La8v2782xqe126EID1uPvm5vi567PrlG9pCuS935zY7l5eh2UEq07llPf8jGLX0DAyG3r1bd8Jwzb5rKtA028BK7tTI63ifzr0v2yX7tT8X4v_FP3oFCL9xFdw2oqFz2ll8G8gmiC8Kskp6CEID1J1Jo8OfuB041Im59ZIm1c5r13BHg39oqim3tocf2nXdw9E_iT1E3xV7yndw96TAt3Vmvm3tDns0lPTQ0v2cf2xqsz7uP2i0qNgk7ulns0mhxF7J1J75vMw70Jgg35eeyG9qyQg09uvm0qNuS9z4Qg5weR18VQxF5obB-5scQg3dwxp1kS9H7fFzb3l5Q07mMxV028Dw3BWim7BdDw3vi2P7xb8X3zOHB5C9uS7oF5m1i0vD7rZgQ9rKxp0rvEy1NNcL6xqTQ2QDAJ3PVtQ1A-s23BdO-8E3x83arpL1v_dg9xbID5iKod1bSLG56pyq7hytA0Upu53BWV68r1xF7z49Y7aGw73vxD00pRAt79uw71PVBu1MQsz5i0tA7z4tk0CpUl4cPwE7l5ns0tTQ00dhwn3TIiC6UpjU6nerO3GbfP5d2uS0qNSz1bDnJ9oF8X0m2rx2lPHB1netk1RzHS5QDvD0J1nc1A1Q05aco-1VBpv6C9sP3N3v60xqSz9OJpf3v2VT9gmO-4ntCL5oqS20lAcv8qyU51JLi65GqmI5OJIT6EMt309fGA0MmvT0rKu50OJxp7Tthl6qjAt7bSod1qjSP0Yrod5tTSP0lPLa1q4nc05XHl0koSj0CEbu0IkKp8tTQw5ntUB0zO9H9ntqg5pCCf1RzHB8lPCf1toya7I5Kp8BWu51Nxnc0oqGA7Xfsi7lPqg0bDEO7hNnc9CEQN5MmwU0pCtA3CExV9rgUB2lPoK9EME15neGQ3vMKV3ckya3hju52Jwtk0iZfi1jWmb9scI61q4HS5mMKV5nXFP3DQeh4v2-J9nXE157Qpv3jcsz0pCg39Izrx2p7ID1FJD09k9g390YFP5Avbd4DlDw2CTyq5wY9r4fFjn1SLvm2mhvT2BHya6kSeh27BCv36EGA4DQsz7Jwgk6oFfi3FYg38N3rO1virO3g7dM8fak80FfkF69fFz1fUd08Swv63-AnZ6pmIT3r1x835Xlq77Bod3weHB5h4uB0PcFP4Bszr3yn9r7llNJ0rgwU5rZKV3tDRh0iZrh0ss8X6jGLG1xUdw3UaqN3p7f237mI62jcq09BWtk74wzY3_2tA6OYr10J1zY0vM5C7aVG37m_O-09Zq06mwb-79Jq09FuID19JIT0QDpv3Exf289uJ73Bdwn2zzPv8Rko-0Iku57OJHB4gBzb2D6Rh3vxAt2NNrx3wJTA2FYQg8i0fi1wJJU1NNya5rKGA2yRJE377pf0jcns7tDxV7lloK7nePv0R5rh0pRQ07m2dM7p7s201VH569ft33R5fP5xqU53V7pf0SLkF1q4HB1bDxV0xFcv0JLfi5sW565Ksfi8Dl8q2D6E192CCv7falq3zzFz1hNNt8DQID7EMhS1gBOK6nt788lAEy0v25C3Q8I61jcqN7gBzr2nXsP2botQ3u6ns0qycL2zzf211GGQ5tT9r4rgGQ1KsNZ41GHl6netQ1qN7F5iZex0J1si7xb8G1PcLq6WNE14S2I65J-Pf4pCID1uPxV5gBgQ4v_Wo7wYrO19uzI7mwT33PGG38NxLX65Xzr7NNeh6hjQ035dH50d2kF2arGA88ygk0v_Gk3VmHB0we5C6mhPv0uAul2b8nJ7aGqg0W3ID5DQFi0tDex3p7HS7JwoK0NikF2EMe19DAKp1nttQ2wYeh0uP679lPgA2rZJ72obFz9DAi62Swo-0MmLa5yntk9Jwyq0Lprh37QtA7rvQw0dLu53obKF3kDNt077yq7ynT33ivxF54hAZ1D6ID3BWFz1BdaJ0DAcf00uEy5oFHS7d2JE0xbsz1pCPv9gmQ06PVGA4C9dw7E3h50WNI66qjHS5jcwU0rKTk241Gk39ZrO3i0vm7EMHS5W3qw1SLpL5hysP0yCh53xqWE5wJtQ0C9xp3etxF0SLrx28iqw7AghB3FuPv8mwpv0v24l6mwCv3CTR17czuS7eIJ73jcpf9TIwn3CEEO1v_US2kSS2790kV2t9Sj9ulnc7Q8JU1MBkp7BstQ3u6sz3E3Nt5xqTA19Znc1MQEO0yRQg6J1vm6N3KF6Jgi643zr11yCAJ1qyvm9DQG35jcex0Vmq02XfDg6ifnJ9IOgQ59fw73gmMY5C95m9bolX3WjyG3ExFi6oqR14oFJE5hjo-3E3rh7M6Ey1bDuB7A-Qg8Wjv60qyfz2p7Im5wtK816Tj76jceO8Q8hl1JLgk8dhw77qNu50jcvD7oqnZ2etkF9vitA9v2Qg2p7zb3A-F29czG37zOJE5ko9r0tDeh7BdAJ1kobu4y8AJ1jcu57pRSz7CE787gmjE8wJWE6Q8LG1J-fP86agQ8gQ9H6jcBK0Izzr2JLj74uPDN5HCqN2-kr16Mmwn0v_G37xqyG1pmyX3YGD06vMrO7qNnc0AKEy9QDH58wttA2X0DN4YcGA5oFW70c5G33CpuB9m2nc7nXvD2AKnc3Q8lq2NNwn2mhvm2xbb-1ulIT35dlX3gQNc4DlGQ9A1tA3gBNt4Oulq2Q8lG15spf0r17V7TIEO3llJE5cPJU9Gqmb1viAc79uGA8TIpf0C9fz26aHB2lPTA88yx83neOe0oUQN4c5t39A-Fi9R5u57xFLa1zOaZ9hyw70Agbu0nIGA5nens0TtjE0Fuex7boxV7Xfs23yC9H0nIIm5Jwex8etJE0dwlq6gmnc3uPQg2weH51rKxF08yzb7hNzb2Jgex4IOxF3wJsi7wYGk19ZAJ12CH51Izns5ulLG1TdIm7KHs21rKwn04-DN3qyxF9YrDw6r1JU57QyX9qjd07vxwn7DQxp3pCsi5kD9r4ROk85OfIm5N3zb2pCf22OJoK3J1gQ5v2_e07Bya9CEQ05wYul5sc7p1h4vm08ykV2ulSj7Ffbd59uFi7oFsP9lPNJ4J1v66FJgA3TItQ3m_BK5CTsi06aim4MmxV9v_KV1k9fP2uPYX9FuaJ8h4wn0u69b69fAc9lPou9Jwo-9wt8X483yX7obtQ9NxsP5zjHl1r1g32xFs20v_7V5FYRO8FuMI8uAns0uPaJ9d2La4faDg6oURh7O0G38viw75p7eO0DQJU5Eicv8qNID19ftk1qj7V4uADN1cPu53Uprx26TmY0r1ns0dhns5boqw06TIm9Bdul9t9Eh5ExtQ1JLzb1y8Rh7m_HS1yRAJ1BHf29J-k80lPwE7ntLa5Swpf7QDAZ6IzKp6Rztk1Q8At5hjnZ3uAHl3DAr19GbJ77AKJ73GGf28NiKV4llE11DlCL3D6bu3wt9b4qNQg0DQg32viHS5h4uS0zOTk8TXH586EHB79ZGQ8i0q00IOim4A-d08IOoK0Z9FP6qyTk7nItk0CTyX6XZDw5kocf1v2X94i0xp0PGuB7mwEO3lPh52Rkkp6FYBu39uHS9v2wn5hNKp8J1Cv1A-K81LTDg6q48a8ssJE9t9G33R5KF3aVsi1Ize15jWbd3Rzo-0uA4547Qxp7oFR14S-nJ65XAt7uA4R9HCrh9zOT38SLns9tDDN5i0Kp86pGQ8xFU52z49r7kS8G990KF7cPtk0qNS28gmg34kSF21cPw70hyex8fUk81TdtA7Nxw73FJ9b1rZHS0Swou3toHB3xbGk19JFi6DAFz0y8Q09czmY690EO7xU7p33Oou1viF25FJac4vMG33nILa1v2456OJLX3r1R17nesz38yyq7UEu57ulGA2viuB2QnOu1FJb-877mI0k9K85nexV5Agxp1dwx87DAFP0v2TQ2OYmI0JgJ78gmI66ExfP7TXpf0O0GA4Uah54koQw4c5o-5wYTQ1ssdw3Lpkp2TtfP6Ff9r8rgF21rKmI68yIm3tDuB7BHac8OfqN3yR7F1wYuS5nexF1viwn9CTOu7PcAt5KXmb5pRGA5qyTQ9O0eO6BHex2OYiT5sW7V8mhO-0OYjU7J1vT5oq5C7GGLX8NNul7rvuS0i0i60TdoK9hyu59IOMY4v_KF3R5xF3TtAZ3zjAJ1FYbd8OYIm4ift37viQg2y8U55Excf0nXqw9Dlhl2mMF20h4J75BWt30k9R18KsO-6oUaZ890JE1rvGk0viD03uP1h3SwHS5A1TA7c5rO6vi456LaGA6iZpv79ZuB0bSH50GqMI4DQ7V7etBd9R5F2435Im5I5yG0tT562mMU54A-AJ1vMCv6ntdw19JzY1zOQN84LqN9iKxV7CTDg3qy9H4BWD01xFe17jGf20E_Pv4BHVT8pCzr75Ilq9LEJo8l5fz1WNtk9ckyG1J1Nt4d2J77oUi63dLxF2TIq03Ttou6OuLa8UUsP9oqCf5viCL6Qnqw9HCwn2Ofd05oqFi73OH53g7e18tow7283AJ3Vmpv7S-gQ8DAH53bSIT7qNh52oUAZ3RkIm5Ofpv1xqK85u6G30zOsi09Jlq2ulID3ul5C26pI69pCnc0ExTQ5OYBd7d-yX7uPzr1y8IT1-ko-6v2wE3uPGA5sWAt2r1ul7obou2zOJo5viAt2l5Tk0OYIT4HCv629fKF3gQfP5ZSAJ6Ikt37yCcL1AvAt1uldg2weEh3oUt36tTsP3hjNJ4eezb9mMsP1E3g32v2220J-zb0mwTA5m2G31KXxp2A1Pv09ZLq1M6uB31GG365szI0pm6U7oUUB3zzGA1uAxV28ikV24-mb1ntHB7UpvT1FJ9Y4m2F29E_ex1uA4l6weTA3oFdg2g7yG7kSe11VQpv1d-yG2QDwE7jWLX1DQcf9sWKF0h4t37wYns0kScf7FuQN4q4zb9llGA2rKgA1fFd06vM4l8BWtA39JpL6Upim64-t30k99Y0J-j70bDiC7xU9b1Hnr17XKDw4ntD07rKJo7neb-9yRGk5IOwU5fpfi4HCyG3PGul7tTKF3vMGk1bSqN6jcrx7HRyG2E_8q7Agul2vxtQ783pL0t9fz2v2x859ZF21S2sz7Lak89mwuS7dhya3mhGQ9ynns7d2wU7Xfsz78NID1wJGk7oFd01IOpf0scK87Ouw70FJJ77xq9b3C9D07tTVm3ulwE3OuzY7obdw2obID5m_Kp3M6uS1EiG31mhTQ0hyxp0FfMI4eezY6v_Sj0nXqg9mhGA7OfGQ8VmxF74wGQ9N3tA7mw7F0O0wU9ifeO4Q8la0ExNZ4RkID1S2k87IzuS0R5tk7KHla09JLq9zzfz7JwwU0Uaj768Nqg7l59r1CpDg1Hnns59fBK74hH52ntyG28NBu7FuRO8WNsP3X0uB3R5q07FYFz1rKya0llMb5MQns6A-Pv5h4MY4boqg7xbIT5zjmI6DlNZ1LEnc0EiID5BHt30O0x82Kdkp7JLjn6g7Im4AKAJ1neas1yRQ03gQyX9A1G33mwim3wJvm0dwLa0ifsi0UUqN77Bpv3V7tk1R5AZ3EMF23qjyX9t9dg7ulsP0oq9b0BsUS8boJo8S2kp9CEEh3m2mI6boHB7uPAt2qjnc0mhNJ04wH59jWRh7l5Bd7IktA7iKqw56pou0fpfz86aDw0BWya3bDJ76Bsdg0Dljn3gBIT8Ksyq2C9AJ1vMzY5KHxV9mwfz2CTUl4qyCL1tTac4q4fz2l5gA7OfiC71rDN5cPFi0hyyX341sP0mMTA2v_zY3tTJo3etJU02nBu0BWSz8-kzY6bSo-2dLBd1Bdzb3v26U9VmvD1wtb-7cztk5i0oK9hyx80zj9Y7obyq135Eh2ko9b0v2ZY24Lr10kDgQ7obD07CEFi3ckns1fakp4tT8a6OuJE8ROvT1H8gA5PVvm2tDaZ4lPLG5UaEy6Kslq6OJla2AgT38DQBd1PGGQ4HCsz3ivtk6qjTk8FfkV7czFz7IzbK1wJ9r5dLEO7rv9r4czzY3mMsi3JwiC4VQrO5Nxns6BHFz3S-Bu9m_Ul0J1PL61bIm0dwxV59uyX7sWfP7QnGA883nc3Kddw8nIx86EiDg3vxtA7g7jE6jGMb7E_Cf7dhJo0kDQg8Ofdw590F21qNyG6GGmY5UUoK5lA8G9JLb-8S-k89A1rO9tDvD0sWyX09JwE3uAdg9M6Dw8pRDg16Ti67oUzb7sWT30Agsi3xUt35pRv60D6I63rKsP9WNEh6b8jU0zzS28zjTQ0AvaZ9kSGA5HRKV84Lns0nIKp2qyRO7I5yX2g7ns3WyEy5toSj0ynHl1sWcf2Nxs23tDeO0Agf22-As267Bqg3NNEh6AgEh1ulRh7Q8qw7r1j76jcxF2S-Im3uPzI3jco-9nXH51zOJ71GbR14dwwU9k9eO9tTTQ1SLsz2Fucf8GGnc8aVHl7weQN0TIGQ8cPlq9AgTk1Bd5T3oUzr1gmOK4X0rh3W3xV5C9dM7kDPL8BWSj4m_rx0TXns3pmrO9mhex2FuD09LTkV0ob5m9r1U53v_R123kpv79uIT1BHGA3Swsz3c5nZ1k9yq73OEO1C9im7sHWo5m2K81M6vD2Nxya0Bdrh9DlF22JwhB44Lq03lACv1v2Gk1ntt30FuiC3iZyG1b8HB0q4sP3Gqnc4iZq07l5SP4vMdM19fzr9lAH51nXtk1pCeO2k9aZ8botk3IOCf3EMGA1FYHl5E_IT1wt8q6cPqg0BHx811GDN6oq9Y7R5Hl4tDfP3pCzI0Gbs20lPhS0ulEh0BHVm8PVAc36azr7t9T32SLqg2V7la6sHDg5mw8a3y89H3FJex8viKV1gmoK3Exkp1VQyq6vMyq7pCDN1fUdM8obVD5HCx899ZzI1web-0Vmo-3KdO-4EMdM5RkkV9u6SP3Z9Fz5tT8q55dnc9E3nc1oFAZ7v2ul5D6FP0nXG31c5Lq7rvwE0obul7sWcv7bojn9H8Nc883kF2gQjE3rgv65iZsP7A-eh7b8IT8VBIm6sW9Y8J1jn6J-cf8lPcv8O0sz5ZSv668NEy38iEy1oUQg9R5uB7-kmY6m_aJ7JLNt4nepL3dLKV7rvUB9NxqN3FYF212nAZ3SwrO3neQN2Ikw79nXHB7i0zb9H8sP3xURh9ulVT5AvJ71Hnh57fUHS8neod7KHxF9FYJU5zz7F3HChl7CTzb3uPDg5wtRy190J71vMLq34wmI7X0E16uP5m0tTEy32SFz2oFaZ4wtSP8Bsw73Larh2GGeO8oUex2m2u52xblq6d-F23JLIT6Agbd4Vmx81vMXp7z4U5190zb3BHRO8E3Pv45IHS2mMt35Tdkp6xbsP1JLPf4q4Hl7ROqg5UpjE6AvtQ9HCf28EM8G4SLwn1v_cf2Jgt30zzQw4pmhS7DQeO5mhs27qyyG0xFKV5m2wn2Mmu50ShjU7z4bu3yRcf59ukV5QDJE4qyh59rg7V79fla2PczI6H8r17ob6E6J1sz3CpAc3A-e10p7GQ1E3NZ4neOu2SLjE8kDbK8xUQ02Pcqg3TdpL55dpv9Mmul7yC8a0lPex7kola15sCL3E3rx1A1HS7toKp7X0si3BHwn5pmFP7Xfv69koS28BdvD9ifNt5d2zY3Fuac8Oufz66TkV0kSH553kI66oFID1rZFz7sWW76bDya7oUFz0J-fi1m2xF2Ikex8llKp5TdnZ9bDHl9C9Rh1lPiC1sHJE5sWzb0NNFz8boq07iKeO8IzCf3dwla0ckr12oFQN4oUJU15XmY0DAns1DAeh7tTTA190Jo1kDas7tTaJ4SwzI7yntQ0LajU5rgAJ3HCuB2Bsrh7mM9b1BdrO1iZgA1CTQN0AvEh1QSG34OfcL5BdFP5t9K87zzfP1Jgya0g7b-4hNim0Bd8G7Cpsz7z4AJ1iZLG3rZSj2aGHB2v2KV1R5HB6Jwq09iZxV3A1gk2BsSz6DlIm9rKI62PGFP4c5mI7Ttnc1D6787ivsi1ExcL0p7tQ7R5rO0cPkF2A1eO2BWVm8S-w71d-KF0Nxwn1I5eO8XuH55Ksrh0DQAZ1arnc5yRaZ7QDBK08yqN7ifMr4nXDw17mDw0BdvT9kD9b8DAHS0nXvT2k9yG5tTVD3fFns3qNU53EMEO5PGzI9fFH56boJE4Ikul7v2u56vMXF3FYDg3yRjU6GblX3bDk82aGE179ZBu3xFSP1A1EO3h4Nc4gmbK6toyq783Im7hyJU8nIUB7fpns3zzzb3mwvD7gBi668yHB7nIOK9viZr0Jgj78xFKF5OfHB5hjNc4BWac4iZzb9DlBd1Rkv62m_aZ18imY7mwzb3D6t33DlgA0acI63gmb-8Q8ID5oF781LaGk4Rktk2p7yX3Bd6U2TthS6pReh2UEwn3kSf21h4g36BsRy5czsP0sWJo13zBu9ifNc8MBlq1v_zb69Zs20Z9EO6QnJE8acKV3t98a4uPzY7pmE13nXEh3Rzv61Gbns5etJ72mMzb3yRAt0R5kV28Nnc7tDwU9ntsz39JqN3czF27FuEh3SLrO2UpzY7cPLa7hjeO8oUT30cPns6uADw1FJgQ99fpL7Xfw70oqSz9ivKF5fUkp9UpnJ2zjsP0vxgA1h4tQ7J1ul6Jwb-8viWU4pRrx2fFdg635Ac9AvUS7OYkV2Shkp9VBzI3H8f28ntrx5nXiC7I5ex80uFi1rv8a7qNw79-5vD6MQla2mMCf2UpID1M6wE9ulv67bSlX7wtnc7qNyq7GVyX2TIIm4MBLa8A1Ey3mMLa1tTE178NkF36pGA8D6DN0sH7V8pRID1M6vT2xbWo5aruB0xb7V8toE15WyxF5sc9b4mhsz0RkJ73IzrO28NHl7yCG35viwU9lPsz7nIB-5uPtA5FJbu8vMjn6gQIT4bDIT4ulGQ2b8ou7J1Cf5d-Eh1ExID5dwwE9m_bK9obGA1etDw6PVrO06EAt7eIkF8C9Fi1BWsP0BH9Y9y8Kp5uPCL1-krh5mhcL9tDgA0cks23uPya5wtRh0xFul3k9eh3jWbu5tDxF2RzHl88Nzr1N3J78qjhl9aGwE3kSgA7xUxF0Q8Gk8WjE167mou38iI62Lpmr0u6KF3kDGk6mwex0AKGQ9eIzI0LEIT7J1qg3ssQ02vxb-9PGlG0l5Sz9wYQg9m2O-0cPul5AvQw4BH9r0nXdM2FfDw5DQJ72TtGQ8tTDN1yCns7DQtQ7_hxV6FuDN7bSvT3vM4B1wtTA1AgtQ2uAw72DlcL9IOiT8SLvT0Cpul9q4D01t9dw2uluB0wYdw7etAJ3W3rx9FYJE3pRu52hjsP9Nxla2obR19z4jn6ssnc0OusP9mwyX1S2tQ7UpiC6oqzr9Mmvm7qN6U5NNla2BsJU5_2si5CTBK5A1tk7d-ns4DlyX3xbfP7JgOe6i0qw0mhH57sHDN5p7JE1oFRh0yCJ70pCdg7DQE15S2q079ZFz1ROr15wJ4B46pmY0C9UB8bDFz07BzI7d2rx09JyX2wedg2HRhl4arrh7BszI3M6xp3fUyG9gmIT6ntQg7pCbd8oUHl3m_ID5DQrO1GVzb04LGQ3fFla0nIAc3H8rx6nXJU3QnH56weT30rvHS9pCxV2FJJo19JHB11GEO2SwqN36Tgk49Zla1yncf7DlTk8uP2P0fUNZ4QnIT8nIvD6Swq03l5e10IkJU5BswE1HCrO9m_EO1Avbu0zOg30d-xF1gBNc4uAYq7TIFP0KXjU7OfkV2AvPf8rKFi9hye15dhEy1obi67rKHS2Hnw70DlQ069utk3Nxrh1CEIm0PGw71qyfP2nXxF3nXHS3BHbd9obRO4zj9H8BHas4rv7p5jrMY4oqyq1I5KF8Bdns3hyeO85sDw0LTKF6touS2jW9Y3FJla6b8LX9toul2h4pf2oFdw9b8F215IrO3mwKp190zr7t9lG6OukV98iCv3mwPv7u6562TIu51N3wE76ahB4dLAJ7d2Ac1GbCL5pCe17u65m9araZ6tTJ73Wjt36Uppv6Fula7fpnc33zrO7DlFz2IOqw0RztQ1t9e12xqsP3aVt3741zb0PcGk6cksz6neuB1oUns0O0qw1wJQN2ifns2falX0E_si2to8X6zzUB1pCI61aVsz1mwhS9D6H57hjrO0MmxF2KHkV5wtt31BW789Dlns1J-yq1CTCf077im4zOyq2O0r13mMns7ROs25FuDg0WjF259fFP1A19H3RzvD5m_7F6tTHB3Q8Im5OJFi8FuMr5r1u57O0la2xqJE1cPsz1gBo-3tob-7i0ex7i0zr7lPK81A1Qg8S-ou7ulxV7v2ID1jcLa5sHJU0qNG31r1wU3vMas6FJSz1bDoK2gQJ78M6wn9gBe18i0eO4obhl5neo-9neHl9A-gQ0yC780fUCL5h4s27yRcv9iZf20etkp0GbRO69ut31PVvT7r1bu57BxV7weHS1JLID4S-pf39JG36ivqN3D6Hl7xbWU4sWWU8IOzb7ifo-3cPJE8iKrh5vMDN32SE154hmI0r1im6Avns3OuyG077tQ1Ofvm0EMns1oqVD9fFHS6BHO-7q4Im1AK6E1QDtA0QnI68Ouzb6IObK3m2I65QnAZ35srx3uPZr7ulF29iKMY4v2xp69uGQ8GGsi7obSz9ifpv0mMPL9QDFP8SwkV69fFi7h4qN95Xsi0qjsz3Rkwn9v2Ul2X0wE0XKH55FJG37m_pv1Ag6U2DAGA3mhrx39JGk5BHyG7ivB-1YGB-6dwKp16Eg3883x83jGyX9C9wU0czkp3to9r5lPuB7vMgA3t9R13rvu59FYJ70jWyG7p7Qw4JLk88oq783jcou9A1xV7eIzb7h4Nt4qjfP2X0uS3AgbK7KXla6nXKp7scEh7h4si3FuNc4uP5688Nv67R5si0mheh0ntsP7l5Bu7mhOK6vi6n9BdDg5FJaZ8xqeO2obFi0ssJ73wJKp1NxJU8BHF23pCAJ2Wjul9PVOu5Dlcv8BdxV9D68a0pRGk3eeEy6nXyq3pRdg1UEHS1viEh1HCya3N3Fi6E_Nt4WytA1Tdg38lAMb5hje11S-fz59JLG5SwsP3ivNt5zzsz08iBd3OJk89Bdw79nIpL3wJSz9xFfP7wtGQ190Dw3Swwn3lPeO2Uapf6BdQN4koNt7XfiT6IOJo5vMWo3toAt2rKJ77zj9b1W3r12v_7p6FYQN4A-GQ2bomr5k9lG2mMHl3aVyG7t9GA35ss20aGKV71GGk6WyFi1xbJo57BgA05Xo-5sHb-1A-G32LpkF0wJ9b1DlTA8CEe18NimY5rvx80JwzI0v2YX4-Asz58yHl1Q8AJ5iveO4SwwE3NNlG7lPwn79fsP7czJE0E_Gk66TCv7obdg3S2Ey6AKEh9Q8r17m2vm2DQIT29uAc3CTJo19JHS2eXzr3Rkt32NNG31xbIm5iKwU5FuSj4nIe13ckmY62nFi0zOGA1D6Oe8qj9b4vM9r6k9Q03qNuB0obVm0QnG36Q8xF7iZt30mhfz0N3sz1ssAJ3boLG6Swzb7O0Jo8xFt338inc9zO6U9bSmb0uPtQ5nIrx3_2yG677fz6JgNc4czLq7Nixp7jcuB7I5Nt4QDrO7nXCf9D6hl3v21x26atA3NxFz7v2Lq7jGBK9C9uB07QHS0S-hS46aDg3lAJE1PVnJ7Kdd04gQdM8BW671FYGA1R5s201bEy9Izt32h4oK0Mmns5wYsi1C9ya7hyPL5p7g39ckLG8m2ns0acAt7wJT30E_fi7v2672oFFz2we568xq5m6z4G35hjrx2iKpv5S-tk3k9yX5ckJU7rgPv1g7ID6S2rh7BH5C7mhcv8Agex2xbyG090Kp0KdPf4sH5m53OEy5BHzY3p76U7YGE16u6QN1A-bd4ntyq7TXID19fBd3J1Q08EisP7tDR19J-sz2FuSz8u6Sz977Ac3hjpL2DQGk1Iksz7wJAt2v_U57mhrO3EMiC97Qpf3RkrO2CEFP1ssU52Dlj73IOsi3mMSP9O0t31Rzul14hAt3SwpL1DA7V04-yG7Jwsz19JH51kDzb3A-IT3vMLa3xqJU17mlX0WNv61oFCv7RkAZ0HCt39V7oK15Iqg2koKp1TXr10oFEO7FYfP8scHB16TFz69uAt0W3tk0uAzI7qyIm5MQEy5LpmY8dhAc3TXo-6Cpzr0E_kp6y8S27gBeh8qybd8SLvD9Ttjn8NNmY5cPzb3CEPL5R5x81uA3A0mMo-3Hnu508Ng30Nxv60m_NZ1we9H4CEt39W3wE7pCrx9ZSEy6zzhl3qyu52Bdu59A-aJ9iKrx6nIV65QngQ5E_bK8v26E7qjtQ3wJH51Nins6u6Hl0dLAZ3i0s23SLq09uAF23tT9b4b8ns9FJEy7Ttw731GE17viFz5Dl8X9A-Pf7J-xF2Oukp26pGk3oqKp3W3si5zOPv7C9eO3vMns0PGOu6czlG5gBiT6nIvm6J1r13koas8JLrO3ntIm1pmtk7aGGk8z4UB3CEns8b8j70llDw1z4k86QnJU8SwoK3IOJE8nIuS6QDBd5fpjE1OYFP8oU8X5Jgqg5CEJo5neyq2OfAJ0wJnc7tT6n6hjJo5lPNZ0t9JE1Eisi1Upod6vxw70oUUS2zObu9YVGA6AKIm9IkNc4FuRy4jrzr5lllq6BHVD7gBnc3xbT30S2qN7LTK88lAns0AKyX7boul1NNEO1nIsP7PVH58OuHS8J-kp7nXOu7RkuS2nerx1wYDg7uA5m5g7iC5qjSz8OJID4toH53DAgA2mhv62A1T34kSFi1FYMb4SLw79EMeh7jcLX5CpdM0sW8X8A-Hl2wYyX0SwwU3pmR13b8H57YVyG6S2HS79Jqg7oqJU5tT7p6llEh1kSBu9nXKF3cPtQ0c5tk0rgFi1DQH55yncv9JghS6A1I67yRnc7CTb-0uPns0QDGQ8aVFP4zO7V0R5wU0tovD2ROt350fHS0DAd09q4sz7iZMI8ulsz5BHu55yRK85BWGk1c5JE5m_cL0Ksfz8lPxF7l5Pf0ExkV6Q8xV3ROkV3JgQ08FJbd8rZU51oboK0iZv60bDqw3etzb9lAKp1ivMI8UUHB2vM5m7sHLa5JgPL5GGMr6CTeh5BHfz2A1QN8AKQ01hyJE5lAGA9xFsP3DlK85ul457GVsP9DAE17koBK3v2Q07vMya2tovT2KXxV7XfvD01GEh7pRSj1nXKV3llkp2ynGQ5aVrh3CEdM7JgJo4nXS20rvyq7rgJE5t9cv7xU9r0I5ns5PrxV7MBE112SAJ1-kxV5gQiT5zOh53m_HB3g7PL5scGk1gQzb0q4QN9pCxF2gQJo5g7O-4h4eh8tDLa0BWFP5viGk3tDu57C9OK7kDS289JD09kSo-3ntpL64-pL9bSwU3wtR17lAh52JwtQ3u6Rh8CTDN5mMEO3SwI67czvD7dLkF9QSxV0fazI6SLk88vias9nezI0vxLa7OJiT2nIzY7hjex8i0pf9A1JE37QF25IOJU8gQNJ4E_eh0zjQ06bDLX0ynH51iZtk0TIiT4fUNJ4uAAt28Nr17z4Fz5HReO80JF23J1iT7JguS2KdjE8mMj70OYzY6ntH50v2At95stk0Rkg38DQJo7xbWE4XfwU6S2fz8Rzqw1rvFP7vMrx0yCTQ7UUqg1qNUB7jGmI1HnrO6hNnJ5u6aJ6ifya7vMS2783lX9AvGk3E3tQ1uA5C1M6la1g7dg84wtk0d2JU1ROou0IkxV2MQsP5m2jE7FukV6ulH59ssTQ3EMPv4AKbu0O0tk5dwnc8ExD05qN9H4JgtA2ntHS5qNJo5Kdyq36apf5llTA7pmzI2EMkp7Jgpv6KssP3m2hS9VQlX6A18X4YVyX6v_TQ0Ff9Y5v_Dw3X0u53boIT4wt9r6M6kF2C96E9QDx83m2Pv0ifrO9wtW73QSKV7XfwE5TdGA1N3vD0AgaZ9mMas7obQN7c5rh1NiLG1NxuS0etxp7lPt37MBkF2E3U55nIs27KdkF0uAVT9O0pL39ftQ0gmk80ivxV5pR9b8mwTk7ROvD1-AxF6Agtk3zjKp5FJDw0gmhB5mMhS7zOFz1nXpL9ll8X9OuHl4PrAZ0mhG353OAJ2obDN7FY9H8v2GQ1AKgA3i0f27czKV5FYhB7rKR10BsvT7OYLq4ZSpf6Jgw72Upwn3BsaZ4yR7V2ssSP1vxWU0rgR17neeh3jWmr5-Ppf6wtzI3tTF233kqw9W3yG7A-yG6viJ710YIm1rvnc0aroK7eXlX0ntLG57mfz1DAg3790Ac777pv7b8pv0m2uB2lPzb0tDWU0Prxp1m_8a7AKQw4AgPf1ul5m0h4NZ6r1AJ3UEnZ283At33zG37H8La4A-ns3DQNJ8dwBd7aVLa0dhwU6l5cL3faAc0gmIm4AKDw7g7HS5qy9Y4zOS27xbQg0TXNc6iftA1hjxF2pmQ07PVod3Mmx89J-OK4PVla7kDaJ3viUS7NNxV5lPjU0v2Yq4oq5T8m2KV5etg33Cp6U0rvGQ0-PyX5HReh5jWyX0OuvT0JgyG7tTAt2HCrx9BsPf4xbI63pCbu8falG9Kdcf6v_S27MBKF8GVsz2oUdw3C99H0scgQ0UEHB2OYHS4sWE15p7Eh7oqHS7vi4l6neD03v2Ya4lPvD7pmzY7sWe10xF9Y6SwAJ3bDJo6faLG6J-rx5S-q07ivpv1z4HS1X0Im6pCIm1UanJ18yI62OuID4qjbu8A-EO9weUl0DAT31HCKV7p7R109uNZ6fUOu4v_Qg2scPL7gBdg6ulR11IzwE3Ofnc0Sws236Thl8mhPf4Cp6E1UUsi0oU671v_vT0LaDg5EicL05IHl9CEEy7c5pL99Zlq7etfP7TIjU6OfJ78CpJo1sWnc0mhCv3obG31llDN1rZgA7NxxF3OJmY2hyb-3llns0FfNt8mwUl7QngA0rKUB7Ikv67E37V8qjPf190K839fs27m2zb3nXnc7h4w70DlTQ4fUHB4t9IT1jWRy1wYt39DATk1rvsP7bSrO0wYJE5Izxp3vMsi77mgk5gmjU9YGya5E3xp2d-nc8sHfP5tDWo67mh58ifoK3kS9b4m_SP0iKr157QAJ1uP1O7zOyX1i0Nc4xUac1new71qy9b4v2JE1uP8X3BWwE1DlO-8bSE13dLwE5CT7V3JwJ753kq00nXGk6lPEy7bSnZ5obuS3vi4B6H8rO5jrLq5kDRO0etK87m2t32Ff8G8V7o-1yRHl3fUI65uPtk5A1g32Gqns4Z9Eh6boJ74iKw76CTbu9Qngk3rKtQ0hjs27xbS29J1hB1KdxV5O0EO7mhwn2AKd00DASP5qNv69koSz3bDkp2XZDN6A1Sz4arHl6Vmul5FuhB0eex80r1PL2JwnJ9kSGk3u69H4uP3Q6Avya5neUB0HnvD9zjFz1kSQw19ftA0pRya7bSIm5scAt2S2pf3bDLa7OfH54p7zr1l5GQ5ZSrx6rKxV0HCsi7fafz7oFI63rgtk5aVtk7l5gk9A-yq3OuFi8J-jU4IzpL5";
+const pal=["#e7e6dd", "#a5a49f", "#ffffff", "#bcbbb8", "#b1a271", "#8f8b84", "#787262", "#d3d2ca", "#cec197", "#fbfbf4"];
+
+const B = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
+let seed = 11;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const ps = [];
+for (let i = 0; i < PTS.length / 5; i++) {
+const s = PTS.substr(i * 5, 5);
+const u = (B.indexOf(s[0]) * 64 + B.indexOf(s[1])) / 4095, v = (B.indexOf(s[2]) * 64 + B.indexOf(s[3])) / 4095;
+ps.push({ u, v, c: B.indexOf(s[4]), a: rnd() * Math.PI * 2, ph: Math.acos(2 * rnd() - 1), r: 0.4 + rnd() * 0.8, d: rnd(), w: 0.6 + rnd() * 1.2, X: rnd(), Y: rnd(), n: i % 11 === 0 });
+}
+const order = ps.slice().sort((p, q) => (Math.atan2(p.v - 0.5, p.u - 0.5) - Math.atan2(q.v - 0.5, q.u - 0.5)) || (p.d - q.d));
+order.forEach((p, i) => { p.o = Math.min(1, i / order.length + (p.d - 0.5) * 0.06); });
+ps.sort((p, q) => p.c - q.c);
+
+
+const glow = document.createElement('canvas'); glow.width = glow.height = 48;
+{ const g2 = glow.getContext('2d'); const gr = g2.createRadialGradient(24, 24, 0, 24, 24, 24); gr.addColorStop(0, 'rgba(255,236,190,1)'); gr.addColorStop(0.3, 'rgba(230,201,138,0.45)'); gr.addColorStop(1, 'rgba(201,164,92,0)'); g2.fillStyle = gr; g2.fillRect(0, 0, 48, 48); }
+
+let b, dpr; const ctx=cv.getContext('2d');
+function layout(){ dpr=Math.min(devicePixelRatio||1,2); const rr=root.getBoundingClientRect(), ir=img.getBoundingClientRect(); cv.width=rr.width*dpr; cv.height=rr.height*dpr; b={x:ir.left-rr.left,y:ir.top-rr.top,w:ir.width,h:ir.height,W:rr.width,H:rr.height}; }
+layout(); addEventListener('resize',layout);
+const t0=performance.now();
+function frame(now){ const t=(now-t0)/1000/2.2;
+
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const easeIO = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeOutBack = (x) => { const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ctx.clearRect(0, 0, b.W, b.H);
+ctx.globalCompositeOperation = 'lighter';
+const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+const size = Math.max(1.4, b.w / 260 * 0.95);
+const fade = t < 3.5 ? 1 : Math.max(0, 1 - (t - 3.5) / 1.2);
+const pos = (p, tx, ty) => {
+const dx = Math.sin(t * 0.7 * p.w + p.a) * 18, dy = Math.cos(t * 0.6 * p.w + p.ph * 3) * 14;
+const sx = p.X * b.W + dx, sy = p.Y * b.H + dy;
+const k = clamp((t - 2.3 - p.d * 0.3) / 0.75), e = k < 0.5 ? 8 * k * k * k * k : 1 - Math.pow(-2 * k + 2, 4) / 2;
+const tw = 0.55 + 0.45 * Math.sin(t * 3 + p.a * 5);
+return { x: sx + (tx - sx) * e, y: sy + (ty - sy) * e, a: Math.min(1, t * 1.2) * (p.n ? 1 : (0.35 + 0.65 * e) * (e > 0.99 ? 1 : tw)), s: size * (p.n ? 1.8 - e * 0.8 : 0.9 + e * 0.1), e };
+};
+let cur = -1, head = null, headT = -1;
+const nodes = [];
+for (const p of ps) {
+const tx = b.x + p.u * b.w, ty = b.y + p.v * b.h;
+const q = pos(p, tx, ty);
+if (true && p.n) nodes.push(q);
+if (q.a <= 0) continue;
+if (false && q.a < 1 && p.o > headT) { headT = p.o; head = q; }
+ctx.globalAlpha = Math.min(1, q.a) * fade;
+if (p.c !== cur) { cur = p.c; ctx.fillStyle = pal[cur]; }
+ctx.fillRect(q.x - q.s / 2, q.y - q.s / 2, q.s, q.s);
+}
+if (true && fade > 0) {
+const D = Math.min(150, b.W * 0.11);
+ctx.lineWidth = 0.7;
+for (let i = 0; i < nodes.length; i++) {
+const A = nodes[i];
+const lf = 1 - A.e;
+if (lf <= 0.02) continue;
+for (let j = i + 1; j < nodes.length; j++) {
+const C = nodes[j];
+const dx = A.x - C.x, dy = A.y - C.y;
+if (Math.abs(dx) > D || Math.abs(dy) > D) continue;
+const dd = Math.sqrt(dx * dx + dy * dy);
+if (dd > D) continue;
+ctx.globalAlpha = (1 - dd / D) * 0.55 * Math.min(lf, 1 - C.e) * fade * Math.min(1, t);
+ctx.strokeStyle = '#C9A45C';
+ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(C.x, C.y); ctx.stroke();
+}
+ctx.globalAlpha = 0.5 * lf * fade * Math.min(1, t);
+ctx.drawImage(glow, A.x - 12, A.y - 12, 24, 24);
+}
+}
+if (head && fade > 0) {
+const g = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 26);
+g.addColorStop(0, 'rgba(255,240,200,0.95)'); g.addColorStop(0.25, 'rgba(230,201,138,0.5)'); g.addColorStop(1, 'rgba(201,164,92,0)');
+ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(head.x, head.y, 26, 0, Math.PI * 2); ctx.fill();
+}
+if (false && t > 0.8 && t < 2.2 && fade > 0) {
+const k = t < 1.7 ? (t - 0.8) / 0.9 : 1 - (t - 1.7) / 0.5;
+const rr = 20 + 60 * k;
+const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr);
+g.addColorStop(0, 'rgba(255,245,215,' + (0.9 * k) + ')'); g.addColorStop(0.4, 'rgba(230,201,138,' + (0.35 * k) + ')'); g.addColorStop(1, 'rgba(201,164,92,0)');
+ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.fill();
+}
+ctx.globalAlpha = 1;
+
+if(t<5.0) requestAnimationFrame(frame); else cv.style.opacity=0; }
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
