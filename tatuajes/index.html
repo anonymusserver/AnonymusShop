@@ -10,6 +10,12 @@
 <meta property="og:image" content="img/portada.jpg">
 <meta name="theme-color" content="#070707">
 <link rel="icon" href="img/icono.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/app-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Alberto SEM">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <style>
@@ -844,5 +850,21 @@ if(t<5.0) requestAnimationFrame(frame); else cv.style.opacity=0; }
 requestAnimationFrame(frame);
 })();
 </script>
+<div id="aviso-act" role="status" style="display:none;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;align-items:center;gap:14px;padding:12px 14px 12px 18px;border:1px solid rgba(201,164,92,.6);border-radius:999px;background:rgba(10,10,10,.95);color:#E8E6E1;font:14px Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.6);white-space:nowrap">Hay una versión nueva <button type="button" id="aviso-act-btn" style="min-height:36px;padding:0 16px;border:0;border-radius:999px;background:#C9A45C;color:#0a0a0a;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer">Actualizar</button></div>
+<script>
+(function(){
+  if (!('serviceWorker' in navigator) || location.protocol !== 'https:' || /AlbertoSEM-App/.test(navigator.userAgent) || location.hostname === 'appassets.androidplatform.net') return;
+  var aviso = document.getElementById('aviso-act'), recargando = false;
+  function mostrar(w){ aviso.style.display = 'flex'; document.getElementById('aviso-act-btn').onclick = function(){ w.postMessage('actualizar'); }; }
+  navigator.serviceWorker.addEventListener('controllerchange', function(){ if (recargando) return; recargando = true; location.reload(); });
+  navigator.serviceWorker.register('sw.js').then(function(reg){
+    if (reg.waiting && navigator.serviceWorker.controller) mostrar(reg.waiting);
+    reg.addEventListener('updatefound', function(){ var n = reg.installing; n.addEventListener('statechange', function(){ if (n.state === 'installed' && navigator.serviceWorker.controller) mostrar(n); }); });
+    setInterval(function(){ reg.update(); }, 30 * 60 * 1000);
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) reg.update(); });
+  }).catch(function(){});
+})();
+</script>
+
 </body>
 </html>
