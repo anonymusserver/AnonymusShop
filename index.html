@@ -68,6 +68,7 @@ header.open nav.main{display:flex}.acts input,.me,.acts [data-acc=login]{display
       <div class="it"><a href="#cta">Acceso <span class="hl">VIP</span></a></div>
       <div class="it"><a href="#descargas">Anonymus OS <span class="hl hc">HUB</span></a></div>
       <div class="it"><button aria-expanded="false">Servicio técnico ▾</button><div class="dd"><a href="#playstation">PlayStation 4 y 5</a><a href="#taller">Consolas y mandos</a><a href="#taller">Informática</a><a href="#taller">Electrónica y microsoldadura</a><a href="#retro">Consolas retro</a><a href="#tarifas">Tarifas</a></div></div>
+      <div class="it"><a href="#cita">Pedir cita</a></div>
       <div class="it"><a href="#ofertas">Ofertas <span class="hl" style="background:#ff5a6a;color:#fff">NAVIDAD</span></a></div>
       <div class="it"><a href="#playstation">PS4 + PS5 <span class="hl hc">PLAY</span></a></div>
       <div class="it"><a href="#retro">Taller <span class="hl">RETRO</span></a></div>
@@ -411,10 +412,56 @@ form.cf input,form.cf textarea{font:16px Inter,sans-serif;padding:12px;border-ra
     </div>
     <div class="gal" id="gal"></div>
     
-    <div class="callbar"><div><span style="color:#9aa1b2">Pide presupuesto por WhatsApp</span><br><b>695 418 465</b></div><a class="btn wa" href="https://wa.me/34695418465">Escribir por WhatsApp</a></div>
+    <div class="callbar"><div><span style="color:#9aa1b2">Pide presupuesto por WhatsApp</span><br><b>695 418 465</b></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn red" href="#cita">Pedir cita</a><a class="btn wa" href="https://wa.me/34695418465">Escribir por WhatsApp</a></div></div>
   </div>
 </section>
 
+
+<style>
+.cita{padding:60px 0;background:radial-gradient(ellipse at 80% 0%,#0f3a2c 0%,transparent 55%),#07090c;border-top:1px solid rgba(255,255,255,.05)}
+.cita .grid2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:start}
+.cita h2{font-size:clamp(28px,4vw,44px);margin:6px 0 10px;color:#fff}.cita .lead{color:#b9c3cf;margin:0 0 18px}
+.csteps{list-style:none;padding:0;margin:0;display:grid;gap:10px}.csteps li{display:flex;gap:12px;align-items:flex-start;color:#c6ccd6}.csteps b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3fd0ea,#2fe39a);color:#04140d;font:700 14px Inter,sans-serif}
+.cform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:22px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.cform label{display:grid;gap:6px;font-size:14px;color:#9aa1b2}.cform .full{grid-column:1/-1}
+.cform input,.cform select,.cform textarea{font:16px Inter,sans-serif;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#0d1117;color:#e9ebf0;width:100%}
+.cform textarea{min-height:96px;resize:vertical}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid #3fd0ea;outline-offset:1px}
+.cform .chipsel{display:flex;flex-wrap:wrap;gap:8px}.cform .chipsel label{display:block}.cform .chipsel input{position:absolute;opacity:0;width:1px;height:1px}
+.cform .chipsel span{display:inline-flex;min-height:40px;align-items:center;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);color:#e9ebf0;cursor:pointer}
+.cform .chipsel input:checked+span{background:linear-gradient(135deg,#3fd0ea,#2fe39a);color:#04140d;border-color:transparent}
+.cform .chipsel input:focus-visible+span{outline:2px solid #3fd0ea}
+.cform .note{grid-column:1/-1;font-size:13px;color:#7c8494;margin:0;background:none!important;border:0!important;padding:0!important}
+@media(max-width:820px){.cita .grid2{grid-template-columns:minmax(0,1fr)}.cform{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cita" id="cita" aria-labelledby="ci-t">
+  <div class="wrap grid2">
+    <div>
+      <span class="xtag" style="color:#2fe39a">Taller Anonymus · Madrid</span>
+      <h2 id="ci-t">Pide tu cita</h2>
+      <p class="lead">Cuéntame qué le pasa a tu consola o qué quieres hacerle y te doy hora. Diagnóstico y presupuesto sin compromiso.</p>
+      <ol class="csteps">
+        <li><b>1</b><span>Rellena el formulario con tu consola y lo que necesitas.</span></li>
+        <li><b>2</b><span>Pulsa «Pedir cita»: se abre WhatsApp con tu mensaje ya escrito. Solo tienes que enviarlo.</span></li>
+        <li><b>3</b><span>Te respondo para confirmar día, hora y presupuesto.</span></li>
+      </ol>
+    </div>
+    <form class="cform" id="cform" novalidate>
+      <label>Nombre<input id="cfN" required autocomplete="name" placeholder="Tu nombre"></label>
+      <label>Teléfono<input id="cfT" inputmode="tel" autocomplete="tel" placeholder="Opcional"></label>
+      <label>Consola
+        <select id="cfC" required><option value="">Elige tu consola</option><option>PS5</option><option>PS4</option><option>Nintendo Switch 2</option><option>Nintendo Switch OLED</option><option>Nintendo Switch V2</option><option>Nintendo Switch V1</option><option>PS3</option><option>PS2</option><option>Consola retro</option><option>Ordenador o portátil</option><option>Mando</option><option>Otra</option></select></label>
+      <label>Servicio
+        <select id="cfS" required><option value="">¿Qué necesitas?</option><option>Reparación</option><option>Limpieza y mantenimiento</option><option>Hack o magia</option><option>Actualización offline</option><option>Ampliar almacenamiento</option><option>Comprar consola en oferta</option><option>Otro</option></select></label>
+      <label class="full">Cuéntame qué le pasa<textarea id="cfD" placeholder="Por ejemplo: se calienta mucho y hace ruido, no da imagen por el HDMI…"></textarea></label>
+      <label>Día que prefieres<input type="date" id="cfF"></label>
+      <div><span style="font-size:14px;color:#9aa1b2;display:block;margin-bottom:6px">Franja</span><div class="chipsel" role="radiogroup" aria-label="Franja"><label><input type="radio" name="cfH" value="Mañana"><span>Mañana</span></label><label><input type="radio" name="cfH" value="Tarde" checked><span>Tarde</span></label><label><input type="radio" name="cfH" value="Me da igual"><span>Me da igual</span></label></div></div>
+      <div class="full"><span style="font-size:14px;color:#9aa1b2;display:block;margin-bottom:6px">Entrega</span><div class="chipsel" role="radiogroup" aria-label="Entrega"><label><input type="radio" name="cfE" value="La llevo al taller" checked><span>La llevo al taller</span></label><label><input type="radio" name="cfE" value="Recogida y entrega en mano (Madrid)"><span>Recogida en mano (Madrid)</span></label></div></div>
+      <button class="btn wa full" style="min-height:52px;font-size:16px">Pedir cita por WhatsApp</button>
+      <p class="note">Tus datos no se guardan en la web: solo van en el mensaje de WhatsApp que tú envías.</p>
+    </form>
+  </div>
+</section>
 <style>
 footer{background:#08090d;color:#9aa1b2;padding:46px 0 24px;font-size:15px}
 .fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
@@ -528,7 +575,7 @@ const SD=(()=>{try{return JSON.parse(document.getElementById("sd").textContent)|
 let EDIT=false;
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-const SKIP='script,style,svg,canvas,input,textarea,select,#ogrid,#otabs,#cd,#plist,#cards,#gal,#list,#sobremesa,#portatiles,#probs,#ttabs,#cOff,#cOn,#rain,#toast,.edbar,#edset,#baL,#baR,#ctabs,#cname,#psart';
+const SKIP='script,style,svg,canvas,input,textarea,select,option,#ogrid,#otabs,#cd,#plist,#cards,#gal,#list,#sobremesa,#portatiles,#probs,#ttabs,#cOff,#cOn,#rain,#toast,.edbar,#edset,#baL,#baR,#ctabs,#cname,#psart';
 const ED=[];(()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.closest(SKIP))continue;if([...n.childNodes].some(c=>c.nodeType===3&&c.textContent.trim())&&!ED.some(p=>p.contains(n)))ED.push(n)}})();
 const clean=h=>{const t=document.createElement('template');t.innerHTML=String(h);t.content.querySelectorAll('script,style,iframe,object,embed,link,meta').forEach(x=>x.remove());t.content.querySelectorAll('*').forEach(el=>[...el.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))el.removeAttribute(a.name)}));return t.innerHTML};
 const hsh=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
@@ -824,6 +871,17 @@ const tickCD=()=>{const now=new Date(),y=now.getMonth()===0&&now.getDate()>6?now
  const d=t=>Math.max(0,Math.ceil((t-now)/864e5));const items=[];if(now<=nav)items.push([d(nav),'días para Navidad']);if(now<=rey)items.push([d(rey),'días para Reyes']);
  cd.innerHTML=items.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')};
 tickCD();setInterval(tickCD,36e5);
+
+/* ---------- Pedir cita ---------- */
+const cform=document.getElementById('cform'),cfF=document.getElementById('cfF');
+{const t=new Date();cfF.min=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`}
+cform.addEventListener('submit',e=>{e.preventDefault();if(EDIT)return;
+ const v=id=>document.getElementById(id).value.trim(),r=n=>(cform.querySelector(`input[name=${n}]:checked`)||{}).value||'';
+ const miss=[['cfN','tu nombre'],['cfC','la consola'],['cfS','el servicio']].filter(([id])=>!v(id));
+ if(miss.length){say('Falta '+miss.map(m=>m[1]).join(', '));document.getElementById(miss[0][0]).focus();return}
+ const f=v('cfF')?new Date(v('cfF')+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}):'';
+ const msg=['Hola, quiero pedir cita en el taller.','','Nombre: '+v('cfN'),v('cfT')?'Teléfono: '+v('cfT'):'','Consola: '+v('cfC'),'Servicio: '+v('cfS'),v('cfD')?'Qué le pasa: '+v('cfD'):'',f?'Día preferido: '+f:'','Franja: '+r('cfH'),'Entrega: '+r('cfE')].filter(x=>x!=='').join('\n');
+ const url=WA()+'?text='+encodeURIComponent(msg);const w=window.open(url,'_blank');if(!w)location.href=url;say('Abriendo WhatsApp…')});
 
 /* ---------- Editor ---------- */
 const bar=document.createElement('div');bar.className='edbar';bar.hidden=true;
