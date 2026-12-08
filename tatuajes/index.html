@@ -1046,41 +1046,6 @@ requestAnimationFrame(frame);
   }).catch(function(){});
 })();
 </script>
-<script>
-(function(){
-  var REMOTO = 'https://anonymusserver.github.io/AnonymusShop/tatuajes/precios.json';
-  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  function get(o, ruta){ return ruta.split('.').reduce(function(a, k){ return a == null ? a : a[k]; }, o); }
-  function aplicar(P){
-    if (!P) return;
-    document.querySelectorAll('[data-p]').forEach(function(el){ var v = get(P, el.getAttribute('data-p')); if (v != null) el.textContent = v; });
-    var lista = document.getElementById('ofertas-lista');
-    if (lista && Array.isArray(P.ofertas)) {
-      var modelo = lista.querySelector('[data-oferta]');
-      if (modelo) {
-        lista.querySelectorAll('[data-oferta]').forEach(function(a){ a.remove(); });
-        var mini = lista.querySelector('[data-bloque="minitattoos"]');
-        P.ofertas.forEach(function(o, i){
-          if (o.mostrar === false) return;
-          var c = modelo.cloneNode(true); c.setAttribute('data-oferta', i);
-          ['etiqueta','titulo','precio','nota'].forEach(function(k){ var e = c.querySelector('[data-c="' + k + '"]'); if (e) { e.textContent = o[k] || ''; e.style.display = o[k] ? '' : 'none'; } });
-          lista.insertBefore(c, mini);
-        });
-      }
-    }
-    var mb = document.querySelector('[data-bloque="minitattoos"]');
-    if (mb && P.minitattoos) mb.style.display = P.minitattoos.mostrar === false ? 'none' : '';
-    if (Array.isArray(P.disenos)) document.querySelectorAll('[data-diseno]').forEach(function(c){
-      var d = P.disenos[+c.getAttribute('data-diseno')]; if (!d) return;
-      c.style.display = d.mostrar === false ? 'none' : '';
-      var n = c.querySelector('[data-c="nombre"]'), p = c.querySelector('[data-c="precio"]');
-      if (n && d.nombre) n.textContent = d.nombre; if (p && d.precio) p.textContent = d.precio;
-    });
-  }
-  function cargar(url){ return fetch(url + (url.indexOf('?') < 0 ? '?t=' + Date.now() : ''), { cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }); }
-  cargar(REMOTO).catch(function(){ return cargar('precios.json'); }).then(aplicar).catch(function(){});
-})();
-</script>
 
 </body>
 </html>
