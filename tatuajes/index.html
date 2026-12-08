@@ -1046,6 +1046,29 @@ requestAnimationFrame(frame);
   }).catch(function(){});
 })();
 </script>
+<script>
+(function(){
+  var ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSdCKTzh_KRgV_AeiiBodgY-lLcIjiOiBbSJbsgNhSvpC_KM7Q/formResponse';
+  function registrar(texto){
+    try{
+      var body=new URLSearchParams();
+      body.append('entry.1451547159', texto);
+      if(navigator.sendBeacon){ navigator.sendBeacon(ENDPOINT, body); }
+      else{ fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:body}); }
+    }catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest? e.target.closest('a[href*="wa.me"]') : null;
+    if(!a) return;
+    var href=a.getAttribute('href')||'';
+    var m=href.match(/[?&]text=([^&#]*)/);
+    var t=m? decodeURIComponent(m[1].replace(/\+/g,' ')) : 'Contacto por WhatsApp';
+    t=t.replace(/^\s*Hola\s+[A-Za-zÁÉÍÓÚÑáéíóúñ]+\s*,?\s*/i,'');
+    var dest=/34695418465/.test(href)?'Consolas (Rubén)':'Tatuajes (Alberto)';
+    registrar('['+dest+'] '+t.slice(0,180));
+  },true);
+})();
+</script>
 
 </body>
 </html>
