@@ -1,0 +1,25 @@
+{
+  "LEEME": "Cambia aquí los precios y las ofertas. 'mostrar': true = se ve en la web, false = se oculta. Guarda con 'Commit changes' y en 1-2 minutos se actualiza la web y las apps.",
+  "ofertas": [
+    { "mostrar": true, "etiqueta": "Promoción tattoo", "titulo": "Brazo completo", "precio": "400€", "nota": "Unido a condiciones. Pregunta sin compromiso." },
+    { "mostrar": true, "etiqueta": "Promoción tattoo", "titulo": "Espalda completa", "precio": "600€", "nota": "Unido a condiciones. Pregunta sin compromiso." },
+    { "mostrar": true, "etiqueta": "Promoción tattoo", "titulo": "Antebrazo", "precio": "170€", "nota": "Pregunta sin compromiso." }
+  ],
+  "minitattoos": { "mostrar": true, "1 tattoo": "30€", "2 tattoos": "50€", "3 tattoos": "60€" },
+  "disenos": [
+    { "mostrar": true, "nombre": "Rosa", "precio": "70€" },
+    { "mostrar": true, "nombre": "Trust no one", "precio": "70€" },
+    { "mostrar": true, "nombre": "Ángel alado", "precio": "90€" },
+    { "mostrar": true, "nombre": "Tigre", "precio": "50€" },
+    { "mostrar": true, "nombre": "Querubines", "precio": "40€" }
+  ],
+  "tarjetas_regalo": {
+    "Minitattoo": "30 €",
+    "Pack 2 minitattoos": "50 €",
+    "Pack 3 minitattoos": "60 €",
+    "Antebrazo completo": "170 €",
+    "Importe libre": "Tú eliges",
+    "Magia Nintendo Switch": "Consultar",
+    "Reparación de consola": "Consultar"
+  }
+}
