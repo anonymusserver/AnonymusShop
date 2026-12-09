@@ -39,18 +39,18 @@
 
 namespace {
     // Anonymus Shop: menú lateral a la izquierda y carátulas grandes a la derecha.
-    constexpr int kSidebarWidth = 230;
-    constexpr int kSidebarTop = 122;
+    constexpr int kSidebarWidth = 320;
+    constexpr int kSidebarTop = 170;
     constexpr int kSidebarRowHeight = 42;
-    constexpr int kSidebarRows = 12;
-    constexpr int kGridCols = 6;
+    constexpr int kSidebarRows = 11;
+    constexpr int kGridCols = 5;
     constexpr int kGridRows = 2;
-    constexpr int kGridTileWidth = 180;
-    constexpr int kGridTileHeight = 180;
-    constexpr int kGridGap = 24;
+    constexpr int kGridTileWidth = 140;
+    constexpr int kGridTileHeight = 140;
+    constexpr int kGridGap = 34;
     constexpr int kGridWidth = (kGridCols * kGridTileWidth) + ((kGridCols - 1) * kGridGap);
-    constexpr int kGridStartX = (1280 - kGridWidth) / 2;
-    constexpr int kGridStartY = 160;
+    constexpr int kGridStartX = 350 + (906 - kGridWidth) / 2;
+    constexpr int kGridStartY = 284;
     constexpr int kGridItemsPerPage = kGridCols * kGridRows;
     constexpr int kBrowseListX = 24;
     constexpr int kBrowseListY = 150;
@@ -1275,14 +1275,22 @@ namespace inst::ui {
             this->listRowSelections.push_back(selected);
             for (auto text : {detail, size, selected}) text->SetVisible(false);
         }
-        this->sidebarBack = Rectangle::New(0, kSidebarTop - 14, kSidebarWidth, kSidebarRows * kSidebarRowHeight + 28,
-            inst::theme::Color("panel", COLOR("#0A140EE6")), 0);
-        this->sidebarHighlight = Rectangle::New(10, kSidebarTop, kSidebarWidth - 20, kSidebarRowHeight - 4,
+        this->sidebarBack = Rectangle::New(16, kSidebarTop - 34, kSidebarWidth, kSidebarRows * kSidebarRowHeight + 46,
+            inst::theme::Color("panel", COLOR("#0A140EE6")), 14);
+        this->sidebarHighlight = Rectangle::New(26, kSidebarTop, kSidebarWidth - 20, kSidebarRowHeight - 4,
             inst::theme::Color("accent", COLOR("#00FF66FF")), 8);
-        this->sidebarTitle = TextBlock::New(18, kSidebarTop - 40, "SECCIONES", 15);
-        this->sidebarTitle->SetColor(inst::theme::Color("muted_text", COLOR("#5FAE7DFF")));
+        this->sidebarTitle = TextBlock::New(34, kSidebarTop - 26, "SECCIONES PRINCIPALES", 15);
+        this->sidebarTitle->SetColor(COLOR("#00FF66FF"));
+        this->bannerImage = Image::New(350, 142, "romfs:/images/home/banner_catalogo.jpg");
+        this->bannerImage->SetWidth(906); this->bannerImage->SetHeight(112);
+        this->bannerTitle = TextBlock::New(378, 176, "", 32);
+        this->bannerTitle->SetColor(COLOR("#031008FF"));
+        this->bannerCount = TextBlock::New(380, 152, "", 15);
+        this->bannerCount->SetColor(COLOR("#06261AFF"));
+        for (auto e : {this->bannerTitle, this->bannerCount}) e->SetVisible(false);
+        this->bannerImage->SetVisible(false);
         for (int i = 0; i < kSidebarRows; ++i) {
-            auto t = TextBlock::New(22, kSidebarTop + i * kSidebarRowHeight + 8, "", 18);
+            auto t = TextBlock::New(40, kSidebarTop + i * kSidebarRowHeight + 8, "", 18);
             t->SetColor(COLOR("#FFFFFFFF"));
             t->SetVisible(false);
             this->sidebarTexts.push_back(t);
@@ -1324,6 +1332,9 @@ namespace inst::ui {
         this->Add(this->sidebarHighlight);
         this->Add(this->sidebarTitle);
         for (auto& t : this->sidebarTexts) this->Add(t);
+        this->Add(this->bannerImage);
+        this->Add(this->bannerTitle);
+        this->Add(this->bannerCount);
         this->Add(this->pageInfoText);
         this->Add(this->loadingStagesBack);
         this->Add(this->loadingStagesText);
@@ -1797,7 +1808,27 @@ namespace inst::ui {
             this->sidebarTitle->SetVisible(false);
             for (auto& t : this->sidebarTexts) t->SetVisible(false);
             this->sidebarIndices.clear();
+            this->bannerImage->SetVisible(false);
+            this->bannerTitle->SetVisible(false);
+            this->bannerCount->SetVisible(false);
+            this->bannerKey.clear();
             return;
+        }
+        {
+            const auto& sec = this->remoteSections[this->selectedSectionIndex];
+            const bool retro = sec.id.rfind("retro", 0) == 0;
+            const std::string key = sec.id + ":" + std::to_string(this->visibleItems.size());
+            if (key != this->bannerKey) {
+                if (this->bannerKey.empty() || (this->bannerKey.rfind("retro", 0) == 0) != retro)
+                    this->bannerImage->SetImage(retro ? "romfs:/images/home/banner_retro.jpg" : "romfs:/images/home/banner_catalogo.jpg");
+                this->bannerImage->SetWidth(906); this->bannerImage->SetHeight(112);
+                this->bannerKey = key;
+                this->bannerTitle->SetText(ClipBrowseText(sec.title, 32, 560));
+                this->bannerCount->SetText(std::to_string(this->visibleItems.size()) + (retro ? " juegos retro" : " juegos"));
+            }
+            this->bannerImage->SetVisible(true);
+            this->bannerTitle->SetVisible(true);
+            this->bannerCount->SetVisible(true);
         }
         std::vector<int> usable;
         for (int i = 0; i < count; ++i)
@@ -1891,7 +1922,7 @@ namespace inst::ui {
         this->sectionHighlight->SetVisible(true);
         this->previousSectionText->SetVisible(this->remoteSections.size() > 1);
         this->nextSectionText->SetVisible(this->remoteSections.size() > 1);
-        this->updateSidebar(false);
+        this->updateSidebar(this->remoteGridMode);
         std::string context = std::to_string(this->visibleItems.size()) + " juegos";
         if (!this->searchQuery.empty()) context += "   •   Buscar: " + this->searchQuery;
         context += "   •   Orden: " + (this->isAllSection() ? this->getAllSortModeLabel() : std::string(this->getBrowseSortLabel()));

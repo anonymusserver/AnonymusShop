@@ -113,6 +113,10 @@ namespace inst::ui {
             Rectangle::Ref sidebarHighlight;
             TextBlock::Ref sidebarTitle;
             std::vector<TextBlock::Ref> sidebarTexts;
+            Image::Ref bannerImage;
+            TextBlock::Ref bannerTitle;
+            TextBlock::Ref bannerCount;
+            std::string bannerKey;
             std::vector<int> sidebarIndices;
             BottomHintTouchState sidebarTouch;
             void updateSidebar(bool visible);

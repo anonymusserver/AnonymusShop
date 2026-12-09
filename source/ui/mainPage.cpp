@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <filesystem>
 #include <cstdio>
 #include <cstring>
@@ -31,13 +32,13 @@ namespace inst::ui {
     constexpr int kMainGridCols = 5;
     constexpr int kMainGridRows = 1;
     constexpr int kMainGridTileWidth = 200;
-    constexpr int kMainGridTileHeight = 300;
+    constexpr int kMainGridTileHeight = 210;
     constexpr int kMainGridGapX = 22;
     constexpr int kMainGridGapY = 0;
     constexpr int kMainGridStartX = (1280 - ((kMainGridCols * kMainGridTileWidth) + ((kMainGridCols - 1) * kMainGridGapX))) / 2;
     constexpr int kMainGridStartY = 262;
-    constexpr int kMainLabelPaddingX = 14;
-    constexpr int kMainLabelY = 226;
+    constexpr int kMainLabelPaddingX = 0;
+    constexpr int kMainLabelY = 222;
     constexpr int kMainLabelWidth = kMainGridTileWidth - (kMainLabelPaddingX * 2);
     constexpr int kMainLabelHeight = 30;
 
@@ -354,7 +355,7 @@ namespace inst::ui {
         this->exitMenuItem->SetIcon(inst::theme::Asset("romfs:/images/icons/exit-run.png"));
         const auto tileColor = inst::theme::Color("panel", inst::config::oledMode ? COLOR("#1A1A1ACC") : COLOR("#170909CC"));
         const auto highlightColor = inst::theme::Color("highlight", inst::config::oledMode ? COLOR("#FF4D4D66") : COLOR("#FF4D4D88"));
-        const std::vector<std::string> gridLabels = {"Tienda", "Retro", "Mis juegos", "Descargas", "Ajustes"};
+        const std::vector<std::string> gridLabels = {"Catálogo", "Retro y Homebrew", "Gestor de juegos", "Descargas", "Ajustes"};
         const std::vector<std::string> gridIcons = {
             "romfs:/images/home/tienda.png",
             "romfs:/images/home/retro.png",
@@ -374,8 +375,8 @@ namespace inst::ui {
             auto icon = Image::New(x, y, gridIcons[i]);
             icon->SetWidth(kMainGridTileWidth);
             icon->SetHeight(kMainGridTileHeight);
-            auto label = OverflowText::New(24, COLOR("#FFFFFFFF"));
-            label->SetBounds(x + kMainLabelPaddingX + (kMainLabelWidth - static_cast<int>(gridLabels[i].size()) * 12) / 2, y + kMainLabelY, kMainLabelWidth, kMainLabelHeight);
+            auto label = OverflowText::New(22, COLOR("#E2FFE9FF"));
+            label->SetBounds(x + std::max(0, (kMainLabelWidth - static_cast<int>(gridLabels[i].size()) * 11) / 2), y + kMainLabelY, kMainLabelWidth, kMainLabelHeight);
             label->SetBackgroundColor(COLOR("#00000000"));
             label->SetText(gridLabels[i]);
             this->mainGridTiles.push_back(tile);

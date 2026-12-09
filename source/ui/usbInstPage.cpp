@@ -9,6 +9,7 @@
 
 
 #include "util/theme.hpp"
+#include "ui/anonymusFx.hpp"
 #include "util/file_selection.hpp"
 
 #define COLOR(hex) inst::theme::Palette(hex)
@@ -18,6 +19,7 @@ namespace inst::ui {
 
     usbInstPage::usbInstPage() : Layout::Layout() {
         inst::theme::ApplyBackground(*this, inst::config::oledMode, inst::config::appDir);
+        this->Add(inst::ui::fx::CodeRain::New(0, 0, 1280, 720, 30, 70, 0.7));
         const auto topColor = inst::theme::Color("header", inst::config::oledMode ? COLOR("#000000FF") : COLOR("#170909FF"));
         const auto infoColor = inst::theme::Color("panel", inst::config::oledMode ? COLOR("#000000FF") : COLOR("#17090980"));
         const auto botColor = inst::theme::Color("footer", inst::config::oledMode ? COLOR("#000000FF") : COLOR("#17090980"));

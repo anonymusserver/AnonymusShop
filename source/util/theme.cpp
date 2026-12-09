@@ -290,6 +290,11 @@ namespace inst::theme {
     }
 
     void ApplyBackground(pu::ui::Layout& layout, bool oledMode, const std::string& appDir) {
+        // Anonymus Shop: siempre el fondo del hacker Anonymus (va dentro de la app).
+        (void)oledMode; (void)appDir;
+        layout.SetBackgroundColor(pu::ui::Color::FromHex("#030805FF"));
+        layout.SetBackgroundImage("romfs:/images/background.jpg");
+        return;
         layout.SetBackgroundColor(Color("background", pu::ui::Color::FromHex(oledMode ? "#000000FF" : "#670000FF")));
         const auto background = g_images.find("background.jpg");
         if (background != g_images.end() && !g_noBackgroundImage) {
