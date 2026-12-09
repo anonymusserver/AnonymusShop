@@ -65,6 +65,7 @@ namespace inst::ui {
             int touchStartY = 0;
             int touchRegion = 0;
             int selectedSection = 0;
+            std::vector<int> menuActions;
             bool tabsFocused = false;
             bool remoteListVisible = false;
             bool themeListVisible = false;

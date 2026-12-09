@@ -324,11 +324,11 @@ namespace inst::ui {
         this->Add(this->ipText);
         this->Add(this->butText);
         this->Add(this->pageInfoText);
-        for (int i = 0; i < 3; i++) {
-            auto sectionHighlight = Rectangle::New(30, 152 + (i * 56), 240, 48, COLOR("#FFFFFF00"), 10);
+        for (int i = 0; i < 8; i++) {
+            auto sectionHighlight = Rectangle::New(24, 146 + (i * 62), 252, 52, COLOR("#FFFFFF00"), 10);
             this->sectionHighlights.push_back(sectionHighlight);
             this->Add(sectionHighlight);
-            auto sectionText = TextBlock::New(40, 170 + (i * 56), "", 26);
+            auto sectionText = TextBlock::New(40, 158 + (i * 62), "", 24);
             sectionText->SetColor(COLOR("#FFFFFFFF"));
             this->sectionTexts.push_back(sectionText);
             this->Add(sectionText);
@@ -628,7 +628,7 @@ namespace inst::ui {
     }
 
     void optionsPage::setSectionNavText() {
-        static const std::vector<std::string> sectionLabels = {"General", "Remote", "System"};
+        static const std::vector<std::string> sectionLabels = {"General", "Actualizaciones", "Apariencia", "Descargas", "Juegos Retro", "Almacenamiento", "Informar error", "Acerca de"};
         const bool customHighlight = inst::theme::HasColor("highlight") || inst::theme::HasColor("accent");
         for (size_t i = 0; i < this->sectionTexts.size() && i < sectionLabels.size(); i++) {
             const bool selected = static_cast<int>(i) == this->selectedSection;
@@ -657,64 +657,95 @@ namespace inst::ui {
 
     void optionsPage::setSettingsMenuText() {
         this->menu->ClearItems();
-
-        auto addItem = [this](const std::string &label, bool toggle, bool value) {
+        this->menuActions.clear();
+        const auto onOff = [](bool v) { return std::string(v ? "Act." : "Desact."); };
+        // action -1 = solo información
+        auto addItem = [this](const std::string &label, bool toggle, bool value, int action) {
             auto item = pu::ui::elm::MenuItem::New(label);
-            item->SetColor(COLOR("#FFFFFFFF"));
+            item->SetColor(action < 0 ? COLOR("#8FD1A8FF") : COLOR("#E2FFE9FF"));
             if (toggle) item->SetIcon(this->getMenuOptionIcon(value));
             this->menu->AddItem(item);
+            this->menuActions.push_back(action);
         };
+        const auto spaceText = [](const char* path) {
+            std::error_code ec;
+            const auto sp = std::filesystem::space(path, ec);
+            if (ec || sp.capacity == 0) return std::string("--");
+            char buf[96];
+            std::snprintf(buf, sizeof(buf), "%.2f GB libres de %.2f GB",
+                static_cast<double>(sp.available) / 1073741824.0, static_cast<double>(sp.capacity) / 1073741824.0);
+            return std::string(buf);
+        };
+        (void)onOff;
 
-        if (this->selectedSection == 0) {
-            addItem("options.menu_items.ignore_firm"_lang, true, inst::config::ignoreReqVers);
-            addItem("options.menu_items.nca_verify"_lang, true, inst::config::validateNCAs);
-            addItem("Verbose install logs", true, inst::config::verboseInstallLogging);
-            addItem("options.menu_items.boost_mode"_lang, true, inst::config::overClock);
-            addItem("options.menu_items.ask_delete"_lang, true, inst::config::deletePrompt);
-            addItem("options.menu_items.sound"_lang, true, inst::config::soundEnabled);
-            addItem("options.menu_items.oled"_lang, true, inst::config::oledMode);
-            addItem("options.menu_items.mtp_album"_lang, true, inst::config::mtpExposeAlbum);
-            addItem("options.menu_items.usb_hdd_hidden"_lang, true, inst::config::usbHddShowHiddenFiles);
-            return;
-        }
-
-        if (this->selectedSection == 1) {
+        switch (this->selectedSection) {
+        case 0: // General
+            addItem("Idioma de la interfaz: " + this->getMenuLanguage(inst::config::languageSetting), false, false, 16);
+            addItem("Sonido de la interfaz", true, inst::config::soundEnabled, 6);
+            addItem("Preguntar antes de borrar el archivo instalado", true, inst::config::deletePrompt, 3);
+            addItem("Modo turbo al instalar", true, inst::config::overClock, 2);
+            addItem("Ver el álbum por MTP", true, inst::config::mtpExposeAlbum, 8);
+            addItem("Mostrar archivos ocultos del disco USB", true, inst::config::usbHddShowHiddenFiles, 29);
+            break;
+        case 1: { // Actualizaciones
             std::vector<inst::config::RemoteProfile> remotes = inst::config::LoadRemotes();
             std::string dbVersion = inst::offline::dbupdate::GetInstalledVersion();
-            if (dbVersion.empty())
-                dbVersion = "not installed";
-            else
-                dbVersion = inst::util::shortenString(dbVersion, 24, false);
-            const std::string activeLabel = inst::util::shortenString(ActiveRemoteLabel(remotes), 38, false);
-            addItem("Remotes: " + activeLabel + " (" + std::to_string(remotes.size()) + " saved)", false, false);
-            addItem("Add new Remote", false, false);
-            addItem("Discover LAN Servers", false, false);
-            const std::string uaMode = inst::config::remoteLegacyMode ? "tinfoil" : inst::config::httpUserAgentMode;
-            addItem("User-Agent profile: " + GetUserAgentProfileLabel(uaMode), false, false);
-            auto items = this->menu->GetItems();
-            if (inst::config::remoteLegacyMode && items.size() > 3 && items[3] != nullptr)
-                items[3]->SetColor(COLOR("#FFFFFF88"));
-            addItem("Tinfoil Mode (legacy Remote compatibility)", true, inst::config::remoteLegacyMode);
-            addItem("options.menu_items.remote_hide_installed"_lang, true, inst::config::remoteHideInstalled);
-            addItem("options.menu_items.remote_hide_installed_section"_lang, true, inst::config::remoteHideInstalledSection);
-            addItem("Hide cheats not matching local build / installed title", true, inst::config::remoteHideIncompatibleCheats);
-            addItem("options.menu_items.remote_all_base_only"_lang, true, inst::config::remoteAllBaseOnly);
-            addItem("options.menu_items.remote_start_grid_mode"_lang, true, inst::config::remoteStartGridMode);
-            addItem("Offline DB auto-check on startup", true, inst::config::offlineDbAutoCheckOnStartup);
-            addItem("Offline DB update (" + dbVersion + ")", false, false);
-            return;
+            dbVersion = dbVersion.empty() ? "sin instalar" : inst::util::shortenString(dbVersion, 24, false);
+            const std::string url = inst::config::remoteUrl.empty() ? std::string("sin configurar")
+                : inst::util::shortenString(inst::config::remoteUrl, 40, false);
+            addItem("Comprobación automática de versiones", true, inst::config::autoUpdate, 4);
+            addItem("Buscar y reinstalar la última versión de AnonymusTienda", false, false, 17);
+            addItem("URL del catálogo de juegos: " + url, false, false, 20);
+            addItem("Añadir otra URL de catálogo", false, false, 21);
+            addItem("Buscar servidores en la red de casa", false, false, 28);
+            addItem("Actualizar catálogo (base de datos " + dbVersion + ")", false, false, 22);
+            addItem("Comprobar el catálogo al abrir", true, inst::config::offlineDbAutoCheckOnStartup, 23);
+            (void)remotes;
+            break;
         }
-
-        addItem("options.menu_items.auto_update"_lang, true, inst::config::autoUpdate);
-        addItem("options.menu_items.gay_option"_lang, true, inst::config::gayMode);
-        addItem("options.menu_items.language"_lang + this->getMenuLanguage(inst::config::languageSetting), false, false);
-        addItem("options.menu_items.check_update"_lang, false, false);
-        addItem("options.menu_items.credits"_lang, false, false);
-        std::string themeName = inst::config::themeFile.empty() ? "options.theme_default"_lang : inst::theme::Name();
-        for (const auto& choice : inst::theme::Discover(inst::config::appDir)) {
-            if (choice.file == inst::config::themeFile) { themeName = choice.name; break; }
+        case 2: { // Apariencia
+            std::string themeName = inst::config::themeFile.empty() ? "options.theme_default"_lang : inst::theme::Name();
+            for (const auto& choice : inst::theme::Discover(inst::config::appDir)) {
+                if (choice.file == inst::config::themeFile) { themeName = choice.name; break; }
+            }
+            addItem("Tema de color: " + themeName, false, false, 30);
+            addItem("Fondo de pantalla: hacker Anonymus con lluvia de código", false, false, -1);
+            addItem("Modo OLED (negro puro)", true, inst::config::oledMode, 7);
+            addItem("Abrir el catálogo con carátulas", true, inst::config::remoteStartGridMode, 19);
+            break;
         }
-        addItem("options.menu_items.theme"_lang + themeName, false, false);
+        case 3: // Descargas
+            addItem("Ocultar juegos ya instalados", true, inst::config::remoteHideInstalled, 12);
+            addItem("Ocultar la sección de instalados", true, inst::config::remoteHideInstalledSection, 13);
+            addItem("Solo juegos base en el catálogo completo", true, inst::config::remoteAllBaseOnly, 24);
+            addItem("Ignorar la versión de firmware requerida", true, inst::config::ignoreReqVers, 0);
+            addItem("Verificar los archivos al instalar", true, inst::config::validateNCAs, 1);
+            addItem("Registro detallado de instalación", true, inst::config::verboseInstallLogging, 10);
+            addItem("Ocultar trucos que no coinciden con tu versión", true, inst::config::remoteHideIncompatibleCheats, 27);
+            addItem("Modo de descarga: " + GetUserAgentProfileLabel(inst::config::remoteLegacyMode ? "tinfoil" : inst::config::httpUserAgentMode), false, false, 25);
+            addItem("Modo compatible Tinfoil", true, inst::config::remoteLegacyMode, 26);
+            break;
+        case 4: // Juegos Retro
+            addItem("Carpeta para ROMs: automático (sdmc:/roms/<consola>)", false, false, -1);
+            addItem("Los juegos retro se descargan desde la carpeta Retro del servidor", false, false, -1);
+            addItem("Actualizar bases retro: entra en Retro y pulsa Y", false, false, -1);
+            break;
+        case 5: // Almacenamiento
+            addItem("Tarjeta microSD: " + spaceText("sdmc:/"), false, false, -1);
+            addItem("Memoria interna: " + spaceText("user:/"), false, false, -1);
+            addItem("Carpeta de la app: " + inst::config::appDir, false, false, -1);
+            break;
+        case 6: // Informar error
+            addItem("Si algo no funciona, haz una foto de la pantalla", false, false, -1);
+            addItem("y envíasela a Anonymus Server con lo que ha pasado.", false, false, -1);
+            addItem("Registros de la app: " + inst::config::appDir + "/log", false, false, -1);
+            break;
+        default: // Acerca de
+            addItem("AnonymusTienda v" + inst::config::appVersion, false, false, -1);
+            addItem("Tienda de Anonymus Server para Nintendo Switch", false, false, -1);
+            addItem("Créditos", false, false, 18);
+            break;
+        }
     }
 
     void optionsPage::refreshOptions(bool resetSelection) {
@@ -1322,19 +1353,9 @@ namespace inst::ui {
             std::vector<std::string> downloadUrl;
             std::vector<std::string> languageList;
             int selectedIndex = this->menu->GetSelectedIndex();
-            if (this->selectedSection == 0) {
-                static const int kGeneralMap[] = {0, 1, 10, 2, 3, 6, 7, 8, 29};
-                if ((selectedIndex < 0) || (selectedIndex >= static_cast<int>(sizeof(kGeneralMap) / sizeof(kGeneralMap[0])))) return;
-                selectedIndex = kGeneralMap[selectedIndex];
-            } else if (this->selectedSection == 1) {
-                static const int kRemoteMap[] = {20, 21, 28, 25, 26, 12, 13, 27, 24, 19, 23, 22};
-                if ((selectedIndex < 0) || (selectedIndex >= static_cast<int>(sizeof(kRemoteMap) / sizeof(kRemoteMap[0])))) return;
-                selectedIndex = kRemoteMap[selectedIndex];
-            } else {
-                static const int kSystemMap[] = {4, 5, 16, 17, 18, 30};
-                if ((selectedIndex < 0) || (selectedIndex >= static_cast<int>(sizeof(kSystemMap) / sizeof(kSystemMap[0])))) return;
-                selectedIndex = kSystemMap[selectedIndex];
-            }
+            if ((selectedIndex < 0) || (selectedIndex >= static_cast<int>(this->menuActions.size()))) return;
+            selectedIndex = this->menuActions[selectedIndex];
+            if (selectedIndex < 0) return;
             switch (selectedIndex) {
                 case 30:
                     this->openThemeList();
