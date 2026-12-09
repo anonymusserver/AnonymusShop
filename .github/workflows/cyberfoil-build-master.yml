@@ -9,7 +9,7 @@ on:
       - master
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -96,3 +96,17 @@ jobs:
           name: cyberfoil-master-nro
           path: ./cyberfoil.nro
           if-no-files-found: error
+
+      - name: Publish NRO to nro-builds branch
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          mkdir -p /tmp/out && cp ./cyberfoil.nro /tmp/out/cyberfoil.nro
+          cd /tmp/out
+          git init -q -b nro-builds
+          git config user.name "build-bot"; git config user.email "build-bot@users.noreply.github.com"
+          echo "${GITHUB_SHA}" > COMMIT
+          git add -A && git commit -qm "NRO ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" nro-builds
