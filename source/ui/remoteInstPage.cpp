@@ -1824,7 +1824,7 @@ namespace inst::ui {
                 this->bannerImage->SetWidth(906); this->bannerImage->SetHeight(112);
                 this->bannerKey = key;
                 this->bannerTitle->SetText(ClipBrowseText(sec.title, 32, 560));
-                this->bannerCount->SetText(std::to_string(this->visibleItems.size()) + (retro ? " juegos retro" : " juegos"));
+                this->bannerCount->SetText(std::to_string(this->visibleItems.size()) + (retro ? " juegos retro" : (sec.id == "installed" ? " juegos instalados en tu consola" : " juegos")));
             }
             this->bannerImage->SetVisible(true);
             this->bannerTitle->SetVisible(true);
@@ -2639,7 +2639,7 @@ namespace inst::ui {
 
         remoteInstStuff::RemoteSection installedSection;
         installedSection.id = "installed";
-        installedSection.title = "Installed";
+        installedSection.title = "Gestor de juegos";
         this->remoteSections.insert(this->remoteSections.begin(), std::move(installedSection));
     }
 

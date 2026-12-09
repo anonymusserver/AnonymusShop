@@ -101,6 +101,9 @@ namespace inst::ui {
             void loadQueueIcon(size_t row, size_t entryId);
             void refreshQueueIcons();
             Rectangle::Ref screenBlank;
+            std::vector<pu::ui::elm::Element::Ref> emptyElements;
+            bool emptyMode = false;
+            void setEmptyMode(bool on);
             bool installActive = false;
             bool suppressWakeTouch = false;
             size_t queueSelection = 0;

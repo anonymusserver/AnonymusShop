@@ -378,6 +378,34 @@ namespace inst::ui {
         mainApp->instpage->awooImage->SetVisible(!inst::config::gayMode); mainApp->CallForRender();
     }
 
+    void instPage::setEmptyMode(bool on) {
+        if (this->emptyElements.empty()) {
+            auto icon = Image::New(490, 190, "romfs:/images/home/descargas_vacia.png");
+            icon->SetWidth(300); icon->SetHeight(250);
+            auto title = TextBlock::New(0, 452, "Sin descargas", 32);
+            title->SetColor(COLOR("#E2FFE9FF")); title->SetX(640 - title->GetTextWidth() / 2);
+            auto sub = TextBlock::New(0, 498, "Aquí aparecerán los juegos que se descargan e instalan", 20);
+            sub->SetColor(COLOR("#8FD1A8FF")); sub->SetX(640 - sub->GetTextWidth() / 2);
+            auto btn = Rectangle::New(490, 548, 300, 56, COLOR("#00FF66FF"), 12);
+            auto btnText = TextBlock::New(0, 562, "Abrir catálogo (A)", 24);
+            btnText->SetColor(COLOR("#031008FF")); btnText->SetX(640 - btnText->GetTextWidth() / 2);
+            for (pu::ui::elm::Element::Ref e : std::vector<pu::ui::elm::Element::Ref>{icon, title, sub, btn, btnText}) {
+                e->SetVisible(false); this->emptyElements.push_back(e); this->Add(e);
+            }
+        }
+        this->emptyMode = on;
+        for (auto& e : this->emptyElements) e->SetVisible(on);
+        if (on) {
+            this->pageInfoText->SetText("Descargas");
+            this->installInfoText->SetText(""); this->installBar->SetVisible(false);
+            this->progressText->SetVisible(false); this->progressDetailText->SetVisible(false);
+            this->awooImage->SetVisible(false); this->installIconImage->SetVisible(false);
+            this->hintText->SetText(" Abrir catálogo      Volver");
+            this->hintText->SetX(1280 - 10 - this->hintText->GetTextWidth());
+            this->hintText->SetVisible(true);
+        }
+    }
+
     void instPage::loadMainMenu() {
         if (!mainApp->IsUiThread()) { mainApp->RunOnUiThread([] { loadMainMenu(); }); return; }
         finishInstall();
@@ -392,6 +420,7 @@ namespace inst::ui {
             mainApp->RunOnUiThread([=] { if (!mainApp->IsInstallWorkActive()) loadInstallScreen(render); }); return;
         }
         auto page = mainApp->instpage;
+        page->setEmptyMode(false);
         auto layout = mainApp->GetCurrentLayout();
         if (layout && layout != page) lastLayoutBeforeInstall = layout;
         page->queueEntries.clear(); page->queueEntryIds.clear(); page->queueNames.clear(); page->queueBrowser = {}; page->queueBrowserOpen = false;
@@ -469,7 +498,11 @@ namespace inst::ui {
         mainApp->remoteinstPage->endQueueAddMode();
         mainApp->sdinstPage->endQueueAddMode(); mainApp->hddinstPage->endQueueAddMode();
         mainApp->instpage->queueBrowserOpen = false;
-        mainApp->instpage->refreshQueue(); mainApp->LoadLayout(mainApp->instpage);
+        auto page = mainApp->instpage;
+        const bool empty = !page->installActive && page->queueEntries.empty();
+        if (!empty) page->refreshQueue();
+        page->setEmptyMode(empty);
+        mainApp->LoadLayout(page);
     }
 
     std::optional<size_t> instPage::nextQueuedItem() {
@@ -581,6 +614,16 @@ namespace inst::ui {
             return;
         }
         if (suppressWakeTouch) { if (Pos.IsEmpty()) suppressWakeTouch = false; return; }
+        if (emptyMode && !installActive) {
+            if (Down & HidNpadButton_A) {
+                this->setEmptyMode(false);
+                inst::ui::g_remoteStartSection.clear();
+                mainApp->mainPage->remoteInstallMenuItem_Click();
+                return;
+            }
+            if (Down & HidNpadButton_B) { this->setEmptyMode(false); mainApp->LoadLayout(mainApp->mainPage); return; }
+            return;
+        }
         if (HasQueuePresentation() && armGetSystemTick() >= queueIconPollAt) {
             queueIconPollAt = armGetSystemTick() + armGetSystemTickFreq();
             refreshQueueIcons();
