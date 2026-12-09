@@ -1,0 +1,38 @@
+name: AnonymusTienda (Switch)
+on:
+  push:
+    branches: [anonymustienda]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkita64:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paquetes
+        run: |
+          dkp-pacman -Sy --noconfirm --needed switch-glfw switch-mesa switch-libdrm_nouveau switch-curl switch-mbedtls switch-libarchive switch-liblzma switch-bzip2 switch-lz4 switch-expat switch-zlib switch-zstd || true
+          apt-get update -qq && apt-get install -y -qq cmake >/dev/null || true
+      - name: Borealis
+        run: |
+          cd _external/borealis
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DPLATFORM_SWITCH=ON -DUSE_GLFW=ON
+          make -C build borealis -j$(nproc)
+          find build -name '*.a' | head -20
+      - name: App
+        run: |
+          make -j$(nproc) 2>&1 | tail -80
+          ls -la *.nro
+      - name: Publicar NRO
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/out && cp ./*.nro /tmp/out/ && cd /tmp/out
+          git init -q -b nro-tienda
+          git config user.name build-bot; git config user.email build-bot@users.noreply.github.com
+          echo "${GITHUB_SHA}" > COMMIT
+          git add -A && git commit -qm "NRO ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" nro-tienda
