@@ -103,7 +103,7 @@ namespace inst::ui {
                 return "Firefox (Windows)";
             if (normalized == "custom")
                 return "Custom";
-            return "Default (CyberFoil)";
+            return "Predeterminado (AnonymusTienda)";
         }
 
         int GetUserAgentProfileChoiceIndex(const std::string& mode)
@@ -935,7 +935,7 @@ namespace inst::ui {
     }
 
     void optionsPage::refreshRemoteForm() {
-        const std::string mode = this->remoteFormProfile.legacyMode ? "Legacy Mode (Tinfoil)" : "CyberFoil Mode";
+        const std::string mode = this->remoteFormProfile.legacyMode ? "Legacy Mode (Tinfoil)" : "Modo AnonymusTienda";
         const std::string connection = this->remoteFormProfile.connection == "lan" ? "LAN only" :
             (this->remoteFormProfile.connection == "wan" ? "WAN only" : "Auto (LAN first)");
         const auto addressOnly = [](const std::string& url) {
@@ -1009,7 +1009,7 @@ namespace inst::ui {
         const int field = this->remoteFormMenu->GetSelectedIndex();
         if (field == 0) {
             const int choice = mainApp->CreateShowDialog("Remote mode", "Choose compatibility mode.",
-                {"CyberFoil", "Tinfoil (legacy)", "common.cancel"_lang}, false);
+                {"AnonymusTienda", "Tinfoil (legacy)", "common.cancel"_lang}, false);
             if (choice == 0 || choice == 1) this->remoteFormProfile.legacyMode = choice == 1;
         } else if (field == 1) {
             this->remoteFormLanProtocolDropdownVisible = true;
@@ -1496,7 +1496,7 @@ namespace inst::ui {
                     }
 
                     const std::vector<std::string> profiles = {
-                        "Default (CyberFoil)",
+                        "Predeterminado (AnonymusTienda)",
                         "Tinfoil",
                         "Chrome (Windows)",
                         "Safari (iPhone)",
@@ -1509,7 +1509,7 @@ namespace inst::ui {
                     const std::string currentLabel = profiles[currentIndex];
                     int profileChoice = inst::ui::mainApp->CreateShowDialog(
                         "User-Agent profile",
-                        "Used for file/media downloads. Remote API always uses CyberFoil.",
+                        "Used for file/media downloads. Remote API always uses AnonymusTienda.",
                         profiles,
                         false
                     );

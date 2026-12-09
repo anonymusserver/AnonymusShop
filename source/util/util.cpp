@@ -110,7 +110,19 @@ namespace inst::util {
 
     void initApp () {
         if (!std::filesystem::exists("sdmc:/switch")) std::filesystem::create_directory("sdmc:/switch");
-        if (!std::filesystem::exists(inst::config::appDir)) std::filesystem::create_directory(inst::config::appDir);
+        if (!std::filesystem::exists(inst::config::appDir)) {
+            std::filesystem::create_directory(inst::config::appDir);
+            // Primera vez como AnonymusTienda: se trae tu configuración, servidores y tema de la carpeta antigua.
+            std::error_code ec;
+            if (std::filesystem::exists(inst::config::legacyAppDir, ec)) {
+                for (const char* name : {"config.json", "remotes", "theme", "themes", "shops", "remote_icons"}) {
+                    const std::string from = inst::config::legacyAppDir + "/" + name;
+                    if (std::filesystem::exists(from, ec))
+                        std::filesystem::copy(from, inst::config::appDir + "/" + name,
+                            std::filesystem::copy_options::recursive | std::filesystem::copy_options::skip_existing, ec);
+                }
+            }
+        }
         inst::config::parseConfig();
         primeNavigationClickAudio();
 
@@ -455,7 +467,7 @@ namespace inst::util {
     
    std::vector<std::string> checkForAppUpdate () {
         try {
-            std::string jsonData = inst::curl::downloadToBuffer("https://api.github.com/repos/luketanti/CyberFoil/releases/latest", 0, 0, 1000L);
+            std::string jsonData = inst::curl::downloadToBuffer("https://api.github.com/repos/anonymusserver/AnonymusShop/releases/latest", 0, 0, 1000L);
             if (jsonData.size() == 0) return {};
             nlohmann::json ourJson = nlohmann::json::parse(jsonData);
             if (ourJson["tag_name"].get<std::string>() != inst::config::appVersion) {
