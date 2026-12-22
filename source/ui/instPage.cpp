@@ -389,12 +389,12 @@ namespace inst::ui {
             auto icon = Image::New(490, 190, "romfs:/images/home/descargas_vacia.png");
             icon->SetWidth(300); icon->SetHeight(250);
             auto title = TextBlock::New(0, 452, "Sin descargas", 32);
-            title->SetColor(COLOR("#E2FFE9FF")); title->SetX(640 - title->GetTextWidth() / 2);
+            title->SetColor(COLOR("#F3E8FFFF")); title->SetX(640 - title->GetTextWidth() / 2);
             auto sub = TextBlock::New(0, 498, "Aquí aparecerán los juegos que se descargan e instalan", 20);
-            sub->SetColor(COLOR("#8FD1A8FF")); sub->SetX(640 - sub->GetTextWidth() / 2);
-            auto btn = Rectangle::New(490, 548, 300, 56, COLOR("#00FF66FF"), 12);
+            sub->SetColor(COLOR("#B8A6D9FF")); sub->SetX(640 - sub->GetTextWidth() / 2);
+            auto btn = Rectangle::New(490, 548, 300, 56, COLOR("#C084FCFF"), 12);
             auto btnText = TextBlock::New(0, 562, "Abrir catálogo (A)", 24);
-            btnText->SetColor(COLOR("#031008FF")); btnText->SetX(640 - btnText->GetTextWidth() / 2);
+            btnText->SetColor(COLOR("#FFFFFFFF")); btnText->SetX(640 - btnText->GetTextWidth() / 2);
             for (pu::ui::elm::Element::Ref e : std::vector<pu::ui::elm::Element::Ref>{icon, title, sub, btn, btnText}) {
                 e->SetVisible(false); this->emptyElements.push_back(e); this->Add(e);
             }

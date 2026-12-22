@@ -74,8 +74,8 @@ namespace inst::ui::fx {
                 auto fallback = pu::ui::render::LoadSharedFont(pu::ui::render::SharedFont::NintendoExtended, 18);
                 for (char ch : set) {
                     const std::string s(1, ch);
-                    auto trail = pu::ui::render::RenderText(font, fallback, s, pu::ui::Color(0, 255, 102, 255));
-                    auto head = pu::ui::render::RenderText(font, fallback, s, pu::ui::Color(210, 255, 225, 255));
+                    auto trail = pu::ui::render::RenderText(font, fallback, s, pu::ui::Color(192, 80, 255, 255));
+                    auto head = pu::ui::render::RenderText(font, fallback, s, pu::ui::Color(245, 225, 255, 255));
                     if (!trail || !head) continue;
                     this->trailGlyphs.push_back(trail);
                     this->headGlyphs.push_back(head);
@@ -168,7 +168,7 @@ namespace inst::ui::fx {
     // Color del borde de selección que late.
     inline pu::ui::Color PulsingAccent(int minAlpha, int maxAlpha, double period = 1.4) {
         const double s = 0.5 + 0.5 * std::sin(NowSeconds() * 2.0 * 3.14159265358979 / period);
-        return pu::ui::Color(0, 255, 102, static_cast<u8>(minAlpha + (maxAlpha - minAlpha) * s));
+        return pu::ui::Color(192, 132, 252, static_cast<u8>(minAlpha + (maxAlpha - minAlpha) * s));
     }
 
 }

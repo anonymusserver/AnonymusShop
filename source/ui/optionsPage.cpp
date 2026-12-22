@@ -662,7 +662,7 @@ namespace inst::ui {
         // action -1 = solo información
         auto addItem = [this](const std::string &label, bool toggle, bool value, int action) {
             auto item = pu::ui::elm::MenuItem::New(label);
-            item->SetColor(action < 0 ? COLOR("#8FD1A8FF") : COLOR("#E2FFE9FF"));
+            item->SetColor(action < 0 ? COLOR("#B8A6D9FF") : COLOR("#F3E8FFFF"));
             if (toggle) item->SetIcon(this->getMenuOptionIcon(value));
             this->menu->AddItem(item);
             this->menuActions.push_back(action);

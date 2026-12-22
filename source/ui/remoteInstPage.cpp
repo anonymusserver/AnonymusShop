@@ -1205,10 +1205,10 @@ namespace inst::ui {
         this->fichaCover->SetWidth(270);
         this->fichaCover->SetHeight(270);
         this->fichaCover->SetVisible(false);
-        this->fichaButton = Rectangle::New(46, 396, 270, 56, inst::theme::Color("accent", COLOR("#00FF66FF")), 12);
+        this->fichaButton = Rectangle::New(46, 396, 270, 56, inst::theme::Color("accent", COLOR("#C084FCFF")), 12);
         this->fichaButton->SetVisible(false);
         this->fichaButtonText = TextBlock::New(112, 410, "\uE0A0  Descargar", 24);
-        this->fichaButtonText->SetColor(COLOR("#031008FF"));
+        this->fichaButtonText->SetColor(COLOR("#FFFFFFFF"));
         this->fichaButtonText->SetVisible(false);
         this->fichaInfoText = TextBlock::New(46, 470, "", 17);
         this->fichaInfoText->SetColor(inst::theme::Color("muted_text", COLOR("#9FD8B4FF")));
@@ -1278,17 +1278,17 @@ namespace inst::ui {
             for (auto text : {detail, size, selected}) text->SetVisible(false);
         }
         this->sidebarBack = Rectangle::New(16, kSidebarTop - 34, kSidebarWidth, kSidebarRows * kSidebarRowHeight + 46,
-            inst::theme::Color("panel", COLOR("#0A140EE6")), 14);
+            inst::theme::Color("panel", COLOR("#160C28E6")), 14);
         this->sidebarHighlight = Rectangle::New(26, kSidebarTop, kSidebarWidth - 20, kSidebarRowHeight - 4,
-            inst::theme::Color("accent", COLOR("#00FF66FF")), 8);
+            inst::theme::Color("accent", COLOR("#C084FCFF")), 8);
         this->sidebarTitle = TextBlock::New(34, kSidebarTop - 26, "SECCIONES PRINCIPALES", 15);
-        this->sidebarTitle->SetColor(COLOR("#00FF66FF"));
+        this->sidebarTitle->SetColor(COLOR("#C084FCFF"));
         this->bannerImage = Image::New(350, 142, "romfs:/images/home/banner_catalogo.jpg");
         this->bannerImage->SetWidth(906); this->bannerImage->SetHeight(112);
         this->bannerTitle = TextBlock::New(378, 176, "", 32);
-        this->bannerTitle->SetColor(COLOR("#031008FF"));
+        this->bannerTitle->SetColor(COLOR("#FFFFFFFF"));
         this->bannerCount = TextBlock::New(380, 152, "", 15);
-        this->bannerCount->SetColor(COLOR("#06261AFF"));
+        this->bannerCount->SetColor(COLOR("#F3E8FFFF"));
         for (auto e : {this->bannerTitle, this->bannerCount}) e->SetVisible(false);
         this->bannerImage->SetVisible(false);
         for (int i = 0; i < kSidebarRows; ++i) {
@@ -1868,7 +1868,7 @@ namespace inst::ui {
             const bool current = index == this->selectedSectionIndex;
             const std::string label = ClipBrowseText(this->remoteSections[index].title, 18, kSidebarWidth - 44);
             if (t->GetText() != label) t->SetText(label);
-            t->SetColor(current ? inst::theme::Color("selected_text", COLOR("#031008FF")) : COLOR("#D6FFE4FF"));
+            t->SetColor(current ? inst::theme::Color("selected_text", COLOR("#FFFFFFFF")) : COLOR("#D6FFE4FF"));
             t->SetVisible(true);
             if (current) {
                 this->sidebarHighlight->SetY(kSidebarTop + row * kSidebarRowHeight);
@@ -2052,7 +2052,7 @@ namespace inst::ui {
                 this->listRowSizes[row]->SetX(842 - this->listRowSizes[row]->GetTextWidth());
                 const bool needsUpdate = avail > inst;
                 text(this->listRowSelections[row], needsUpdate ? "ACTUALIZACIÓN" : "AL DÍA");
-                this->listRowSelections[row]->SetColor(needsUpdate ? COLOR("#FF5252FF") : COLOR("#00FF66FF"));
+                this->listRowSelections[row]->SetColor(needsUpdate ? COLOR("#FF5252FF") : COLOR("#C084FCFF"));
                 this->listRowSelections[row]->SetX(842 - this->listRowSelections[row]->GetTextWidth());
             } else {
                 text(this->listRowMetadata[row], status(item));
@@ -2062,7 +2062,7 @@ namespace inst::ui {
                     return !item.url.empty() && entry.url == item.url;
                 });
                 text(this->listRowSelections[row], selectedForInstall ? "✓ Elegido" : "");
-                this->listRowSelections[row]->SetColor(inst::theme::Color("accent", COLOR("#00FF66FF")));
+                this->listRowSelections[row]->SetColor(inst::theme::Color("accent", COLOR("#C084FCFF")));
                 this->listRowSelections[row]->SetX(kBrowseListX + kBrowseListWidth - 116);
             }
             if (fastScroll) continue;

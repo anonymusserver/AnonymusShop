@@ -58,9 +58,9 @@ namespace inst::theme {
         void ApplyBuiltinDefaults() {
             static const std::pair<const char*, const char*> kDefaults[] = {
                 {"background", "#050806FF"}, {"header", "#08110BF2"}, {"footer", "#08110BF2"},
-                {"panel", "#0A140EE6"}, {"text", "#D6FFE4FF"}, {"selected_text", "#031008FF"},
-                {"muted_text", "#5FAE7DFF"}, {"accent", "#00FF66FF"}, {"highlight", "#00FF6655"},
-                {"scrollbar", "#00FF6680"}, {"progress_track", "#12331DFF"},
+                {"panel", "#160C28E6"}, {"text", "#D6FFE4FF"}, {"selected_text", "#FFFFFFFF"},
+                {"muted_text", "#B8A6D9FF"}, {"accent", "#C084FCFF"}, {"highlight", "#C084FC55"},
+                {"scrollbar", "#C084FC80"}, {"progress_track", "#12331DFF"},
             };
             for (const auto& entry : kDefaults) g_colors[entry.first] = pu::ui::Color::FromHex(entry.second);
             g_name = "Anonymus";
@@ -257,6 +257,13 @@ namespace inst::theme {
     bool HasColor(const std::string& role) { return g_colors.find(role) != g_colors.end(); }
 
     pu::ui::Color Color(const std::string& role, pu::ui::Color fallback) {
+        // Anonymus Shop: paleta morada fija, gane el tema que gane.
+        static const std::unordered_map<std::string, std::string> kAnon = {
+            {"header", "#0C0618F2"}, {"footer", "#0C0618D9"}, {"panel", "#160C28E0"}, {"accent", "#C084FC"},
+            {"highlight", "#A855F766"}, {"scrollbar", "#A855F7AA"}, {"selected_text", "#FFFFFFFF"},
+            {"muted_text", "#B8A6D9FF"}, {"text", "#F3E8FFFF"}, {"progress_track", "#2A1B45FF"}, {"background", "#06030CFF"}};
+        const auto anon = kAnon.find(role);
+        if (anon != kAnon.end()) return pu::ui::Color::FromHex(anon->second);
         const auto found = g_colors.find(role);
         if (found != g_colors.end()) return found->second;
         if (role == "highlight" || role == "scrollbar") return Tint("accent", fallback);
@@ -292,7 +299,7 @@ namespace inst::theme {
     void ApplyBackground(pu::ui::Layout& layout, bool oledMode, const std::string& appDir) {
         // Anonymus Shop: siempre el fondo del hacker Anonymus (va dentro de la app).
         (void)oledMode; (void)appDir;
-        layout.SetBackgroundColor(pu::ui::Color::FromHex("#030805FF"));
+        layout.SetBackgroundColor(pu::ui::Color::FromHex("#06030CFF"));
         layout.SetBackgroundImage("romfs:/images/background.jpg");
         return;
         layout.SetBackgroundColor(Color("background", pu::ui::Color::FromHex(oledMode ? "#000000FF" : "#670000FF")));

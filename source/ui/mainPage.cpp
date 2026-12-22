@@ -279,9 +279,9 @@ namespace inst::ui {
             this->appVersionText = TextBlock::New(480, 29, "v" + inst::config::appVersion + (inst::config::appGitMeta.empty() ? "" : ("\n" + inst::config::appGitMeta)), 22);
         }
         // Anonymus Shop: logo grande centrado encima de las tarjetas.
-        this->titleImage = Image::New(20, 10, "romfs:/images/home/logo_inicio.png");
-        this->titleImage->SetWidth(212);
-        this->titleImage->SetHeight(54);
+        this->titleImage = Image::New(16, 9, "romfs:/images/home/logo_inicio.png");
+        this->titleImage->SetWidth(300);
+        this->titleImage->SetHeight(57);
         this->appVersionText->SetColor(COLOR("#FFFFFFFF"));
         this->timeText = TextBlock::New(0, 18, "--:--", 22);
         this->timeText->SetColor(COLOR("#FFFFFFFF"));
@@ -376,7 +376,7 @@ namespace inst::ui {
             auto icon = Image::New(x, y, gridIcons[i]);
             icon->SetWidth(kMainGridTileWidth);
             icon->SetHeight(kMainGridTileHeight);
-            auto label = OverflowText::New(22, COLOR("#E2FFE9FF"));
+            auto label = OverflowText::New(22, COLOR("#F3E8FFFF"));
             label->SetBounds(x + std::max(0, (kMainLabelWidth - static_cast<int>(gridLabels[i].size()) * 11) / 2), y + kMainLabelY, kMainLabelWidth, kMainLabelHeight);
             label->SetBackgroundColor(COLOR("#00000000"));
             label->SetText(gridLabels[i]);
@@ -385,7 +385,7 @@ namespace inst::ui {
             this->mainGridLabels.push_back(label);
         }
         this->mainGridHighlight = Rectangle::New(0, 0, kMainGridTileWidth + 12, kMainGridTileHeight + 12,
-            inst::theme::Color("accent", COLOR("#00FF66FF")), 26);
+            inst::theme::Color("accent", COLOR("#C084FCFF")), 26);
         // A theme's own mascot (or an empty path hiding it) wins over the legacy override file.
         if (!inst::theme::HasImage("romfs:/images/awoos/5bbdbcf9a5625cd307c9e9bc360d78bd.png") &&
             std::filesystem::exists(inst::config::appDir + "/awoo_main.png")) this->awooImage = Image::New(410, 190, inst::config::appDir + "/awoo_main.png");
@@ -419,26 +419,26 @@ namespace inst::ui {
             this->Add(tile);
         // Selection fills the tile behind its contents, even with opaque theme colors.
         this->Add(this->mainGridHighlight);
-        this->infoPanel = Rectangle::New(24, 376, 1232, 270, COLOR("#0A140EDD"), 16);
+        this->infoPanel = Rectangle::New(24, 376, 1232, 270, COLOR("#160C28DD"), 16);
         this->Add(this->infoPanel);
         this->infoTitle = TextBlock::New(48, 388, "", 18);
-        this->infoTitle->SetColor(COLOR("#00FF66FF"));
+        this->infoTitle->SetColor(COLOR("#C084FCFF"));
         this->Add(this->infoTitle);
         for (int b = 0; b < 3; ++b) {
             const int bx = 44 + b * 402;
-            auto box = Rectangle::New(bx, 422, 390, 206, COLOR("#13281BEE"), 12);
+            auto box = Rectangle::New(bx, 422, 390, 206, COLOR("#221438EE"), 12);
             auto t = TextBlock::New(bx + 20, 438, "", 17);
-            t->SetColor(COLOR("#8FD1A8FF"));
+            t->SetColor(COLOR("#B8A6D9FF"));
             auto v = TextBlock::New(bx + 20, 486, "", 34);
-            v->SetColor(COLOR("#E2FFE9FF"));
+            v->SetColor(COLOR("#F3E8FFFF"));
             auto sub = TextBlock::New(bx + 20, 578, "", 17);
-            sub->SetColor(COLOR("#8FD1A8FF"));
+            sub->SetColor(COLOR("#B8A6D9FF"));
             this->infoBoxes.push_back(box); this->infoBoxTitles.push_back(t);
             this->infoBoxValues.push_back(v); this->infoBoxSubs.push_back(sub);
             this->Add(box); this->Add(t); this->Add(v); this->Add(sub);
         }
-        this->headerInfo = TextBlock::New(250, 30, "AnonymusTienda  v" + inst::config::appVersion, 20);
-        this->headerInfo->SetColor(COLOR("#00FF66FF"));
+        this->headerInfo = TextBlock::New(330, 30, "v" + inst::config::appVersion, 20);
+        this->headerInfo->SetColor(COLOR("#C084FCFF"));
         this->Add(this->headerInfo);
         for (auto& icon : this->mainGridIcons)
             this->Add(icon);
@@ -794,7 +794,7 @@ namespace inst::ui {
             title = "SISTEMA";
             boxes = {{"MODO DE DESCARGA", "Directo", "Desde Anonymus Server", ""},
                      {"CACHÉ DE LA APP", cb, "Portadas, catálogo e iconos", ""},
-                     {"INSTALACIONES INCOMPLETAS", "Todo limpio", "No quedan archivos de instalación", "#00FF66FF"}};
+                     {"INSTALACIONES INCOMPLETAS", "Todo limpio", "No quedan archivos de instalación", "#C084FCFF"}};
             break;
         }
         }
@@ -802,7 +802,7 @@ namespace inst::ui {
         for (std::size_t i = 0; i < 3 && i < boxes.size(); ++i) {
             this->infoBoxTitles[i]->SetText(boxes[i].t);
             this->infoBoxValues[i]->SetText(boxes[i].v);
-            this->infoBoxValues[i]->SetColor(boxes[i].color.empty() ? COLOR("#E2FFE9FF") : pu::ui::Color::FromHex(boxes[i].color));
+            this->infoBoxValues[i]->SetColor(boxes[i].color.empty() ? COLOR("#F3E8FFFF") : pu::ui::Color::FromHex(boxes[i].color));
             this->infoBoxSubs[i]->SetText(boxes[i].s);
         }
     }
