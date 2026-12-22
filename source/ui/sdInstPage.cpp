@@ -19,7 +19,7 @@ namespace inst::ui {
 
     sdInstPage::sdInstPage() : Layout::Layout() {
         inst::theme::ApplyBackground(*this, inst::config::oledMode, inst::config::appDir);
-        this->Add(inst::ui::fx::CodeRain::New(0, 0, 1280, 720, 30, 70, 0.7));
+        this->Add(inst::ui::fx::CodeRain::New(0, 0, 1280, 720, 24, 125, 1.0));
         const auto topColor = inst::theme::Color("header", inst::config::oledMode ? COLOR("#000000FF") : COLOR("#170909FF"));
         const auto infoColor = inst::theme::Color("panel", inst::config::oledMode ? COLOR("#000000FF") : COLOR("#17090980"));
         const auto botColor = inst::theme::Color("footer", inst::config::oledMode ? COLOR("#000000FF") : COLOR("#17090980"));

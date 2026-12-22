@@ -1304,7 +1304,7 @@ namespace inst::ui {
                 this->focusedTitleText, this->focusedMetadataText}) text->SetVisible(false);
         this->sectionHighlight->SetVisible(false);
         this->browseDetailPanel->SetVisible(false);
-        this->Add(inst::ui::fx::CodeRain::New(0, 74, 1280, 586, 30, 60, 0.7));
+        this->Add(inst::ui::fx::CodeRain::New(0, 0, 1280, 720, 24, 115, 1.0));
         this->Add(this->topRect);
         this->Add(this->infoRect);
         this->Add(this->botRect);

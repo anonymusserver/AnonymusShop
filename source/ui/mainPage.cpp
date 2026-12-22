@@ -391,7 +391,7 @@ namespace inst::ui {
             std::filesystem::exists(inst::config::appDir + "/awoo_main.png")) this->awooImage = Image::New(410, 190, inst::config::appDir + "/awoo_main.png");
         else this->awooImage = Image::New(410, 190, inst::theme::Asset("romfs:/images/awoos/5bbdbcf9a5625cd307c9e9bc360d78bd.png"));
         // Lluvia de código detrás de todo
-        this->Add(inst::ui::fx::CodeRain::New(0, 0, 1280, 720, 22, 150, 1.0));
+        this->Add(inst::ui::fx::CodeRain::New(0, 0, 1280, 720, 20, 175, 1.1));
         this->Add(this->awooImage);
         this->Add(this->topRect);
         this->Add(this->botRect);
