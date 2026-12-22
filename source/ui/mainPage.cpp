@@ -279,9 +279,9 @@ namespace inst::ui {
             this->appVersionText = TextBlock::New(480, 29, "v" + inst::config::appVersion + (inst::config::appGitMeta.empty() ? "" : ("\n" + inst::config::appGitMeta)), 22);
         }
         // Anonymus Shop: logo grande centrado encima de las tarjetas.
-        this->titleImage = Image::New(16, 9, "romfs:/images/home/logo_inicio.png");
-        this->titleImage->SetWidth(300);
-        this->titleImage->SetHeight(57);
+        this->titleImage = Image::New(16, 10, "romfs:/images/home/logo_inicio.png");
+        this->titleImage->SetWidth(278);
+        this->titleImage->SetHeight(54);
         this->appVersionText->SetColor(COLOR("#FFFFFFFF"));
         this->timeText = TextBlock::New(0, 18, "--:--", 22);
         this->timeText->SetColor(COLOR("#FFFFFFFF"));
@@ -437,7 +437,7 @@ namespace inst::ui {
             this->infoBoxValues.push_back(v); this->infoBoxSubs.push_back(sub);
             this->Add(box); this->Add(t); this->Add(v); this->Add(sub);
         }
-        this->headerInfo = TextBlock::New(330, 30, "v" + inst::config::appVersion, 20);
+        this->headerInfo = TextBlock::New(306, 28, "v" + inst::config::appVersion, 20);
         this->headerInfo->SetColor(COLOR("#C084FCFF"));
         this->Add(this->headerInfo);
         for (auto& icon : this->mainGridIcons)
