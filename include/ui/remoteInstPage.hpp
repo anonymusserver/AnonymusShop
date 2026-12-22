@@ -21,6 +21,8 @@ using namespace pu::ui::elm;
 namespace inst::ui {
     // Sección con la que se abre la tienda (prefijo del id: "retro_", "installed"...). Se vacía al usarse.
     extern std::string g_remoteStartSection;
+    extern int g_catalogGameCount;
+    extern std::string g_catalogUpdated;
     class RemoteScreenshotImage;
     class remoteInstPage : public pu::ui::Layout
     {

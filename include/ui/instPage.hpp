@@ -19,6 +19,7 @@ namespace inst::ui {
     class instPage : public pu::ui::Layout
     {
         public:
+            static int queuedCount();
             instPage();
             PU_SMART_CTOR(instPage)
             void onInput(u64 Down, u64 Up, u64 Held, pu::ui::Touch Pos);

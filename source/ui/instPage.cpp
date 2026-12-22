@@ -378,6 +378,12 @@ namespace inst::ui {
         mainApp->instpage->awooImage->SetVisible(!inst::config::gayMode); mainApp->CallForRender();
     }
 
+    int instPage::queuedCount() {
+        auto page = mainApp->instpage;
+        if (!page) return 0;
+        return static_cast<int>(page->queueEntries.size()) + (page->installActive ? 1 : 0);
+    }
+
     void instPage::setEmptyMode(bool on) {
         if (this->emptyElements.empty()) {
             auto icon = Image::New(490, 190, "romfs:/images/home/descargas_vacia.png");

@@ -70,6 +70,13 @@ namespace inst::ui {
             std::vector<OverflowText::Ref> mainGridLabels;
             Rectangle::Ref mainGridHighlight;
             int selectedMainIndex = 0;
+            Rectangle::Ref infoPanel;
+            TextBlock::Ref infoTitle;
+            TextBlock::Ref headerInfo;
+            std::vector<Rectangle::Ref> infoBoxes;
+            std::vector<TextBlock::Ref> infoBoxTitles, infoBoxValues, infoBoxSubs;
+            int installedCount = -1;
+            void updateHomeInfoPanel();
             void updateMainGridSelection();
             void updateMainGridLabelEffects(bool force);
             int getMainGridIndexFromTouch(int x, int y) const;

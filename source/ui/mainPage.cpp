@@ -7,6 +7,7 @@
 #include "ui/MainApplication.hpp"
 #include "ui/mainPage.hpp"
 #include "ui/instPage.hpp"
+#include "ui/remoteInstPage.hpp"
 #include "util/util.hpp"
 #include "util/config.hpp"
 #include "util/offline_db_update.hpp"
@@ -36,7 +37,7 @@ namespace inst::ui {
     constexpr int kMainGridGapX = 22;
     constexpr int kMainGridGapY = 0;
     constexpr int kMainGridStartX = (1280 - ((kMainGridCols * kMainGridTileWidth) + ((kMainGridCols - 1) * kMainGridGapX))) / 2;
-    constexpr int kMainGridStartY = 262;
+    constexpr int kMainGridStartY = 96;
     constexpr int kMainLabelPaddingX = 0;
     constexpr int kMainLabelY = 222;
     constexpr int kMainLabelWidth = kMainGridTileWidth - (kMainLabelPaddingX * 2);
@@ -278,9 +279,9 @@ namespace inst::ui {
             this->appVersionText = TextBlock::New(480, 29, "v" + inst::config::appVersion + (inst::config::appGitMeta.empty() ? "" : ("\n" + inst::config::appGitMeta)), 22);
         }
         // Anonymus Shop: logo grande centrado encima de las tarjetas.
-        this->titleImage = Image::New((1280 - 620) / 2, 88, "romfs:/images/home/logo_inicio.png");
-        this->titleImage->SetWidth(620);
-        this->titleImage->SetHeight(158);
+        this->titleImage = Image::New(20, 10, "romfs:/images/home/logo_inicio.png");
+        this->titleImage->SetWidth(212);
+        this->titleImage->SetHeight(54);
         this->appVersionText->SetColor(COLOR("#FFFFFFFF"));
         this->timeText = TextBlock::New(0, 18, "--:--", 22);
         this->timeText->SetColor(COLOR("#FFFFFFFF"));
@@ -395,11 +396,6 @@ namespace inst::ui {
         this->Add(this->topRect);
         this->Add(this->botRect);
         this->Add(this->titleImage);
-        // Ojos del hacker que brillan y logo con "glitch" de vez en cuando
-        this->Add(inst::ui::fx::PulseImage::New((1280 - 620) / 2 + 68 - 20, 88 + 72 - 20, "romfs:/images/home/ojos_glow.png",
-            inst::ui::fx::PulseImage::Mode::Pulse, 2.4, 20, 235));
-        this->Add(inst::ui::fx::PulseImage::New((1280 - 620) / 2 - 8, 88, "romfs:/images/home/logo_glitch.png",
-            inst::ui::fx::PulseImage::Mode::Glitch, 4.5, 255, 230));
         this->Add(this->appVersionText);
         this->Add(this->sysBarBack);
         this->Add(this->sysBarFill);
@@ -423,6 +419,27 @@ namespace inst::ui {
             this->Add(tile);
         // Selection fills the tile behind its contents, even with opaque theme colors.
         this->Add(this->mainGridHighlight);
+        this->infoPanel = Rectangle::New(24, 376, 1232, 270, COLOR("#0A140EDD"), 16);
+        this->Add(this->infoPanel);
+        this->infoTitle = TextBlock::New(48, 388, "", 18);
+        this->infoTitle->SetColor(COLOR("#00FF66FF"));
+        this->Add(this->infoTitle);
+        for (int b = 0; b < 3; ++b) {
+            const int bx = 44 + b * 402;
+            auto box = Rectangle::New(bx, 422, 390, 206, COLOR("#13281BEE"), 12);
+            auto t = TextBlock::New(bx + 20, 438, "", 17);
+            t->SetColor(COLOR("#8FD1A8FF"));
+            auto v = TextBlock::New(bx + 20, 486, "", 34);
+            v->SetColor(COLOR("#E2FFE9FF"));
+            auto sub = TextBlock::New(bx + 20, 578, "", 17);
+            sub->SetColor(COLOR("#8FD1A8FF"));
+            this->infoBoxes.push_back(box); this->infoBoxTitles.push_back(t);
+            this->infoBoxValues.push_back(v); this->infoBoxSubs.push_back(sub);
+            this->Add(box); this->Add(t); this->Add(v); this->Add(sub);
+        }
+        this->headerInfo = TextBlock::New(250, 30, "AnonymusTienda  v" + inst::config::appVersion, 20);
+        this->headerInfo->SetColor(COLOR("#00FF66FF"));
+        this->Add(this->headerInfo);
         for (auto& icon : this->mainGridIcons)
             this->Add(icon);
         for (auto& label : this->mainGridLabels)
@@ -705,6 +722,89 @@ namespace inst::ui {
         this->mainGridHighlight->SetX(x - 6);
         this->mainGridHighlight->SetY(y - 6);
         this->updateMainGridLabelEffects(true);
+        this->updateHomeInfoPanel();
+    }
+
+    void MainPage::updateHomeInfoPanel() {
+        if (!this->infoTitle) return;
+        struct Box { std::string t, v, s; std::string color; };
+        std::string title; std::vector<Box> boxes;
+        auto host = [] {
+            std::string u = inst::config::remoteUrl;
+            const auto p = u.find("://"); if (p != std::string::npos) u = u.substr(p + 3);
+            if (!u.empty() && u.back() == '/') u.pop_back();
+            return u.empty() ? std::string("Sin configurar") : u;
+        };
+        auto gb = [](const char* path) {
+            std::error_code ec; const auto sp = std::filesystem::space(path, ec);
+            if (ec || sp.capacity == 0) return std::string("--");
+            char b[64]; std::snprintf(b, sizeof(b), "%.1f GB libres", static_cast<double>(sp.available) / 1073741824.0);
+            return std::string(b);
+        };
+        const std::string catalog = inst::ui::g_catalogGameCount >= 0 ? std::to_string(inst::ui::g_catalogGameCount) + " juegos" : "Tu catálogo";
+        switch (this->selectedMainIndex) {
+        case 0:
+            title = "CATÁLOGO";
+            boxes = {{"JUEGOS EN EL CATÁLOGO", catalog, inst::ui::g_catalogUpdated.empty() ? "Pulsa A para cargarlo" : "Actualizado: " + inst::ui::g_catalogUpdated, ""},
+                     {"SERVIDOR", "Anonymus Server", host(), ""},
+                     {"SECCIONES", "Novedades", "Géneros, actualizaciones y DLC", ""}};
+            break;
+        case 1:
+            title = "RETRO Y HOMEBREW";
+            boxes = {{"JUEGOS RETRO", "24 sistemas", "NES, SNES, N64, GBA, PS1, Sega…", ""},
+                     {"CARPETA DEL SERVIDOR", "Retro", "Las ROMs se bajan solas a tu SD", ""},
+                     {"HOMEBREW", "Apps", "Herramientas y apps de tu servidor", ""}};
+            break;
+        case 2: {
+            if (this->installedCount < 0 && R_SUCCEEDED(nsInitialize())) {
+                int total = 0; s32 offset = 0;
+                NsApplicationRecord recs[64];
+                while (true) {
+                    s32 got = 0;
+                    if (R_FAILED(nsListApplicationRecord(recs, 64, offset, &got)) || got <= 0) break;
+                    total += got; offset += got;
+                    if (got < 64) break;
+                }
+                nsExit();
+                this->installedCount = total;
+            }
+            title = "GESTOR DE JUEGOS";
+            boxes = {{"INSTALADOS", (this->installedCount >= 0 ? std::to_string(this->installedCount) : std::string("--")) + " juegos", "DLC, actualizaciones y borrado", ""},
+                     {"ACTUALIZACIONES", "Buscar parches", "Abre para descargar parches", "#FFB020FF"},
+                     {"ESPACIO LIBRE", gb("sdmc:/"), "Tarjeta SD", ""}};
+            break;
+        }
+        case 3: {
+            const int q = inst::ui::instPage::queuedCount();
+            title = "DESCARGAS";
+            boxes = {{"ACTIVAS", q > 0 ? std::to_string(q) + " en cola" : "Sin descargas", "Elige un juego en el catálogo", ""},
+                     {"ÚLTIMA", "Nada aún", "Aquí aparecerá tu última descarga", ""},
+                     {"SERVIDOR", "Directo", host(), ""}};
+            break;
+        }
+        default: {
+            std::uintmax_t cache = 0; std::error_code ec;
+            for (const char* d : {"/remote_icons", "/offline_db", "/cache"}) {
+                const std::string dir = inst::config::appDir + d;
+                if (!std::filesystem::exists(dir, ec)) continue;
+                for (auto it = std::filesystem::recursive_directory_iterator(dir, ec); !ec && it != std::filesystem::recursive_directory_iterator(); it.increment(ec))
+                    if (it->is_regular_file(ec)) cache += it->file_size(ec);
+            }
+            char cb[32]; std::snprintf(cb, sizeof(cb), "%.1f MB", static_cast<double>(cache) / 1048576.0);
+            title = "SISTEMA";
+            boxes = {{"MODO DE DESCARGA", "Directo", "Desde Anonymus Server", ""},
+                     {"CACHÉ DE LA APP", cb, "Portadas, catálogo e iconos", ""},
+                     {"INSTALACIONES INCOMPLETAS", "Todo limpio", "No quedan archivos de instalación", "#00FF66FF"}};
+            break;
+        }
+        }
+        this->infoTitle->SetText(title);
+        for (std::size_t i = 0; i < 3 && i < boxes.size(); ++i) {
+            this->infoBoxTitles[i]->SetText(boxes[i].t);
+            this->infoBoxValues[i]->SetText(boxes[i].v);
+            this->infoBoxValues[i]->SetColor(boxes[i].color.empty() ? COLOR("#E2FFE9FF") : pu::ui::Color::FromHex(boxes[i].color));
+            this->infoBoxSubs[i]->SetText(boxes[i].s);
+        }
     }
 
     void MainPage::updateMainGridLabelEffects(bool force) {

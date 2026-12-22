@@ -993,6 +993,8 @@ namespace {
 
 namespace inst::ui {
     std::string g_remoteStartSection;
+    int g_catalogGameCount = -1;
+    std::string g_catalogUpdated;
 }
 
 namespace inst::ui {
@@ -1824,7 +1826,19 @@ namespace inst::ui {
                 this->bannerImage->SetWidth(906); this->bannerImage->SetHeight(112);
                 this->bannerKey = key;
                 this->bannerTitle->SetText(ClipBrowseText(sec.title, 32, 560));
-                this->bannerCount->SetText(std::to_string(this->visibleItems.size()) + (retro ? " juegos retro" : (sec.id == "installed" ? " juegos instalados en tu consola" : " juegos")));
+                {
+                    static const std::vector<std::pair<std::string, std::string>> subs = {
+                        {"all", "Todo el catálogo"}, {"new", "Lo último que ha llegado"}, {"updates", "Parches para tus juegos"},
+                        {"dlc", "Contenido extra para tus juegos"}, {"genre_accion", "Acción y aventura"}, {"genre_arcade", "Partidas rápidas"},
+                        {"genre_plataformas", "Saltos en 2D y 3D"}, {"genre_puzles", "Para pensar"}, {"genre_carreras", "Velocidad"},
+                        {"genre_rpg", "Rol y aventuras épicas"}, {"genre_shooters", "Primera y tercera persona"},
+                        {"genre_simulacion", "Granjas y juegos tranquilos"}, {"genre_deportes", "Fútbol, baloncesto y más"},
+                        {"genre_estrategia", "Táctica y estrategia"}, {"genre_fiesta", "Para jugar en compañía"},
+                        {"genre_lucha", "Combates uno contra uno"}, {"genre_musica", "Ritmo y música"}, {"genre_otros", "Otros juegos"}};
+                    std::string sub = retro ? "Juegos retro" : (sec.id == "installed" ? "Instalados en tu consola" : "");
+                    for (const auto& kv : subs) if (kv.first == sec.id) sub = kv.second;
+                    this->bannerCount->SetText(std::to_string(this->visibleItems.size()) + " juegos" + (sub.empty() ? "" : "  ·  " + sub));
+                }
             }
             this->bannerImage->SetVisible(true);
             this->bannerTitle->SetVisible(true);
@@ -2012,13 +2026,45 @@ namespace inst::ui {
             this->listRowCovers[row]->SetVisible(show && !fastScroll);
             if (!show) continue;
             const auto& item = this->visibleItems[index];
-            text(this->listRowMetadata[row], status(item));
-            text(this->listRowSizes[row], FormatSizeText(item.size));
-            this->listRowSizes[row]->SetX(842 - this->listRowSizes[row]->GetTextWidth());
-            const bool selectedForInstall = std::any_of(this->selectedItems.begin(), this->selectedItems.end(), [&](const auto& entry) {
-                return !item.url.empty() && entry.url == item.url;
-            });
-            text(this->listRowSelections[row], selectedForInstall ? "✓ Selected" : "");
+            if (this->isInstalledSection()) {
+                // Tabla del Gestor: ID · tamaño | instalado → disponible | estado
+                std::uint64_t baseId = 0;
+                const bool hasBase = DeriveBaseTitleId(item, baseId);
+                std::uint32_t inst = 0, avail = 0;
+                if (hasBase) {
+                    auto it = this->installedSnapshot.installedUpdateVersion.find(baseId);
+                    if (it != this->installedSnapshot.installedUpdateVersion.end()) inst = it->second;
+                    avail = inst;
+                    for (const auto& upd : this->availableUpdates) {
+                        std::uint64_t ub = 0;
+                        if (upd.hasAppVersion && DeriveBaseTitleId(upd, ub) && ub == baseId && upd.appVersion > avail)
+                            avail = upd.appVersion;
+                    }
+                }
+                const auto ver = [](std::uint32_t v) { return v == 0 ? std::string("base") : "act. " + std::to_string(v >> 16); };
+                char idBuf[24] = {0};
+                if (hasBase) std::snprintf(idBuf, sizeof(idBuf), "%016lX", baseId);
+                std::string meta = std::string("ID: ") + (hasBase ? idBuf : "?");
+                const auto sz = FormatSizeText(item.size);
+                if (!sz.empty()) meta += "  •  " + sz;
+                text(this->listRowMetadata[row], meta);
+                text(this->listRowSizes[row], ver(inst) + "  →  " + ver(avail));
+                this->listRowSizes[row]->SetX(842 - this->listRowSizes[row]->GetTextWidth());
+                const bool needsUpdate = avail > inst;
+                text(this->listRowSelections[row], needsUpdate ? "ACTUALIZACIÓN" : "AL DÍA");
+                this->listRowSelections[row]->SetColor(needsUpdate ? COLOR("#FF5252FF") : COLOR("#00FF66FF"));
+                this->listRowSelections[row]->SetX(842 - this->listRowSelections[row]->GetTextWidth());
+            } else {
+                text(this->listRowMetadata[row], status(item));
+                text(this->listRowSizes[row], FormatSizeText(item.size));
+                this->listRowSizes[row]->SetX(842 - this->listRowSizes[row]->GetTextWidth());
+                const bool selectedForInstall = std::any_of(this->selectedItems.begin(), this->selectedItems.end(), [&](const auto& entry) {
+                    return !item.url.empty() && entry.url == item.url;
+                });
+                text(this->listRowSelections[row], selectedForInstall ? "✓ Elegido" : "");
+                this->listRowSelections[row]->SetColor(inst::theme::Color("accent", COLOR("#00FF66FF")));
+                this->listRowSelections[row]->SetX(kBrowseListX + kBrowseListWidth - 116);
+            }
             if (fastScroll) continue;
             const auto iconPath = GetRemoteGridIconCachePath(item);
             const bool cached = !iconPath.empty() && std::filesystem::exists(iconPath);
@@ -4453,6 +4499,13 @@ namespace inst::ui {
                 this->catalogCacheKey = cacheKey;
                 this->catalogCacheUsedLegacyFallback = usedLegacyFallback;
                 this->catalogCacheSections = this->remoteSections;
+                for (const auto& sec : this->remoteSections)
+                    if (sec.id == "all") inst::ui::g_catalogGameCount = static_cast<int>(sec.items.size());
+                {
+                    time_t now = time(nullptr); struct tm tmv; localtime_r(&now, &tmv);
+                    char db[32]; std::snprintf(db, sizeof(db), "%02d.%02d.%04d", tmv.tm_mday, tmv.tm_mon + 1, tmv.tm_year + 1900);
+                    inst::ui::g_catalogUpdated = db;
+                }
             }
         }
         updateLoadingProgress(90, "Preparing Remote library...");
@@ -4628,7 +4681,8 @@ namespace inst::ui {
                 mainApp->CreateShowDialog("Retro", "Todav\u00EDa no hay juegos retro en el servidor.", {"common.ok"_lang}, true);
         }
         this->pendingNewContentPrompt = true;
-        this->remoteGridMode = inst::config::remoteStartGridMode;
+        // Gestor de juegos: se abre como tabla (lista), como en el diseño.
+        this->remoteGridMode = inst::config::remoteStartGridMode && !this->isInstalledSection();
         this->remoteGridIndex = 0;
         this->remoteGridPage = -1;
         this->gridSelectedIndex = 0;
