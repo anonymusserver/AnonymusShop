@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anonymus Server · Switch, PS4 y PS5</title>
-<link rel="icon" href="icon.png">
+<title>Anonymus Web Consolas Reparaciones</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -58,7 +58,7 @@ header.open nav.main{display:flex}.acts input,.me,.acts [data-acc=login]{display
 <header>
   <div class="wrap top">
     <a class="brand" href="#inicio" aria-label="Anonymus Server, inicio">
-      <img src="icon.png" alt="" width="40" height="40" style="border-radius:10px"><span class="lt">ANONYMUS<small>SERVER</small></span>
+      <img src="logo.svg" alt="" width="40" height="40" style="border-radius:10px"><span class="lt">ANONYMUS<small>SERVER</small></span>
     </a>
     <nav class="main" id="mainnav" aria-label="Principal">
       <div class="it"><a href="#inicio">Inicio</a></div>
@@ -124,7 +124,7 @@ header.open nav.main{display:flex}.acts input,.me,.acts [data-acc=login]{display
     <div class="htxt">
       <a class="cat" href="#relacionados">GUÍAS Y TUTORIALES</a>
       <h1>Actualizaciones offline + actualización de Anonymus OS</h1>
-      <div class="meta"><img class="av" src="icon.png" alt="" width="38" height="38"><span><b style="color:#e9ebf0">Anonymus</b><br>6 de diciembre de 2026</span></div>
+      <div class="meta"><img class="av" src="logo.svg" alt="" width="38" height="38"><span><b style="color:#e9ebf0">Anonymus</b><br>6 de diciembre de 2026</span></div>
     </div>
   </div>
 </section>
@@ -503,7 +503,7 @@ dialog{border:0;border-radius:16px;padding:26px;max-width:400px;width:calc(100% 
 <footer>
   <div class="wrap">
     <div class="fcols">
-      <div><span class="brand" style="color:#e9ebf0"><img src="icon.png" alt="" width="40" height="40" style="border-radius:10px"><span class="lt">ANONYMUS<small>SERVER</small></span></span><p>Nintendo Switch, PS4 y PS5: guías, actualizaciones, magia y servicio técnico de consolas y ordenadores en Madrid.</p><p style="color:#e9ebf0;font-weight:600">WhatsApp: 695 418 465</p></div>
+      <div><span class="brand" style="color:#e9ebf0"><img src="logo.svg" alt="" width="40" height="40" style="border-radius:10px"><span class="lt">ANONYMUS<small>SERVER</small></span></span><p>Nintendo Switch, PS4 y PS5: guías, actualizaciones, magia y servicio técnico de consolas y ordenadores en Madrid.</p><p style="color:#e9ebf0;font-weight:600">WhatsApp: 695 418 465</p></div>
       <div><h3>Comunidad</h3><a href="#comentarios">Comentarios</a><a href="#cta">Acceso VIP</a><a href="#taller">Servicio técnico</a><a href="#tarifas">Tarifas</a><a href="#retro">Consolas retro</a></div>
       <div><h3>Explora</h3><a href="#guia">Switch updates + CFW</a><a href="#playstation-guia">Magia PS4 y PS5</a><a href="#relacionados">Blog</a><a href="#descargas">Anonymus OS</a></div>
       <div><h3>Únete a la comunidad</h3><a href="https://wa.me/34695418465">WhatsApp</a><a href="https://github.com/anonymusserver">GitHub</a><a href="#cta">Discord (próximamente)</a></div>
@@ -610,7 +610,7 @@ const KEYS=(()=>{const seen={};return ED.map(e=>{const b=e.tagName+hsh(e.textCon
 SD.t=SD.t||{};KEYS.forEach((k,i)=>{if(k in SD.t)ED[i].innerHTML=clean(SD.t[k])});
 const okURL=u=>typeof u==='string'&&/^(\/_blob\/|https:\/\/)/.test(u);
 if(okURL(SD.hero))document.querySelectorAll('.scr img').forEach(i=>i.src=SD.hero);
-if(okURL(SD.icon))document.querySelectorAll('img[src="icon.png"]').forEach(i=>i.src=SD.icon);
+if(okURL(SD.icon))document.querySelectorAll('img[src="logo.svg"]').forEach(i=>i.src=SD.icon);
 const WA=()=>'https://wa.me/34'+(SD.phone||'695418465');
 const applyLinks=()=>{document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>a.href=WA());if(okURL(SD.gh))document.querySelectorAll('a[href^="https://github.com/"]').forEach(a=>a.href=SD.gh)};applyLinks();
 
@@ -969,7 +969,7 @@ document.getElementById('edSave').onclick=async()=>{if(!ART){say('No se puede gu
  const doc=SNAP.cloneNode(true);doc.removeAttribute('data-theme');doc.removeAttribute('class');
  doc.querySelectorAll('script').forEach(x=>{if(!x.hasAttribute('data-own')&&x.id!=='sd')x.remove()});
  doc.querySelector('#sd').textContent=JSON.stringify(st).replace(/</g,'\\u003c');
- if(okURL(st.icon))doc.querySelectorAll('img[src="icon.png"]').forEach(i=>i.src=st.icon);
+ if(okURL(st.icon))doc.querySelectorAll('img[src="logo.svg"]').forEach(i=>i.src=st.icon);
  say('Guardando…');try{await ART.publish('<!DOCTYPE html>\n'+doc.outerHTML);dirty=false;say('Cambios guardados')}catch(err){say(err&&/conflict/.test(String(err.code||err.message))?'Otra persona guardó a la vez: recarga y repite':'No se pudo guardar')}};
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 

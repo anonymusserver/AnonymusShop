@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<style>
+.rain{animation:fall 6s linear infinite}.r2{animation-duration:8s;animation-delay:-3s}.r3{animation-duration:5s;animation-delay:-1.5s}
+@keyframes fall{from{transform:translateY(-200px)}to{transform:translateY(0)}}
+.eye{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+.fig{animation:glitch 7s steps(1) infinite}
+@keyframes glitch{0%,91%,100%{transform:none}92%{transform:translateX(3px)}93%{transform:translateX(-2px)}94%{transform:none}}
+.scan{animation:scan 4s linear infinite}@keyframes scan{from{transform:translateY(-20px)}to{transform:translateY(210px)}}
+@media (prefers-reduced-motion:reduce){.rain,.eye,.fig,.scan{animation:none}}
+</style>
+<defs>
+<clipPath id="c"><rect width="200" height="200" rx="40"/></clipPath>
+<radialGradient id="v" cx=".5" cy=".42" r=".7"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+<linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2e33"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient>
+<radialGradient id="m" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#dfe5e3"/><stop offset="1" stop-color="#9aa6a2"/></radialGradient>
+<radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7dffc6"/><stop offset=".5" stop-color="#2fe39a" stop-opacity=".7"/><stop offset="1" stop-color="#2fe39a" stop-opacity="0"/></radialGradient>
+<g id="col" font-family="monospace" font-size="13" fill="#2fe39a"><text x="0" y="0">ア</text><text x="0" y="16">7</text><text x="0" y="32">カ</text><text x="0" y="48">0</text><text x="0" y="64">シ</text><text x="0" y="80">1</text><text x="0" y="96">ナ</text><text x="0" y="112">9</text><text x="0" y="128">ヲ</text><text x="0" y="144">4</text><text x="0" y="160">モ</text><text x="0" y="176">2</text><text x="0" y="192">ル</text></g>
+</defs>
+<g clip-path="url(#c)">
+<rect width="200" height="200" fill="#030806"/>
+<g opacity=".55">
+<g class="rain"><use href="#col" x="8" y="12"/><use href="#col" x="8" y="212"/><use href="#col" x="62" y="4"/><use href="#col" x="62" y="204"/><use href="#col" x="128" y="20"/><use href="#col" x="128" y="220"/><use href="#col" x="182" y="8"/><use href="#col" x="182" y="208"/></g>
+<g class="rain r2" opacity=".7"><use href="#col" x="26" y="0"/><use href="#col" x="26" y="200"/><use href="#col" x="96" y="30"/><use href="#col" x="96" y="230"/><use href="#col" x="160" y="10"/><use href="#col" x="160" y="210"/></g>
+<g class="rain r3" opacity=".45"><use href="#col" x="44" y="16"/><use href="#col" x="44" y="216"/><use href="#col" x="112" y="6"/><use href="#col" x="112" y="206"/><use href="#col" x="146" y="26"/><use href="#col" x="146" y="226"/></g>
+</g>
+<g class="fig">
+<path d="M100 26C66 26 46 54 44 92c-2 26-6 44-22 70-6 10-10 24-10 38h176c0-14-4-28-10-38-16-26-20-44-22-70-2-38-22-66-56-66z" fill="url(#h)"/>
+<path d="M100 26C70 28 54 52 52 86" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+<ellipse cx="100" cy="104" rx="38" ry="48" fill="#020303"/>
+<path d="M100 62c-21 0-33 16-33 38 0 26 14 48 33 50 19-2 33-24 33-50 0-22-12-38-33-38z" fill="url(#m)"/>
+<path d="M100 64v14" stroke="#2fe39a" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+<path d="M77 96l18 4-4 6-15-3z" fill="#0b0c0e"/><path d="M123 96l-18 4 4 6 15-3z" fill="#0b0c0e"/>
+<g class="eye"><circle cx="87" cy="101" r="9" fill="url(#g)"/><circle cx="113" cy="101" r="9" fill="url(#g)"/></g>
+<path d="M93 128q7 4 14 0" fill="none" stroke="#5b6764" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M100 108l-3 10h6z" fill="#b9c3c0" opacity=".6"/>
+</g>
+<rect class="scan" x="0" y="0" width="200" height="6" fill="#2fe39a" opacity=".08"/>
+<rect width="200" height="200" fill="url(#v)"/>
+<rect x="1.5" y="1.5" width="197" height="197" rx="39" fill="none" stroke="#2fe39a" stroke-opacity=".45" stroke-width="3"/>
+</g>
+</svg>
