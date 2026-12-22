@@ -285,6 +285,10 @@ namespace inst::theme {
     std::string Asset(const std::string& defaultPath) {
         if (defaultPath.rfind(kImagePrefix, 0) != 0) return defaultPath;
         const auto key = defaultPath.substr(std::char_traits<char>::length(kImagePrefix));
+        // Anonymus Shop: todas las imagenes son siempre las de la app. Los temas antiguos de la SD
+        // (sdpack/theme) metian la cabecera vieja "ANONYMUS SERVER" y salia cortada.
+        (void)key;
+        return defaultPath;
         if (g_hiddenImages.count(key)) return kBlankImage;
         const auto found = g_images.find(key);
         return found == g_images.end() ? defaultPath : found->second;
