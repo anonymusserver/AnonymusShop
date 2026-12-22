@@ -48,8 +48,14 @@ namespace inst::ui {
             this->appVersionText = TextBlock::New(480, 29, "v" + inst::config::appVersion + (inst::config::appGitMeta.empty() ? "" : ("\n" + inst::config::appGitMeta)), 22);
         }
         // Keep external banners within the existing header geometry.
-        this->titleImage->SetWidth(480);
-        this->titleImage->SetHeight(93);
+        // Mismo logo que la portada, entero y sin recortar
+        this->titleImage->SetImage("romfs:/images/home/logo_inicio.png");
+        this->titleImage->SetX(16);
+        this->titleImage->SetY(10);
+        this->titleImage->SetWidth(278);
+        this->titleImage->SetHeight(54);
+        this->appVersionText->SetX(306);
+        this->appVersionText->SetY(28);
         this->appVersionText->SetColor(COLOR("#FFFFFFFF"));
         this->timeText = TextBlock::New(0, 18, "--:--", 22);
         this->timeText->SetColor(COLOR("#FFFFFFFF"));

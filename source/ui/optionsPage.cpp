@@ -259,8 +259,14 @@ namespace inst::ui {
             this->appVersionText = TextBlock::New(480, 29, "v" + inst::config::appVersion + (inst::config::appGitMeta.empty() ? "" : ("\n" + inst::config::appGitMeta)), 22);
         }
         // Keep external banners within the existing header geometry.
-        this->titleImage->SetWidth(480);
-        this->titleImage->SetHeight(93);
+        // Mismo logo que la portada, entero y sin recortar
+        this->titleImage->SetImage("romfs:/images/home/logo_inicio.png");
+        this->titleImage->SetX(16);
+        this->titleImage->SetY(10);
+        this->titleImage->SetWidth(278);
+        this->titleImage->SetHeight(54);
+        this->appVersionText->SetX(306);
+        this->appVersionText->SetY(28);
         this->appVersionText->SetColor(COLOR("#FFFFFFFF"));
         this->timeText = TextBlock::New(0, 18, "--:--", 22);
         this->timeText->SetColor(COLOR("#FFFFFFFF"));
@@ -1405,38 +1411,38 @@ namespace inst::ui {
                         inst::config::gayMode = false;
                         mainApp->mainPage->awooImage->SetVisible(true);
                         mainApp->instpage->awooImage->SetVisible(true);
-                        mainApp->instpage->titleImage->SetX(0);
+                        mainApp->instpage->titleImage->SetX(16);
                         mainApp->instpage->appVersionText->SetX(480);
-                        mainApp->mainPage->titleImage->SetX(0);
+                        mainApp->mainPage->titleImage->SetX(16);
                         mainApp->mainPage->appVersionText->SetX(480);
-                        mainApp->netinstPage->titleImage->SetX(0);
+                        mainApp->netinstPage->titleImage->SetX(16);
                         mainApp->netinstPage->appVersionText->SetX(480);
-                        mainApp->remoteinstPage->titleImage->SetX(0);
+                        mainApp->remoteinstPage->titleImage->SetX(16);
                         mainApp->remoteinstPage->appVersionText->SetX(480);
-                        mainApp->optionspage->titleImage->SetX(0);
+                        mainApp->optionspage->titleImage->SetX(16);
                         mainApp->optionspage->appVersionText->SetX(480);
-                        mainApp->sdinstPage->titleImage->SetX(0);
+                        mainApp->sdinstPage->titleImage->SetX(16);
                         mainApp->sdinstPage->appVersionText->SetX(480);
-                        mainApp->usbinstPage->titleImage->SetX(0);
+                        mainApp->usbinstPage->titleImage->SetX(16);
                         mainApp->usbinstPage->appVersionText->SetX(480);
                     }
                     else {
                         inst::config::gayMode = true;
                         mainApp->mainPage->awooImage->SetVisible(false);
                         mainApp->instpage->awooImage->SetVisible(false);
-                        mainApp->instpage->titleImage->SetX(-113);
+                        mainApp->instpage->titleImage->SetX(16);
                         mainApp->instpage->appVersionText->SetX(367);
-                        mainApp->mainPage->titleImage->SetX(-113);
+                        mainApp->mainPage->titleImage->SetX(16);
                         mainApp->mainPage->appVersionText->SetX(367);
-                        mainApp->netinstPage->titleImage->SetX(-113);
+                        mainApp->netinstPage->titleImage->SetX(16);
                         mainApp->netinstPage->appVersionText->SetX(367);
-                        mainApp->remoteinstPage->titleImage->SetX(-113);
+                        mainApp->remoteinstPage->titleImage->SetX(16);
                         mainApp->remoteinstPage->appVersionText->SetX(367);
-                        mainApp->optionspage->titleImage->SetX(-113);
+                        mainApp->optionspage->titleImage->SetX(16);
                         mainApp->optionspage->appVersionText->SetX(367);
-                        mainApp->sdinstPage->titleImage->SetX(-113);
+                        mainApp->sdinstPage->titleImage->SetX(16);
                         mainApp->sdinstPage->appVersionText->SetX(367);
-                        mainApp->usbinstPage->titleImage->SetX(-113);
+                        mainApp->usbinstPage->titleImage->SetX(16);
                         mainApp->usbinstPage->appVersionText->SetX(367);
                     }
                     inst::config::setConfig();
