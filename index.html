@@ -71,14 +71,14 @@ header.open nav.main{display:flex}.acts input,.me,.acts [data-acc=login]{display
       <div class="it"><a href="#ofertas">Ofertas <span class="hl" style="background:#ff5a6a;color:#fff">NAVIDAD</span></a></div>
       <div class="it"><a href="#playstation">PS4 + PS5 <span class="hl hc">PLAY</span></a></div>
       <div class="it"><a href="#retro">Taller <span class="hl">RETRO</span></a></div>
-      <div class="it mo"><button data-acc="login">Log in</button></div><div class="it mo"><button data-acc="reg">Registrarse</button></div>
+      <div class="it mo"><button data-acc="login">Acceso clientes</button></div><div class="it mo"><button data-acc="reg">Pedir acceso</button></div>
     </nav>
     <div class="acts">
       <input type="search" id="q" placeholder="Buscar en todo…" aria-label="Buscar">
       <span class="me" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="#9aa1b2"></circle><path d="M4 21c1-5 15-5 16 0" fill="#9aa1b2"></path></svg></span>
       <a class="btn wa" href="https://wa.me/34695418465">WhatsApp<span>&nbsp;695 418 465</span></a>
-      <button class="btn" data-acc="login">Log in</button>
-      <button class="btn red" data-acc="reg">Registrarse</button>
+      <button class="btn" data-acc="login">Acceso clientes</button>
+      <button class="btn red" data-acc="reg">Pedir acceso</button>
       <button class="btn burger" id="burger" aria-expanded="false" aria-controls="mainnav" aria-label="Menú">☰<span class="bm">&nbsp;Menú</span></button>
     </div>
   </div>
@@ -263,7 +263,7 @@ form.cf input,form.cf textarea{font:16px Inter,sans-serif;padding:12px;border-ra
 <section class="cta" id="cta">
   <h2>¿Listo para empezar tu partida?</h2>
   <p>Únete a Anonymus Server o pide presupuesto para tu consola: 695 418 465.</p>
-  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn red" data-acc="reg">Regístrate ahora</button><a class="btn wa" href="https://wa.me/34695418465">WhatsApp 695 418 465</a></div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn red" data-acc="reg">Pide tu acceso</button><a class="btn wa" href="https://wa.me/34695418465">WhatsApp 695 418 465</a></div>
 </section>
 <section class="wrap rel" id="relacionados">
   <h2>Puede que también te interesen</h2>
@@ -500,7 +500,28 @@ dialog{border:0;border-radius:16px;padding:26px;max-width:400px;width:calc(100% 
     </div>
   </div>
 </footer>
-<dialog id="acc"><h2 id="acct" style="margin:0 0 8px;font-size:26px">Registrarse</h2><p style="color:var(--mute)">Las cuentas de Anonymus Server se activan pronto. De momento pide tu acceso directamente al administrador.</p><button class="btn red" id="accx">Entendido</button></dialog>
+<dialog id="acc" aria-labelledby="acct">
+ <div id="accReg">
+  <span class="xtag" style="color:#2fe39a">Acceso solo para clientes</span>
+  <h2 id="acct" style="margin:6px 0 8px;font-size:26px">Solicitar acceso</h2>
+  <p style="color:var(--mute);margin:0 0 14px">Solo pueden registrarse los clientes con suscripción a la tienda. Si aún no eres cliente, pídemelo y te doy de alta yo personalmente.</p>
+  <form id="accF" class="accf" novalidate>
+   <div class="chipsel" role="radiogroup" aria-label="Tipo de cliente"><label><input type="radio" name="accT" value="Ya tengo suscripción a la tienda" checked><span>Ya tengo suscripción</span></label><label><input type="radio" name="accT" value="Quiero ser cliente nuevo"><span>Quiero ser cliente nuevo</span></label></div>
+   <label>Nombre<input id="accN" class="ein" autocomplete="name" placeholder="Tu nombre"></label>
+   <label>Correo electrónico<input id="accE" class="ein" type="email" autocomplete="email" placeholder="tu@correo.com"></label>
+   <label>Usuario de la tienda <small style="color:#7c8494">(si ya lo tienes)</small><input id="accU" class="ein" autocomplete="username" placeholder="Tu usuario"></label>
+   <p style="font-size:13px;color:#7c8494;margin:0">Nunca te pediré tu contraseña por la web ni por WhatsApp.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn wa">Pedir acceso por WhatsApp</button><button type="button" class="btn" id="accx">Cerrar</button></div>
+  </form>
+ </div>
+ <div id="accLog" hidden>
+  <span class="xtag" style="color:#2fe39a">Clientes de Anonymus</span>
+  <h2 style="margin:6px 0 8px;font-size:26px">Acceso de clientes</h2>
+  <p style="color:var(--mute);margin:0 0 14px">Tu acceso es el mismo usuario y contraseña que te di para la tienda de juegos: entra con ellos desde tu consola. ¿Lo has perdido o no funciona? Escríbeme y lo reviso.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn wa" id="accHelp" href="#">Ayuda con mi acceso</a><button type="button" class="btn" id="accToReg">Aún no soy cliente</button><button type="button" class="btn" id="accx2">Cerrar</button></div>
+ </div>
+</dialog>
+<style>.accf{display:grid;gap:12px}.accf label{display:grid;gap:6px;font-size:14px;color:#9aa1b2}.accf .chipsel{display:flex;flex-wrap:wrap;gap:8px}.accf .chipsel label{display:block}.accf .chipsel input{position:absolute;opacity:0;width:1px;height:1px}.accf .chipsel span{display:inline-flex;min-height:40px;align-items:center;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);color:#e9ebf0;cursor:pointer}.accf .chipsel input:checked+span{background:linear-gradient(135deg,#3fd0ea,#2fe39a);color:#04140d}.accf .chipsel input:focus-visible+span{outline:2px solid #3fd0ea}#acc{max-width:460px}</style>
 <canvas id="rain" aria-hidden="true"></canvas>
 
 <style>
@@ -805,7 +826,15 @@ document.querySelectorAll('.it>button').forEach(b=>b.addEventListener('click',e=
 document.addEventListener('click',()=>document.querySelectorAll('.it.open').forEach(x=>x.classList.remove('open')));
 const hd=document.querySelector('header'),bg=document.getElementById('burger');bg.addEventListener('click',e=>{e.stopPropagation();const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)});document.querySelectorAll('nav.main a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');bg.setAttribute('aria-expanded','false')}));
 const dlg=document.getElementById('acc');
-document.querySelectorAll('[data-acc]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('acct').textContent=b.dataset.acc==='login'?'Log in':'Registrarse';try{dlg.showModal()}catch(e){say('Las cuentas se activan pronto')}}));
+const accMode=m=>{document.getElementById('accReg').hidden=m!=='reg';document.getElementById('accLog').hidden=m==='reg'};
+document.querySelectorAll('[data-acc]').forEach(b=>b.addEventListener('click',e=>{if(EDIT)return;accMode(b.dataset.acc==='login'?'log':'reg');document.getElementById('accHelp').href=WA()+'?text='+encodeURIComponent('Hola, necesito ayuda con mi acceso de cliente a la tienda.');try{dlg.showModal()}catch(err){location.href=WA()}}));
+document.getElementById('accToReg').onclick=()=>accMode('reg');
+document.getElementById('accx2').onclick=()=>dlg.close();
+document.getElementById('accF').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim(),t=(document.querySelector('input[name=accT]:checked')||{}).value||'';
+ if(!v('accN')){say('Escribe tu nombre');document.getElementById('accN').focus();return}
+ if(!v('accE')&&!v('accU')){say('Pon tu correo o tu usuario de la tienda');document.getElementById('accE').focus();return}
+ const msg=['Hola, quiero acceso de cliente a la web de Anonymus.','',t,'Nombre: '+v('accN'),v('accE')?'Correo: '+v('accE'):'',v('accU')?'Usuario de la tienda: '+v('accU'):''].filter(Boolean).join('\n');
+ const url=WA()+'?text='+encodeURIComponent(msg);const w=window.open(url,'_blank');if(!w)location.href=url;dlg.close();say('Abriendo WhatsApp…')});
 document.getElementById('accx').addEventListener('click',()=>dlg.close());
 const posts=SD.posts||[
   {t:'Conectar la Switch a Anonymus Server',d:'Añade el servidor en la tienda con tu usuario y contraseña.',c:'#2fe39a'},
