@@ -71,14 +71,14 @@ header.open nav.main{display:flex}.acts input,.me,.acts [data-acc=login]{display
       <div class="it"><a href="#ofertas">Ofertas <span class="hl" style="background:#ff5a6a;color:#fff">NAVIDAD</span></a></div>
       <div class="it"><a href="#playstation">PS4 + PS5 <span class="hl hc">PLAY</span></a></div>
       <div class="it"><a href="#retro">Taller <span class="hl">RETRO</span></a></div>
-      <div class="it mo"><button data-acc="login">Acceso clientes</button></div><div class="it mo"><button data-acc="reg">Pedir acceso</button></div>
+      <div class="it mo"><button data-acc="login">Acceso VIP</button></div><div class="it mo"><button data-acc="reg">Hacerme VIP</button></div>
     </nav>
     <div class="acts">
       <input type="search" id="q" placeholder="Buscar en todo…" aria-label="Buscar">
       <span class="me" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="#9aa1b2"></circle><path d="M4 21c1-5 15-5 16 0" fill="#9aa1b2"></path></svg></span>
       <a class="btn wa" href="https://wa.me/34695418465">WhatsApp<span>&nbsp;695 418 465</span></a>
-      <button class="btn" data-acc="login">Acceso clientes</button>
-      <button class="btn red" data-acc="reg">Pedir acceso</button>
+      <button class="btn" data-acc="login">🔒 Acceso VIP</button>
+      <button class="btn red" data-acc="reg">Hacerme VIP</button>
       <button class="btn burger" id="burger" aria-expanded="false" aria-controls="mainnav" aria-label="Menú">☰<span class="bm">&nbsp;Menú</span></button>
     </div>
   </div>
@@ -503,27 +503,72 @@ dialog{border:0;border-radius:16px;padding:26px;max-width:400px;width:calc(100% 
   </div>
 </footer>
 <dialog id="acc" aria-labelledby="acct">
- <div id="accReg">
-  <span class="xtag" style="color:#2fe39a">Acceso solo para clientes</span>
-  <h2 id="acct" style="margin:6px 0 8px;font-size:26px">Solicitar acceso</h2>
-  <p style="color:var(--mute);margin:0 0 14px">Solo pueden registrarse los clientes con suscripción a la tienda. Si aún no eres cliente, pídemelo y te doy de alta yo personalmente.</p>
-  <form id="accF" class="accf" novalidate>
-   <div class="chipsel" role="radiogroup" aria-label="Tipo de cliente"><label><input type="radio" name="accT" value="Ya tengo suscripción a la tienda" checked><span>Ya tengo suscripción</span></label><label><input type="radio" name="accT" value="Quiero ser cliente nuevo"><span>Quiero ser cliente nuevo</span></label></div>
-   <label>Nombre<input id="accN" class="ein" autocomplete="name" placeholder="Tu nombre"></label>
-   <label>Correo electrónico<input id="accE" class="ein" type="email" autocomplete="email" placeholder="tu@correo.com"></label>
-   <label>Usuario de la tienda <small style="color:#7c8494">(si ya lo tienes)</small><input id="accU" class="ein" autocomplete="username" placeholder="Tu usuario"></label>
-   <p style="font-size:13px;color:#7c8494;margin:0">Nunca te pediré tu contraseña por la web ni por WhatsApp.</p>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn wa">Pedir acceso por WhatsApp</button><button type="button" class="btn" id="accx">Cerrar</button></div>
-  </form>
- </div>
- <div id="accLog" hidden>
-  <span class="xtag" style="color:#2fe39a">Clientes de Anonymus</span>
-  <h2 style="margin:6px 0 8px;font-size:26px">Acceso de clientes</h2>
-  <p style="color:var(--mute);margin:0 0 14px">Tu acceso es el mismo usuario y contraseña que te di para la tienda de juegos: entra con ellos desde tu consola. ¿Lo has perdido o no funciona? Escríbeme y lo reviso.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn wa" id="accHelp" href="#">Ayuda con mi acceso</a><button type="button" class="btn" id="accToReg">Aún no soy cliente</button><button type="button" class="btn" id="accx2">Cerrar</button></div>
- </div>
+ <span class="xtag" style="color:#2fe39a">Zona VIP · Anonymus</span>
+ <h2 id="acct" style="margin:6px 0 10px;font-size:26px">Acceso VIP</h2>
+ <div class="vtabs" id="vTabs" role="tablist"><button type="button" role="tab" data-vt="log" aria-selected="true">Entrar</button><button type="button" role="tab" data-vt="reg" aria-selected="false">Hacerme VIP</button></div>
+ <form id="vLog" class="accf" novalidate>
+  <label>Usuario<input id="vlU" class="ein" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Tu usuario VIP"></label>
+  <label>Contraseña<input id="vlP" class="ein" type="password" autocomplete="current-password" placeholder="Tu contraseña"></label>
+  <button class="btn red">Entrar</button>
+ </form>
+ <form id="vReg" class="accf" novalidate hidden>
+  <div class="biz"><b class="bizp">35 € al año</b>
+   <span><i>1</i><em>Haz un Bizum de <b>35 €</b> al <b>695 418 465</b> y pon en el concepto <b>VIP + tu usuario</b>.</em></span>
+   <span><i>2</i><em>Crea aquí tu usuario y tu contraseña.</em></span>
+   <span><i>3</i><em>Cuando me llegue el Bizum activo tu cuenta y podrás ver y descargar los vídeos VIP durante un año.</em></span></div>
+  <label>Usuario <small>(3 a 20 letras o números, sin espacios)</small><input id="vrU" class="ein" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Elige tu usuario"></label>
+  <label>Contraseña <small>(mínimo 8 caracteres)</small><input id="vrP" class="ein" type="password" autocomplete="new-password"></label>
+  <label>Repite la contraseña<input id="vrP2" class="ein" type="password" autocomplete="new-password"></label>
+  <label class="vchk"><input type="checkbox" id="vrOk"> Ya he hecho el Bizum de 35 €</label>
+  <button class="btn red">Crear mi usuario VIP</button>
+ </form>
+ <div id="vMe" hidden></div>
+ <p id="vMsg" class="vmsg" role="status" aria-live="polite"></p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><a class="btn wa sm" id="accHelp" href="#" target="_blank" rel="noopener">Ayuda por WhatsApp</a><button type="button" class="btn sm" id="accx">Cerrar</button></div>
 </dialog>
-<style>.accf{display:grid;gap:12px}.accf label{display:grid;gap:6px;font-size:14px;color:#9aa1b2}.accf .chipsel{display:flex;flex-wrap:wrap;gap:8px}.accf .chipsel label{display:block}.accf .chipsel input{position:absolute;opacity:0;width:1px;height:1px}.accf .chipsel span{display:inline-flex;min-height:40px;align-items:center;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);color:#e9ebf0;cursor:pointer}.accf .chipsel input:checked+span{background:linear-gradient(135deg,#3fd0ea,#2fe39a);color:#04140d}.accf .chipsel input:focus-visible+span{outline:2px solid #3fd0ea}#acc{max-width:460px}</style>
+<dialog id="vAdm" class="vadm" aria-labelledby="vat">
+ <div class="vah"><div><span class="xtag" style="color:#2fe39a">Solo administrador</span><h2 id="vat" style="margin:4px 0 0;font-size:24px">Panel interno VIP</h2></div><button type="button" class="btn sm" id="vaX">Cerrar</button></div>
+ <div class="vafil" id="vaFil"><button type="button" data-vf="pendiente" class="on">Pendientes <b id="vcP">0</b></button><button type="button" data-vf="activo">Activos <b id="vcA">0</b></button><button type="button" data-vf="caducado">Caducados <b id="vcC">0</b></button><button type="button" data-vf="bloqueado">Bloqueados <b id="vcB">0</b></button><button type="button" data-vf="todos">Todos</button><input id="vaQ" class="ein" placeholder="Buscar usuario" aria-label="Buscar usuario"></div>
+ <div id="vaList" class="valist"></div>
+ <details class="vabox"><summary>+ Crear usuario VIP</summary>
+  <form id="vaNew" class="vanew" novalidate>
+   <label>Usuario<input id="vnU" class="ein" autocapitalize="none" spellcheck="false"></label>
+   <label>Contraseña<input id="vnP" class="ein" type="text" autocomplete="off" placeholder="Mínimo 8"></label>
+   <label>Años de acceso<input id="vnY" class="ein" type="number" min="1" max="5" value="1"></label>
+   <label>Nota<input id="vnN" class="ein" placeholder="Nombre, teléfono, Bizum…"></label>
+   <button class="btn red">Crear y activar</button>
+  </form></details>
+ <details class="vabox"><summary>🎬 Vídeos VIP subidos</summary>
+  <div id="vaVid" class="vavid"></div>
+  <form id="vaUp" class="vanew" novalidate>
+   <label>Nombre del archivo<input id="vuN" class="ein" value="instalar-tienda.mp4"></label>
+   <label>Vídeo (.mp4)<input id="vuF" class="ein" type="file" accept="video/mp4"></label>
+   <button class="btn red">Subir vídeo</button>
+  </form></details>
+ <p id="vaMsg" class="vmsg" role="status" aria-live="polite"></p>
+</dialog>
+<style>
+.accf{display:grid;gap:12px}.accf label{display:grid;gap:6px;font-size:14px;color:#9aa1b2}.accf small{color:#6f7787}#acc{max-width:460px}
+.vtabs{display:flex;gap:6px;margin:0 0 14px;padding:4px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.vtabs button{flex:1;min-height:40px;border:0;border-radius:999px;background:transparent;color:#c6ccd6;font:600 15px Inter,sans-serif;cursor:pointer}
+.vtabs button[aria-selected=true]{background:linear-gradient(135deg,#3fd0ea,#2fe39a);color:#04140d}
+.biz{display:grid;gap:8px;padding:14px;border-radius:14px;background:#2fe39a10;border:1px solid #2fe39a44;color:#d6dbe3;font-size:14px}
+.biz .bizp{font:800 22px Inter,sans-serif;color:#2fe39a}.biz span{display:flex;gap:10px;align-items:flex-start}.biz em{font-style:normal}.biz i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#2fe39a;color:#04140d;font:700 12px Inter,sans-serif;font-style:normal}
+.vchk{display:flex!important;align-items:center;gap:10px!important;color:#d6dbe3!important}.vchk input{width:20px;height:20px;accent-color:#2fe39a}
+.vmsg{min-height:1.2em;margin:10px 0 0;font-size:14px;color:#2fe39a}.vmsg.bad{color:#ff8a95}
+.vme{display:grid;gap:12px}.vme .st{padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:#d6dbe3}.vme .st b{color:#fff}.vme .row{display:flex;gap:10px;flex-wrap:wrap}
+.vchip{display:inline-block;padding:3px 10px;border-radius:999px;font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.vchip.activo{background:#2fe39a22;color:#2fe39a}.vchip.pendiente{background:#f4a00022;color:#ffc04d}.vchip.caducado{background:#ff8a9522;color:#ff8a95}.vchip.bloqueado{background:#ffffff14;color:#9aa1b2}.vchip.admin{background:#3fd0ea22;color:#3fd0ea}
+.vadm{max-width:900px!important}.vah{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.vafil{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.vafil button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:#c6ccd6;font:600 14px Inter,sans-serif;cursor:pointer}.vafil button.on{background:linear-gradient(135deg,#3fd0ea,#2fe39a);color:#04140d}.vafil b{margin-left:4px}.vafil .ein{flex:1;min-width:160px;margin:0;min-height:36px}
+.valist{display:grid;gap:8px;max-height:52vh;overflow:auto}.vu{display:grid;grid-template-columns:minmax(0,1.2fr) auto minmax(0,1fr);gap:8px 14px;align-items:center;padding:12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.vu .n{font-weight:700;color:#fff;word-break:break-all}.vu .d{font-size:13px;color:#9aa1b2}.vu .acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}.vu .acts .btn{min-height:34px;padding:0 10px;font-size:13px}
+.vabox{margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}.vabox summary{cursor:pointer;font-weight:700;color:#2fe39a}
+.vanew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;align-items:end}.vanew label{display:grid;gap:4px;font-size:13px;color:#9aa1b2}.vanew .ein{margin:0}.vavid{display:grid;gap:6px;margin-top:10px;font-size:14px;color:#c6ccd6}
+.vipb{position:absolute;top:44px;left:14px;z-index:2;white-space:nowrap;padding:5px 10px;border-radius:999px;background:linear-gradient(135deg,#ffcc4d,#f4a000);color:#1b1200;font:800 12px Inter,sans-serif;letter-spacing:.03em;box-shadow:0 4px 14px #0008}
+.vipn{margin:6px 0 0;font-size:13px;color:#ffc04d}.vdl{margin-top:8px}
+@media(max-width:640px){.vanew{grid-template-columns:1fr}.vu{grid-template-columns:1fr}}
+</style>
 <canvas id="rain" aria-hidden="true"></canvas>
 
 <style>
@@ -603,7 +648,7 @@ dialog{border:0;border-radius:16px;padding:26px;max-width:400px;width:calc(100% 
 <a class="tgfloat" id="tgFloat" href="#" aria-label="Grupo de Telegram de clientes" hidden><svg class="tgi" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#29a9eb"/><path d="M10.6 23.4l24.1-9.3c1.1-.4 2.1.3 1.7 2L32.3 35.4c-.3 1.4-1.1 1.7-2.3 1.1l-6.3-4.6-3 2.9c-.3.3-.6.6-1.3.6l.5-6.4 11.6-10.5c.5-.4-.1-.7-.8-.3L16.4 27.2l-6.2-1.9c-1.3-.4-1.4-1.3.4-1.9z" fill="#fff"/></svg></a>
 <div id="toast" role="status"></div>
 
-<script type="application/json" id="sd">{"t": {}, "posts": [{"t": "Conectar la Switch a Anonymus Server", "d": "Añade el servidor en la tienda con tu usuario y contraseña.", "c": "#2fe39a"}, {"t": "Restaurar una Game Boy Color con pantalla IPS", "d": "Antes y después de una restauración completa en el taller.", "c": "#0a7f99"}], "tar": {"PlayStation 4 y 5": [["Limpieza básica PS4", "", "30€", 0], ["Mantenimiento completo PS4", "Limpieza y cambio de pasta", "35€", 0], ["Limpieza básica PS5", "Limpieza y pasta térmica", "40€", 0], ["Mantenimiento PS5", "Con metal líquido", "60€", 0], ["Cambio de HDMI PS4", "", "45 €", 0], ["Cambio de HDMI PS5", "Reparación del conector", "60 €", 0], ["Reparación de lector de discos", "PS4 y PS5", "60€", 0], ["Reparación de drift en mando", "DualShock 4 y DualSense", "10€", 0], ["SSD en PS4 o M.2 en PS5", "Instalación y paso de datos", "Consultar"], ["Actualización offline a versión concreta", "Por USB, sin internet", "30€", 0], ["Magia PS4", "Según firmware", "40e", 0], ["Magia PS5", "Según firmware", "50€", 0]], "Nintendo Switch": [["Mantenimiento Nintendo Switch", "", 30, 1], ["Joy-Con", "Drift, botones y batería", "Consultar"], ["Actualización offline + Anonymus OS", "Sistema al día", "Consultar"], ["Magia Nintendo Switch", "Según modelo", "Consultar"]], "Otras consolas": [["Cambio de HDMI Xbox", "", 60, 1], ["Mantenimiento Xbox", "", 35, 1], ["Consolas retro", "Diagnóstico y presupuesto", "Consultar"]], "Informática": [["Diagnóstico básico y presupuesto", "", 0], ["Formateo e instalación de Windows", "Sistema y drivers", 35], ["Eliminación de virus", "", 25], ["Limpieza y pasta térmica de sobremesa", "", 35], ["Limpieza y pasta térmica de portátil", "", 40], ["Instalación de SSD", "Puesta en marcha y configuración", 20, 1], ["Montaje de PC por componentes", "", 60, 1], ["Reparación de placa base", "", 90, 1], ["Cambio de componentes", "RAM, gráfica y más", "Consultar"], ["Problemas de software y red", "", "Consultar"]], "Electrónica y microsoldadura": [["Soldadura sencilla", "", 10, 1], ["Reparación de conectores", "", 20, 1], ["Sustitución de componentes electrónicos", "", 25, 1], ["Reparación de pistas de PCB", "", 30, 1], ["Fabricación de cableados", "", 15, 1], ["Reparación de fuentes de alimentación", "", 35, 1], ["Microsoldadura", "Reparación de placa", 40, 1], ["Diagnóstico electrónico avanzado", "", 20, 1], ["Mano de obra especializada", "", "35 €/hora"]]}, "work": [{"m": "PS5", "k": "Reparación", "d": "Metal líquido nuevo y limpieza"}, {"m": "PS4 Pro", "k": "Magia", "d": "Pasta térmica y magia"}, {"m": "PS3", "k": "Magia", "d": "Limpieza, pasta térmica y magia"}, {"m": "Game Boy Color", "k": "Retro", "d": "Pantalla IPS y batería recargable"}, {"m": "PlayStation 2", "k": "Magia", "d": "Magia y juegos por USB"}, {"m": "Nintendo 64", "k": "Reparación", "d": "Limpieza y cambio de stick"}, {"m": "Switch OLED", "k": "Magia", "d": "Chip instalado y Anonymus OS"}, {"m": "Mega Drive", "k": "Retro", "d": "Recap y salida RGB"}, {"m": "PSP 3000", "k": "Magia", "d": "Magia permanente y batería nueva"}, {"m": "Super Nintendo", "k": "Reparación", "d": "Puerto de cartucho y fuente"}, {"m": "Nintendo 3DS", "k": "Magia", "d": "Magia y menú de juegos"}], "ch": {"probs": ["No enciende", "Pantalla sin imagen", "Problemas de sonido", "Puertos de carga dañados", "Botones que no responden", "Lectores ópticos y tarjetas", "Sobrecalentamiento", "Y más"]}, "rt": {"sobremesa": [{"n": "NES", "img": "retro/nes.jpg"}, {"n": "Super Nintendo", "img": "retro/snes.jpg"}, {"n": "Mega Drive", "img": "retro/megadrive.jpg"}, {"n": "PlayStation 1", "img": "retro/ps1.jpg"}, {"n": "Nintendo 64", "img": "retro/n64.jpg"}, {"n": "Dreamcast", "img": "retro/dreamcast.jpg"}, {"n": "GameCube", "img": "retro/gamecube.jpg"}, {"n": "Xbox", "img": "retro/xbox.jpg"}, {"n": "Xbox 360", "img": "retro/xbox360.jpg"}, {"n": "PlayStation 2", "img": "retro/ps2.jpg"}, {"n": "Wii", "img": "retro/wii.jpg"}], "portatiles": [{"n": "Game Boy", "img": "retro/gameboy.jpg"}, {"n": "Game Boy Color", "img": "retro/gbc.jpg"}, {"n": "Game Boy Advance", "img": "retro/gba.jpg"}, {"n": "Game Gear", "img": "retro/gamegear.jpg"}, {"n": "PSP", "img": "retro/psp.jpg"}, {"n": "Nintendo DS / 3DS", "img": "retro/ds.jpg"}, {"n": "Sega Nomad", "img": "retro/nomad.jpg"}]}, "hs": [{"k": "switch", "n": "Nintendo Switch 2", "a": ["Se calienta y hace ruido.", "Joy-Con con drift.", "Pantalla o carga que fallan.", "Una consola que no enciende."], "b": ["Reparada, limpia y probada.", "Anonymus OS al día con un pack.", "Descargas directas y comprobadas.", "Cada archivo en su sitio."]}, {"k": "ps4", "n": "PlayStation 4", "a": ["Se calienta y suena como un avión.", "Sin imagen por el HDMI.", "Actualizada sin querer.", "Disco lleno y lento."], "b": ["Limpia y con pasta térmica nueva.", "HDMI cambiado y probado.", "Firmware revisado y magia si es compatible.", "SSD instalado: mucho más rápida."]}, {"k": "ps5", "n": "PlayStation 5", "a": ["Ruido y temperaturas altas.", "Lector que no lee discos.", "DualSense con drift.", "Sin espacio para juegos."], "b": ["Metal líquido nuevo y silenciosa.", "Lector reparado.", "DualSense como nuevo.", "M.2 ampliado y magia si tu versión lo permite."]}], "of": [{"n": "Nintendo Switch V1", "d": "Sin chip · Anonymus OS · SD preparada · Joy-Con revisados", "p": "Consultar", "c": "ambas", "img": "@switch"}, {"n": "Nintendo Switch V2", "d": "Chip instalado · Anonymus OS · SD preparada · batería mejorada", "p": "Consultar", "c": "ambas", "img": "@switch"}, {"n": "Nintendo Switch OLED", "d": "Chip instalado · Anonymus OS · SD preparada · pantalla OLED", "p": "Consultar", "c": "ambas", "img": "@switch"}, {"n": "Nintendo Switch 2", "d": "Revisada y con garantía · pregúntame por la magia disponible", "p": "Consultar", "c": "ambas", "img": "@switch", "r": "Pregunta por la magia"}, {"n": "PS4 con magia", "d": "Magia instalada · limpieza y pasta térmica nueva · mando DualShock 4", "p": "Consultar", "c": "ambas", "img": "img/ps4cut.png"}, {"n": "PS5 con magia", "d": "Magia instalada · DualSense incluido", "p": "Consultar", "c": "ambas", "img": "img/ps5cut.png"}], "vd": [{"t": "Cómo entrar en modo magia", "d": "Arranca en modo magia con un toque: es el modo en el que viene tu consola.", "u": "videos/video1.mp4"}, {"t": "Cómo entrar en modo original", "d": "Arranca tu consola en su sistema original, sin magia, paso a paso.", "u": "videos/video2.mp4"}, {"t": "Cómo borrar juegos", "d": "Dos formas de borrar un juego, también si se ha instalado mal.", "u": "videos/video3.mp4"}, {"t": "Cómo actualizar el modo magia", "d": "Pon al día el modo magia en dos partes: primero el sistema y luego el firmware.", "u": "videos/video4.mp4"}, {"t": "Cómo actualizar el modo original", "d": "Actualiza el sistema original. Importante: haz siempre primero el modo magia.", "u": "videos/video5.mp4"}, {"t": "Cómo usar la tienda de juegos", "d": "Entra en la tienda, busca y descarga tus juegos en un momento.", "u": "videos/video6.mp4"}]}</script>
+<script type="application/json" id="sd">{"t": {}, "posts": [{"t": "Conectar la Switch a Anonymus Server", "d": "Añade el servidor en la tienda con tu usuario y contraseña.", "c": "#2fe39a"}, {"t": "Restaurar una Game Boy Color con pantalla IPS", "d": "Antes y después de una restauración completa en el taller.", "c": "#0a7f99"}], "tar": {"PlayStation 4 y 5": [["Limpieza básica PS4", "", "30€", 0], ["Mantenimiento completo PS4", "Limpieza y cambio de pasta", "35€", 0], ["Limpieza básica PS5", "Limpieza y pasta térmica", "40€", 0], ["Mantenimiento PS5", "Con metal líquido", "60€", 0], ["Cambio de HDMI PS4", "", "45 €", 0], ["Cambio de HDMI PS5", "Reparación del conector", "60 €", 0], ["Reparación de lector de discos", "PS4 y PS5", "60€", 0], ["Reparación de drift en mando", "DualShock 4 y DualSense", "10€", 0], ["SSD en PS4 o M.2 en PS5", "Instalación y paso de datos", "Consultar"], ["Actualización offline a versión concreta", "Por USB, sin internet", "30€", 0], ["Magia PS4", "Según firmware", "40e", 0], ["Magia PS5", "Según firmware", "50€", 0]], "Nintendo Switch": [["Mantenimiento Nintendo Switch", "", 30, 1], ["Joy-Con", "Drift, botones y batería", "Consultar"], ["Actualización offline + Anonymus OS", "Sistema al día", "Consultar"], ["Magia Nintendo Switch", "Según modelo", "Consultar"]], "Otras consolas": [["Cambio de HDMI Xbox", "", 60, 1], ["Mantenimiento Xbox", "", 35, 1], ["Consolas retro", "Diagnóstico y presupuesto", "Consultar"]], "Informática": [["Diagnóstico básico y presupuesto", "", 0], ["Formateo e instalación de Windows", "Sistema y drivers", 35], ["Eliminación de virus", "", 25], ["Limpieza y pasta térmica de sobremesa", "", 35], ["Limpieza y pasta térmica de portátil", "", 40], ["Instalación de SSD", "Puesta en marcha y configuración", 20, 1], ["Montaje de PC por componentes", "", 60, 1], ["Reparación de placa base", "", 90, 1], ["Cambio de componentes", "RAM, gráfica y más", "Consultar"], ["Problemas de software y red", "", "Consultar"]], "Electrónica y microsoldadura": [["Soldadura sencilla", "", 10, 1], ["Reparación de conectores", "", 20, 1], ["Sustitución de componentes electrónicos", "", 25, 1], ["Reparación de pistas de PCB", "", 30, 1], ["Fabricación de cableados", "", 15, 1], ["Reparación de fuentes de alimentación", "", 35, 1], ["Microsoldadura", "Reparación de placa", 40, 1], ["Diagnóstico electrónico avanzado", "", 20, 1], ["Mano de obra especializada", "", "35 €/hora"]]}, "work": [{"m": "PS5", "k": "Reparación", "d": "Metal líquido nuevo y limpieza"}, {"m": "PS4 Pro", "k": "Magia", "d": "Pasta térmica y magia"}, {"m": "PS3", "k": "Magia", "d": "Limpieza, pasta térmica y magia"}, {"m": "Game Boy Color", "k": "Retro", "d": "Pantalla IPS y batería recargable"}, {"m": "PlayStation 2", "k": "Magia", "d": "Magia y juegos por USB"}, {"m": "Nintendo 64", "k": "Reparación", "d": "Limpieza y cambio de stick"}, {"m": "Switch OLED", "k": "Magia", "d": "Chip instalado y Anonymus OS"}, {"m": "Mega Drive", "k": "Retro", "d": "Recap y salida RGB"}, {"m": "PSP 3000", "k": "Magia", "d": "Magia permanente y batería nueva"}, {"m": "Super Nintendo", "k": "Reparación", "d": "Puerto de cartucho y fuente"}, {"m": "Nintendo 3DS", "k": "Magia", "d": "Magia y menú de juegos"}], "ch": {"probs": ["No enciende", "Pantalla sin imagen", "Problemas de sonido", "Puertos de carga dañados", "Botones que no responden", "Lectores ópticos y tarjetas", "Sobrecalentamiento", "Y más"]}, "rt": {"sobremesa": [{"n": "NES", "img": "retro/nes.jpg"}, {"n": "Super Nintendo", "img": "retro/snes.jpg"}, {"n": "Mega Drive", "img": "retro/megadrive.jpg"}, {"n": "PlayStation 1", "img": "retro/ps1.jpg"}, {"n": "Nintendo 64", "img": "retro/n64.jpg"}, {"n": "Dreamcast", "img": "retro/dreamcast.jpg"}, {"n": "GameCube", "img": "retro/gamecube.jpg"}, {"n": "Xbox", "img": "retro/xbox.jpg"}, {"n": "Xbox 360", "img": "retro/xbox360.jpg"}, {"n": "PlayStation 2", "img": "retro/ps2.jpg"}, {"n": "Wii", "img": "retro/wii.jpg"}], "portatiles": [{"n": "Game Boy", "img": "retro/gameboy.jpg"}, {"n": "Game Boy Color", "img": "retro/gbc.jpg"}, {"n": "Game Boy Advance", "img": "retro/gba.jpg"}, {"n": "Game Gear", "img": "retro/gamegear.jpg"}, {"n": "PSP", "img": "retro/psp.jpg"}, {"n": "Nintendo DS / 3DS", "img": "retro/ds.jpg"}, {"n": "Sega Nomad", "img": "retro/nomad.jpg"}]}, "hs": [{"k": "switch", "n": "Nintendo Switch 2", "a": ["Se calienta y hace ruido.", "Joy-Con con drift.", "Pantalla o carga que fallan.", "Una consola que no enciende."], "b": ["Reparada, limpia y probada.", "Anonymus OS al día con un pack.", "Descargas directas y comprobadas.", "Cada archivo en su sitio."]}, {"k": "ps4", "n": "PlayStation 4", "a": ["Se calienta y suena como un avión.", "Sin imagen por el HDMI.", "Actualizada sin querer.", "Disco lleno y lento."], "b": ["Limpia y con pasta térmica nueva.", "HDMI cambiado y probado.", "Firmware revisado y magia si es compatible.", "SSD instalado: mucho más rápida."]}, {"k": "ps5", "n": "PlayStation 5", "a": ["Ruido y temperaturas altas.", "Lector que no lee discos.", "DualSense con drift.", "Sin espacio para juegos."], "b": ["Metal líquido nuevo y silenciosa.", "Lector reparado.", "DualSense como nuevo.", "M.2 ampliado y magia si tu versión lo permite."]}], "of": [{"n": "Nintendo Switch V1", "d": "Sin chip · Anonymus OS · SD preparada · Joy-Con revisados", "p": "Consultar", "c": "ambas", "img": "@switch"}, {"n": "Nintendo Switch V2", "d": "Chip instalado · Anonymus OS · SD preparada · batería mejorada", "p": "Consultar", "c": "ambas", "img": "@switch"}, {"n": "Nintendo Switch OLED", "d": "Chip instalado · Anonymus OS · SD preparada · pantalla OLED", "p": "Consultar", "c": "ambas", "img": "@switch"}, {"n": "Nintendo Switch 2", "d": "Revisada y con garantía · pregúntame por la magia disponible", "p": "Consultar", "c": "ambas", "img": "@switch", "r": "Pregunta por la magia"}, {"n": "PS4 con magia", "d": "Magia instalada · limpieza y pasta térmica nueva · mando DualShock 4", "p": "Consultar", "c": "ambas", "img": "img/ps4cut.png"}, {"n": "PS5 con magia", "d": "Magia instalada · DualSense incluido", "p": "Consultar", "c": "ambas", "img": "img/ps5cut.png"}], "vd": [{"t": "Cómo entrar en modo magia", "d": "Arranca en modo magia con un toque: es el modo en el que viene tu consola.", "u": "videos/video1.mp4"}, {"t": "Cómo entrar en modo original", "d": "Arranca tu consola en su sistema original, sin magia, paso a paso.", "u": "videos/video2.mp4"}, {"t": "Cómo borrar juegos", "d": "Dos formas de borrar un juego, también si se ha instalado mal.", "u": "videos/video3.mp4"}, {"t": "Cómo actualizar el modo magia", "d": "Pon al día el modo magia en dos partes: primero el sistema y luego el firmware.", "u": "videos/video4.mp4"}, {"t": "Cómo actualizar el modo original", "d": "Actualiza el sistema original. Importante: haz siempre primero el modo magia.", "u": "videos/video5.mp4"}, {"t": "Cómo usar la tienda de juegos", "d": "Entra en la tienda, busca y descarga tus juegos en un momento.", "u": "videos/video6.mp4"}, {"t": "Cómo instalar la tienda Anonymus Shop", "d": "Exclusivo VIP: instala la tienda en tu consola paso a paso. Entra con tu usuario VIP para verlo y descargarlo.", "u": "vip:instalar-tienda.mp4"}]}</script>
 <script data-own="">
 {
 const SNAP=document.documentElement.cloneNode(true);
@@ -827,17 +872,108 @@ const say=m=>{toast.textContent=m;toast.style.display='block';clearTimeout(tm);t
 document.querySelectorAll('.it>button').forEach(b=>b.addEventListener('click',e=>{const it=b.parentElement,o=!it.classList.contains('open');document.querySelectorAll('.it.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});if(o){it.classList.add('open');b.setAttribute('aria-expanded','true')}e.stopPropagation()}));
 document.addEventListener('click',()=>document.querySelectorAll('.it.open').forEach(x=>x.classList.remove('open')));
 const hd=document.querySelector('header'),bg=document.getElementById('burger');bg.addEventListener('click',e=>{e.stopPropagation();const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)});document.querySelectorAll('nav.main a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');bg.setAttribute('aria-expanded','false')}));
-const dlg=document.getElementById('acc');
-const accMode=m=>{document.getElementById('accReg').hidden=m!=='reg';document.getElementById('accLog').hidden=m==='reg'};
-document.querySelectorAll('[data-acc]').forEach(b=>b.addEventListener('click',e=>{if(EDIT)return;accMode(b.dataset.acc==='login'?'log':'reg');document.getElementById('accHelp').href=WA()+'?text='+encodeURIComponent('Hola, necesito ayuda con mi acceso de cliente a la tienda.');try{dlg.showModal()}catch(err){location.href=WA()}}));
-document.getElementById('accToReg').onclick=()=>accMode('reg');
-document.getElementById('accx2').onclick=()=>dlg.close();
-document.getElementById('accF').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim(),t=(document.querySelector('input[name=accT]:checked')||{}).value||'';
- if(!v('accN')){say('Escribe tu nombre');document.getElementById('accN').focus();return}
- if(!v('accE')&&!v('accU')){say('Pon tu correo o tu usuario de la tienda');document.getElementById('accE').focus();return}
- const msg=['Hola, quiero acceso de cliente a la web de Anonymus.','',t,'Nombre: '+v('accN'),v('accE')?'Correo: '+v('accE'):'',v('accU')?'Usuario de la tienda: '+v('accU'):''].filter(Boolean).join('\n');
- const url=WA()+'?text='+encodeURIComponent(msg);const w=window.open(url,'_blank');if(!w)location.href=url;dlg.close();say('Abriendo WhatsApp…')});
-document.getElementById('accx').addEventListener('click',()=>dlg.close());
+/* ---------- Acceso VIP (usuarios, panel interno y vídeos protegidos) ---------- */
+const VIPCFG={url:'',key:''};
+const VIPDOM='anonymusvip.com',VIPPRICE='35 €';
+const dlg=document.getElementById('acc'),adm=document.getElementById('vAdm');
+let sbP=null,ME=null,vipWant=null,wantPanel=false;
+const vipReady=()=>!!(VIPCFG.url&&VIPCFG.key);
+const sbLib=()=>new Promise((res,rej)=>{if(window.supabase)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=res;s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)});
+const sbGet=()=>{if(!vipReady())return Promise.reject(new Error('cfg'));if(!sbP)sbP=sbLib().then(()=>window.supabase.createClient(VIPCFG.url,VIPCFG.key,{auth:{storageKey:'anonymus-vip'}})).catch(e=>{sbP=null;throw e});return sbP};
+const uMail=u=>u+'@'+VIPDOM,uOk=u=>/^[a-z0-9._-]{3,20}$/.test(u),uNorm=s=>String(s||'').trim().toLowerCase();
+const vMsg=(t,bad)=>{const m=document.getElementById('vMsg');m.textContent=t||'';m.className='vmsg'+(bad?' bad':'')};
+const fmtD=d=>d?new Date(d).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}):'—';
+const vState=r=>!r?'':r.status==='activo'?(r.expires_at&&new Date(r.expires_at)>new Date()?'activo':'caducado'):r.status;
+const waMsg=t=>WA()+'?text='+encodeURIComponent(t);
+async function loadMe(){const sb=await sbGet();const {data:{session}}=await sb.auth.getSession();if(!session){ME=null;return null}
+ const uid=session.user.id;const [r1,r2]=await Promise.all([sb.from('vip_users').select('*').eq('id',uid).maybeSingle(),sb.from('vip_admins').select('user_id').eq('user_id',uid).maybeSingle()]);
+ let row=r1.data;if(!row&&!r2.data){const u=session.user.email.split('@')[0];const ins=await sb.from('vip_users').insert({id:uid,username:u}).select().maybeSingle();row=ins.data}
+ ME={uid,row,admin:!!r2.data};return ME}
+const vView=v=>{document.getElementById('vLog').hidden=v!=='log';document.getElementById('vReg').hidden=v!=='reg';document.getElementById('vMe').hidden=v!=='me';document.getElementById('vTabs').hidden=v==='me';document.querySelectorAll('#vTabs [data-vt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.vt===v))};
+function renderMe(){const box=document.getElementById('vMe');const r=ME&&ME.row,st=vState(r),u=r?r.username:'';
+ let h='';
+ if(ME&&ME.admin)h=`<div class="st"><span class="vchip admin">Administrador</span><p style="margin:8px 0 0">Hola <b>${esc(u||'admin')}</b>. Desde el panel interno apruebas los Bizum, creas usuarios y subes los vídeos VIP.</p></div><div class="row"><button type="button" class="btn red" id="vGoAdm">Abrir panel interno</button><button type="button" class="btn" id="vGoVid">Ver vídeos VIP</button></div>`;
+ else if(st==='activo')h=`<div class="st"><span class="vchip activo">VIP activo</span><p style="margin:8px 0 0">Hola <b>${esc(u)}</b>. Tu acceso VIP está activo hasta el <b>${fmtD(r.expires_at)}</b>.</p></div><div class="row"><button type="button" class="btn red" id="vGoVid">Ver vídeos VIP</button></div>`;
+ else if(st==='pendiente')h=`<div class="st"><span class="vchip pendiente">Pendiente</span><p style="margin:8px 0 0">Usuario <b>${esc(u)}</b> creado. En cuanto me llegue tu Bizum de <b>${VIPPRICE}</b> al <b>695 418 465</b> activo tu cuenta. Si ya lo has hecho, avísame.</p></div><div class="row"><a class="btn wa" target="_blank" rel="noopener" href="${esc(waMsg('Hola, he hecho el Bizum de '+VIPPRICE+' para el acceso VIP de Anonymus. Mi usuario es: '+u))}">Avisar de mi Bizum</a></div>`;
+ else if(st==='caducado')h=`<div class="st"><span class="vchip caducado">Caducado</span><p style="margin:8px 0 0">Tu acceso VIP caducó el <b>${fmtD(r.expires_at)}</b>. Renuévalo con un Bizum de <b>${VIPPRICE}</b> al <b>695 418 465</b> (concepto: VIP ${esc(u)}).</p></div><div class="row"><a class="btn wa" target="_blank" rel="noopener" href="${esc(waMsg('Hola, he hecho el Bizum de '+VIPPRICE+' para renovar mi acceso VIP. Mi usuario es: '+u))}">Avisar de mi renovación</a></div>`;
+ else h=`<div class="st"><span class="vchip bloqueado">Bloqueado</span><p style="margin:8px 0 0">Tu acceso VIP está bloqueado. Escríbeme por WhatsApp y lo vemos.</p></div>`;
+ box.innerHTML=`<div class="vme">${h}<button type="button" class="btn sm" id="vOut" style="justify-self:start">Cerrar sesión</button></div>`;vView('me')}
+async function openAcc(mode){vMsg('');document.getElementById('accHelp').href=waMsg('Hola, necesito ayuda con mi acceso VIP de Anonymus.');
+ if(!vipReady()){vView('log');document.getElementById('vLog').hidden=true;document.getElementById('vTabs').hidden=true;vMsg('El acceso VIP se está activando: muy pronto podrás registrarte aquí. Mientras, escríbeme por WhatsApp.');try{dlg.showModal()}catch(e){}return}
+ try{dlg.showModal()}catch(e){}
+ try{const me=await loadMe();if(me){renderMe();return}}catch(e){vMsg('No hay conexión con la zona VIP. Prueba de nuevo en un momento.',true)}
+ vView(mode==='reg'?'reg':'log')}
+document.querySelectorAll('[data-acc]').forEach(b=>b.addEventListener('click',e=>{if(EDIT)return;e.preventDefault();openAcc(b.dataset.acc==='reg'?'reg':'log')}));
+document.querySelectorAll('#vTabs [data-vt]').forEach(b=>b.onclick=()=>{vMsg('');vView(b.dataset.vt)});
+document.getElementById('accx').onclick=()=>dlg.close();
+document.getElementById('vLog').addEventListener('submit',async e=>{e.preventDefault();const u=uNorm(document.getElementById('vlU').value),p=document.getElementById('vlP').value;
+ if(!uOk(u)||!p){vMsg('Escribe tu usuario y tu contraseña',true);return}
+ vMsg('Entrando…');try{const sb=await sbGet();const {error}=await sb.auth.signInWithPassword({email:uMail(u),password:p});if(error){vMsg('Usuario o contraseña incorrectos',true);return}
+  document.getElementById('vlP').value='';await loadMe();vMsg('');afterLogin()}catch(err){vMsg('No hay conexión con la zona VIP. Prueba de nuevo.',true)}});
+document.getElementById('vReg').addEventListener('submit',async e=>{e.preventDefault();const u=uNorm(document.getElementById('vrU').value),p=document.getElementById('vrP').value,p2=document.getElementById('vrP2').value;
+ if(!uOk(u)){vMsg('El usuario debe tener de 3 a 20 letras o números (sin espacios)',true);return}
+ if(p.length<8){vMsg('La contraseña debe tener al menos 8 caracteres',true);return}
+ if(p!==p2){vMsg('Las contraseñas no coinciden',true);return}
+ if(!document.getElementById('vrOk').checked){vMsg('Primero haz el Bizum de '+VIPPRICE+' y marca la casilla',true);return}
+ vMsg('Creando tu usuario…');try{const sb=await sbGet();const {data,error}=await sb.auth.signUp({email:uMail(u),password:p});
+  if(error){vMsg(/registered|exists/i.test(error.message)?'Ese usuario ya existe: elige otro o entra con él':'No se ha podido crear el usuario. Prueba de nuevo.',true);return}
+  if(!data.session){vMsg('Usuario creado. Escríbeme por WhatsApp para activarlo.');return}
+  await sb.from('vip_users').insert({id:data.user.id,username:u});['vrP','vrP2'].forEach(i=>document.getElementById(i).value='');await loadMe();vMsg('');renderMe()}catch(err){vMsg('No hay conexión con la zona VIP. Prueba de nuevo.',true)}});
+document.getElementById('vMe').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='vOut'){const sb=await sbGet();await sb.auth.signOut();ME=null;drawVD();vView('log');vMsg('Sesión cerrada')}
+ if(t.id==='vGoVid'){dlg.close();drawVD();document.getElementById('videos').scrollIntoView({behavior:'smooth'})}
+ if(t.id==='vGoAdm'){dlg.close();openPanel()}});
+function afterLogin(){if(wantPanel&&ME&&ME.admin){wantPanel=false;dlg.close();openPanel();return}
+ const st=vState(ME&&ME.row);if(vipWant!==null&&(ME.admin||st==='activo')){const i=vipWant;vipWant=null;dlg.close();playVip(i);return}renderMe()}
+async function playVip(i){const v=VD[i];if(!vipReady()){vipWant=i;openAcc('log');return}
+ let me=null;try{me=await loadMe()}catch(e){}
+ if(!me||!(me.admin||vState(me.row)==='activo')){vipWant=i;openAcc('log');if(me)renderMe();return}
+ const sb=await sbGet(),path=v.u.slice(4),bk=sb.storage.from('vip');
+ const [a,b]=await Promise.all([bk.createSignedUrl(path,3600),bk.createSignedUrl(path,3600,{download:path})]);
+ if(a.error||!a.data){say('Este vídeo VIP aún no está subido');return}
+ vgrid.querySelectorAll('video').forEach(x=>x.pause());
+ const p=document.getElementById('vp'+i);p.innerHTML=`<video src="${esc(a.data.signedUrl)}" controls playsinline aria-label="${esc(v.t)}"></video>`;const x=p.firstChild;x.focus();x.play().catch(()=>{});
+ const bd=p.parentElement.querySelector('.bd');if(bd&&b.data&&!bd.querySelector('.vdl'))bd.insertAdjacentHTML('beforeend',`<a class="btn sm vdl" href="${esc(b.data.signedUrl)}">⬇ Descargar vídeo</a>`)}
+/* ----- Panel interno ----- */
+let VU=[],vf='pendiente';
+const aMsg=(t,bad)=>{const m=document.getElementById('vaMsg');m.textContent=t||'';m.className='vmsg'+(bad?' bad':'')};
+async function openPanel(){if(!vipReady()){say('Falta conectar la base de datos VIP');return}
+ let me=null;try{me=await loadMe()}catch(e){}
+ if(!me||!me.admin){wantPanel=true;openAcc('log');vMsg('Entra con tu usuario de administrador');return}
+ try{adm.showModal()}catch(e){}await loadUsers();loadVids()}
+async function loadUsers(){const sb=await sbGet();const {data,error}=await sb.from('vip_users').select('*').order('created_at',{ascending:false});if(error){aMsg('No se han podido cargar los usuarios',true);return}VU=data||[];drawUsers()}
+function drawUsers(){const q=uNorm(document.getElementById('vaQ').value),cnt={pendiente:0,activo:0,caducado:0,bloqueado:0};VU.forEach(r=>cnt[vState(r)]++);
+ document.getElementById('vcP').textContent=cnt.pendiente;document.getElementById('vcA').textContent=cnt.activo;document.getElementById('vcC').textContent=cnt.caducado;document.getElementById('vcB').textContent=cnt.bloqueado;
+ const L=VU.filter(r=>(vf==='todos'||vState(r)===vf)&&(!q||r.username.includes(q)||(r.note||'').toLowerCase().includes(q)));
+ document.getElementById('vaList').innerHTML=L.length?L.map(r=>{const s=vState(r);return `<div class="vu" data-id="${esc(r.id)}"><div><div class="n">${esc(r.username)}</div><div class="d">Alta: ${fmtD(r.created_at)}${r.note?' · '+esc(r.note):''}</div></div><span class="vchip ${s}">${s}</span><div class="d">Caduca: <b style="color:#fff">${fmtD(r.expires_at)}</b></div><div class="acts">${s==='pendiente'?'<button class="btn red" data-va="ok">✓ Aprobar 1 año</button>':''}${s==='activo'||s==='caducado'?'<button class="btn" data-va="ok">+1 año</button>':''}${s==='bloqueado'?'<button class="btn" data-va="unb">Desbloquear</button>':'<button class="btn" data-va="blk">Bloquear</button>'}<button class="btn" data-va="note">Nota</button><button class="btn" data-va="pw">Cambiar contraseña</button><button class="btn xdel" data-va="del">Borrar</button></div></div>`}).join(''):'<p class="d" style="color:#9aa1b2">No hay usuarios en esta lista.</p>'}
+document.getElementById('vaFil').addEventListener('click',e=>{const b=e.target.closest('[data-vf]');if(!b)return;vf=b.dataset.vf;document.querySelectorAll('#vaFil [data-vf]').forEach(x=>x.classList.toggle('on',x===b));drawUsers()});
+document.getElementById('vaQ').addEventListener('input',drawUsers);
+document.getElementById('vaX').onclick=()=>adm.close();
+const plusYears=(r,y)=>{const b=r&&r.expires_at&&new Date(r.expires_at)>new Date()?new Date(r.expires_at):new Date();b.setFullYear(b.getFullYear()+y);return b.toISOString()};
+document.getElementById('vaList').addEventListener('click',async e=>{const b=e.target.closest('[data-va]');if(!b)return;const id=b.closest('.vu').dataset.id,r=VU.find(x=>x.id===id),sb=await sbGet(),a=b.dataset.va;let res;
+ if(a==='ok')res=await sb.from('vip_users').update({status:'activo',expires_at:plusYears(r,1)}).eq('id',id);
+ if(a==='blk')res=await sb.from('vip_users').update({status:'bloqueado'}).eq('id',id);
+ if(a==='unb')res=await sb.from('vip_users').update({status:r.expires_at?'activo':'pendiente'}).eq('id',id);
+ if(a==='note'){const n=prompt('Nota para '+r.username,r.note||'');if(n===null)return;res=await sb.from('vip_users').update({note:n.trim()}).eq('id',id)}
+ if(a==='pw'){const p=prompt('Nueva contraseña para '+r.username+' (mínimo 8 caracteres)');if(!p)return;if(p.length<8){aMsg('La contraseña debe tener al menos 8 caracteres',true);return}res=await sb.rpc('vip_set_password',{uid:id,pw:p})}
+ if(a==='del'){if(!confirm('¿Borrar del todo el usuario '+r.username+'? No se puede deshacer.'))return;res=await sb.rpc('vip_delete_user',{uid:id})}
+ if(res&&res.error){aMsg('No se ha podido hacer: '+res.error.message,true);return}
+ aMsg({ok:'Acceso activado hasta '+fmtD(plusYears(r,1)),blk:'Usuario bloqueado',unb:'Usuario desbloqueado',note:'Nota guardada',pw:'Contraseña cambiada',del:'Usuario borrado'}[a]||'Hecho');loadUsers()});
+document.getElementById('vaNew').addEventListener('submit',async e=>{e.preventDefault();const u=uNorm(document.getElementById('vnU').value),p=document.getElementById('vnP').value,y=Math.max(1,Math.min(5,+document.getElementById('vnY').value||1)),n=document.getElementById('vnN').value.trim();
+ if(!uOk(u)){aMsg('Usuario no válido (3 a 20 letras o números, sin espacios)',true);return}if(p.length<8){aMsg('La contraseña debe tener al menos 8 caracteres',true);return}
+ aMsg('Creando…');const sb=await sbGet();const tmp=window.supabase.createClient(VIPCFG.url,VIPCFG.key,{auth:{persistSession:false,autoRefreshToken:false,storageKey:'anonymus-vip-new'}});
+ const {data,error}=await tmp.auth.signUp({email:uMail(u),password:p});if(error||!data.user){aMsg(error&&/registered|exists/i.test(error.message)?'Ese usuario ya existe':'No se ha podido crear el usuario',true);return}
+ await tmp.from('vip_users').insert({id:data.user.id,username:u});await tmp.auth.signOut();
+ const r2=await sb.from('vip_users').update({status:'activo',expires_at:plusYears(null,y),note:n||null}).eq('id',data.user.id);
+ if(r2.error){aMsg('Usuario creado, pero no se ha podido activar: '+r2.error.message,true)}else{aMsg('Usuario '+u+' creado y activo '+y+(y>1?' años':' año'));e.target.reset();document.getElementById('vnY').value=1}loadUsers()});
+async function loadVids(){const sb=await sbGet();const {data}=await sb.storage.from('vip').list('',{limit:100});document.getElementById('vaVid').innerHTML=(data||[]).filter(f=>f.name&&!f.name.startsWith('.')).map(f=>`<div>🎬 ${esc(f.name)} <span style="color:#7c8494">· ${f.metadata&&f.metadata.size?(f.metadata.size/1048576).toFixed(1)+' MB':''}</span></div>`).join('')||'<div style="color:#7c8494">Aún no hay vídeos VIP subidos.</div>'}
+document.getElementById('vaUp').addEventListener('submit',async e=>{e.preventDefault();const f=document.getElementById('vuF').files[0],n=document.getElementById('vuN').value.trim();
+ if(!f||!/^[\w-]+\.mp4$/.test(n)){aMsg('Elige un vídeo .mp4 y un nombre sin espacios (ej. instalar-tienda.mp4)',true);return}
+ aMsg('Subiendo… no cierres esta ventana');const sb=await sbGet();const {error}=await sb.storage.from('vip').upload(n,f,{upsert:true,contentType:'video/mp4'});
+ if(error){aMsg('No se ha podido subir: '+error.message,true);return}aMsg('Vídeo subido: '+n);loadVids()});
+if(location.hash==='#panel')setTimeout(openPanel,300);
+window.addEventListener('hashchange',()=>{if(location.hash==='#panel')openPanel()});
+
 const posts=SD.posts||[
   {t:'Conectar la Switch a Anonymus Server',d:'Añade el servidor en la tienda con tu usuario y contraseña.',c:'#2fe39a'},
   {t:'Restaurar una Game Boy Color con pantalla IPS',d:'Antes y después de una restauración completa en el taller.',c:'#0a7f99'},
@@ -935,9 +1071,11 @@ const VD=SD.vd||[
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:null};
 const isMp4=u=>/^(https:\/\/[\w.\/-]+|videos\/[\w-]+)\.mp4$/.test(u||'');
 const vgrid=document.getElementById('vgrid');
-const drawVD=()=>{vgrid.innerHTML=VD.map((v,i)=>{const mp=isMp4(v.u),ok=mp||/^https:\/\//.test(v.u||'');return `<article class="vc"><div class="pl" id="vp${i}"><img class="bgi${mp?' cov':''}" src="${mp?esc(v.u.replace(/mp4$/,'jpg')):['img/ps5cut.png','img/ps4cut.png','retro/ds.jpg','hero.jpg','img/ps4cut.png','hero.jpg'][i%6]}" alt=""><span class="num">VÍDEO Nº${i+1}</span><button class="play" data-vp="${i}" ${ok?'':'disabled'} aria-label="Ver vídeo ${i+1}"></button>${ok?'':'<span class="soon">Muy pronto</span>'}</div>
- <div class="bd"><h3 data-e="vd.${i}.t">${esc(v.t)}</h3><p data-e="vd.${i}.d">${esc(v.d)}</p>${ok&&!mp?`<a class="ext" href="${esc(v.u)}">Abrir en YouTube ↗</a>`:''}${EDIT?`<input class="urlin" data-vu="${i}" value="${esc(v.u||'')}" placeholder="Enlace de YouTube o vídeo de la web"><button class="btn xdel sm" data-del="vd.${i}">✕ Quitar vídeo</button>`:''}</div></article>`}).join('')+(EDIT?'<button class="btn addb" data-add="vd">+ Añadir vídeo</button>':'')};
+const isVip=u=>/^vip:[\w-]+\.mp4$/.test(u||'');
+const drawVD=()=>{vgrid.innerHTML=VD.map((v,i)=>{const vp=isVip(v.u),mp=!vp&&isMp4(v.u),ok=vp||mp||/^https:\/\//.test(v.u||'');return `<article class="vc"><div class="pl" id="vp${i}">${vp?'<span class="vipb">🔒 ACCESO VIP</span>':''}<img class="bgi${mp||vp?' cov':''}" ${vp?'onerror="this.onerror=null;this.src=\'hero.jpg\'"':''} src="${vp?esc('videos/'+v.u.slice(4).replace(/mp4$/,'jpg')):mp?esc(v.u.replace(/mp4$/,'jpg')):['img/ps5cut.png','img/ps4cut.png','retro/ds.jpg','hero.jpg','img/ps4cut.png','hero.jpg'][i%6]}" alt=""><span class="num">VÍDEO Nº${i+1}</span><button class="play" data-vp="${i}" ${ok?'':'disabled'} aria-label="Ver vídeo ${i+1}"></button>${ok?'':'<span class="soon">Muy pronto</span>'}</div>
+ <div class="bd"><h3 data-e="vd.${i}.t">${esc(v.t)}</h3><p data-e="vd.${i}.d">${esc(v.d)}</p>${vp?'<p class="vipn">Solo clientes VIP · entra con tu usuario y contraseña</p>':''}${ok&&!mp&&!vp?`<a class="ext" href="${esc(v.u)}">Abrir en YouTube ↗</a>`:''}${EDIT?`<input class="urlin" data-vu="${i}" value="${esc(v.u||'')}" placeholder="Enlace de YouTube, vídeo de la web o vip:archivo.mp4"><button class="btn xdel sm" data-del="vd.${i}">✕ Quitar vídeo</button>`:''}</div></article>`}).join('')+(EDIT?'<button class="btn addb" data-add="vd">+ Añadir vídeo</button>':'')};
 vgrid.addEventListener('click',e=>{const b=e.target.closest('[data-vp]');if(!b||EDIT)return;const v=VD[+b.dataset.vp],id=ytId(v.u);
+ if(isVip(v.u)){playVip(+b.dataset.vp);return}
  if(isMp4(v.u)){vgrid.querySelectorAll('video').forEach(x=>x.pause());const p=document.getElementById('vp'+b.dataset.vp);p.innerHTML=`<video src="${esc(v.u)}?v=2" poster="${esc(v.u.replace(/mp4$/,'jpg'))}" controls playsinline aria-label="${esc(v.t)}"></video>`;const x=p.firstChild;x.focus();x.play().catch(()=>{});return}
  if(id){document.getElementById('vp'+b.dataset.vp).innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}else{const w=window.open(v.u,'_blank');if(!w)location.href=v.u}});
 vgrid.addEventListener('input',e=>{const f=e.target.closest('[data-vu]');if(!f)return;VD[+f.dataset.vu].u=f.value.trim();dirty=true});
