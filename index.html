@@ -945,7 +945,7 @@ document.querySelectorAll('.it>button').forEach(b=>b.addEventListener('click',e=
 document.addEventListener('click',()=>document.querySelectorAll('.it.open').forEach(x=>x.classList.remove('open')));
 const hd=document.querySelector('header'),bg=document.getElementById('burger');bg.addEventListener('click',e=>{e.stopPropagation();const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)});document.querySelectorAll('nav.main a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');bg.setAttribute('aria-expanded','false')}));
 /* ---------- Acceso VIP (usuarios, panel interno y vídeos protegidos) ---------- */
-const VIPCFG={url:'',key:''};
+const VIPCFG={url:'https://lykjxfqxgiqqstungxur.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx5a2p4ZnF4Z2lxcXN0dW5neHVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3MzQxMjQsImV4cCI6MjExNDMxMDEyNH0._tOkQ_4DnhZT_rGXUJG2Auvc1-Gy3iLpBMOhqsmlmTs'};
 const VIPDOM='anonymusvip.com',VIPPRICE='35 €';
 const dlg=document.getElementById('acc'),adm=document.getElementById('vAdm');
 let sbP=null,ME=null,vipWant=null,wantPanel=false;
