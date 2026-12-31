@@ -185,13 +185,15 @@ ol.steps{padding-left:22px}ol.steps li{margin-bottom:10px}ol.steps li::marker{fo
 .xmas{position:relative;overflow:hidden;padding:64px 0;background:radial-gradient(ellipse at 20% 0%,#3a0d16 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,#0f3a2c 0%,transparent 50%),#07090c;border-block:1px solid rgba(255,255,255,.05)}
 .xmas .snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff8,transparent),radial-gradient(1.5px 1.5px at 120px 80px,#fff6,transparent),radial-gradient(2px 2px at 220px 150px,#fff5,transparent),radial-gradient(1px 1px at 320px 40px,#fff7,transparent),radial-gradient(1.5px 1.5px at 400px 120px,#fff5,transparent);background-size:440px 200px;animation:snow 18s linear infinite;opacity:.6}
 @keyframes snow{to{background-position:0 400px}}
-.camels{position:relative;height:118px;margin:-6px 0 22px;overflow:hidden}.camels .dune{position:absolute;left:0;right:0;bottom:0;height:26px;background:radial-gradient(ellipse 60% 100% at 30% 100%,#f4a00033,transparent 70%),radial-gradient(ellipse 50% 100% at 78% 100%,#f4a00026,transparent 70%);border-bottom:1px solid #f4a00055}
-.camels .walk{position:absolute;bottom:4px;left:0;display:flex;gap:26px;animation:cwalk 38s linear infinite}
-.camels svg{width:96px;height:78px;fill:#f4b42c;filter:drop-shadow(0 0 8px #f4a00088);animation:cbob 1.1s ease-in-out infinite alternate}.camels svg:nth-child(2){animation-delay:.35s}.camels svg:nth-child(3){animation-delay:.7s}
-.camels svg .rd{fill:#3fd0ea}.camels svg .cr{fill:#ffe27a}
-.camels .star{position:absolute;right:12%;top:2px;font-size:30px;color:#ffe27a;text-shadow:0 0 14px #ffcc4d,0 0 30px #f4a000;animation:twk 2.4s ease-in-out infinite}
-@keyframes cwalk{from{transform:translateX(-360px)}to{transform:translateX(calc(100vw + 40px))}}@keyframes cbob{to{transform:translateY(-3px)}}@keyframes twk{50%{opacity:.55;transform:scale(.85)}}
-@media(prefers-reduced-motion:reduce){.camels .walk{animation:none;left:8%}.camels svg,.camels .star{animation:none}}
+.camels{position:relative;height:190px;margin:-10px 0 22px;overflow:hidden}.camels .dune{position:absolute;left:0;right:0;bottom:0;height:34px;background:radial-gradient(ellipse 55% 100% at 25% 100%,#e3a24a40,transparent 70%),radial-gradient(ellipse 45% 100% at 75% 100%,#e3a24a33,transparent 70%),linear-gradient(transparent,#f4a00014);border-bottom:1px solid #f4a00066}
+.camels .walk{position:absolute;bottom:2px;left:0;display:flex;gap:6px;animation:cwalk 46s linear infinite;filter:drop-shadow(0 6px 10px #000a)}
+.camels .k{width:150px;height:147px;animation:cbob .9s ease-in-out infinite alternate}.camels .k2{animation-delay:.3s}.camels .k3{animation-delay:.6s}
+.camels .lg{transform-box:fill-box;transform-origin:50% 0;animation:leg .9s ease-in-out infinite alternate}.camels .lb1,.camels .lf2{animation-direction:alternate-reverse}
+.camels .belen{position:absolute;right:6%;top:-6px;width:210px;height:115px;filter:drop-shadow(0 0 18px #ffcc4d)}
+.camels .belen .rays{transform-box:fill-box;transform-origin:center;animation:twk 3s ease-in-out infinite}
+@keyframes cwalk{from{transform:translateX(-480px)}to{transform:translateX(calc(100vw + 40px))}}@keyframes cbob{to{transform:translateY(-3px)}}@keyframes leg{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}@keyframes twk{50%{opacity:.75;transform:scale(.86) rotate(8deg)}}
+@media(max-width:640px){.camels{height:150px}.camels .k{width:112px;height:110px}.camels .belen{width:150px;height:82px}}
+@media(prefers-reduced-motion:reduce){.camels .walk{animation:none;left:6%}.camels .k,.camels .lg,.camels .belen .rays{animation:none}}
 .xhead{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
 .xtag{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#ffd77a}
 .xmas h2{font-size:clamp(30px,4.4vw,52px);margin:8px 0 10px;color:#fff}.xmas h2 em{font-style:normal;background:linear-gradient(90deg,#ff5a6a,#ffd77a);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -223,7 +225,69 @@ ol.steps{padding-left:22px}ol.steps li{margin-bottom:10px}ol.steps li::marker{fo
       <p class="lead">Este año regala una consola lista para jugar: revisada, limpia, con garantía y con la magia instalada. Unidades limitadas.</p></div>
       <div class="cd" id="cd" aria-live="polite"></div>
     </div>
-    <div class="camels" aria-hidden="true"><span class="star">✦</span><div class="dune"></div><div class="walk"><svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 60C10 46 21 41 30 41 34 29 44 27 50 38 54 30 62 30 66 41 72 41 78 37 82 29L86 19C88 15 94 15 98 17L104 19C106 20 106 23 103 23L98 23C95 25 93 31 91 39 89 47 86 53 82 57L82 92 77 92 76 61C70 63 62 63 56 62L55 92 50 92 48 63C40 64 34 63 30 61L28 92 23 92 22 63C18 65 14 67 12 71L14 92 9 92 8 69C7 65 9 62 10 60Z"/><path class="rd" d="M50 36C48 27 50 18 56 15 62 18 64 27 62 36Z"/><circle class="rd" cx="56" cy="11" r="4"/><path class="cr" d="M51 7 52 1 54.5 4 56 0 57.5 4 60 1 61 7Z"/></svg><svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 60C10 46 21 41 30 41 34 29 44 27 50 38 54 30 62 30 66 41 72 41 78 37 82 29L86 19C88 15 94 15 98 17L104 19C106 20 106 23 103 23L98 23C95 25 93 31 91 39 89 47 86 53 82 57L82 92 77 92 76 61C70 63 62 63 56 62L55 92 50 92 48 63C40 64 34 63 30 61L28 92 23 92 22 63C18 65 14 67 12 71L14 92 9 92 8 69C7 65 9 62 10 60Z"/><path class="rd" d="M50 36C48 27 50 18 56 15 62 18 64 27 62 36Z"/><circle class="rd" cx="56" cy="11" r="4"/><path class="cr" d="M51 7 52 1 54.5 4 56 0 57.5 4 60 1 61 7Z"/></svg><svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 60C10 46 21 41 30 41 34 29 44 27 50 38 54 30 62 30 66 41 72 41 78 37 82 29L86 19C88 15 94 15 98 17L104 19C106 20 106 23 103 23L98 23C95 25 93 31 91 39 89 47 86 53 82 57L82 92 77 92 76 61C70 63 62 63 56 62L55 92 50 92 48 63C40 64 34 63 30 61L28 92 23 92 22 63C18 65 14 67 12 71L14 92 9 92 8 69C7 65 9 62 10 60Z"/><path class="rd" d="M50 36C48 27 50 18 56 15 62 18 64 27 62 36Z"/><circle class="rd" cx="56" cy="11" r="4"/><path class="cr" d="M51 7 52 1 54.5 4 56 0 57.5 4 60 1 61 7Z"/></svg></div></div>
+    <div class="camels" aria-hidden="true"><svg class="belen" viewBox="-60 -60 220 120" aria-hidden="true"><defs><radialGradient id="sg"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#fff3b0"/><stop offset=".6" stop-color="#ffcc4d88"/><stop offset="1" stop-color="#ffcc4d00"/></radialGradient><linearGradient id="tl" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#ffcc4d00"/></linearGradient></defs>
+<filter id="bl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter><path d="M0 -6 165 46 140 74 0 6Z" fill="url(#tl)" opacity=".5" filter="url(#bl)"/><path d="M0 -1.5 150 58 146 62 0 1.5Z" fill="#fff6c8" opacity=".55"/><circle r="34" fill="url(#sg)"/>
+<g class="rays"><path d="M0 -58 5 -5 58 0 5 5 0 58 -5 5 -58 0 -5 -5Z" fill="#fffbe6"/><path d="M0 -26 3 -3 26 0 3 3 0 26 -3 3 -26 0 -3 -3Z" fill="#fff" transform="rotate(45)"/></g><circle r="5" fill="#fff"/></svg><div class="dune"></div><div class="walk"><svg class="k k1" viewBox="0 -44 200 196" aria-hidden="true">
+<defs><linearGradient id="cb1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3b25e"/><stop offset="1" stop-color="#a9742e"/></linearGradient>
+<linearGradient id="rb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f2f7"/><stop offset="1" stop-color="#b9b9c8"/></linearGradient>
+<linearGradient id="sd1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a1424"/><stop offset=".5" stop-color="#c2273b"/><stop offset="1" stop-color="#7a1424"/></linearGradient></defs>
+<g class="lg lb1"><path d="M60 86 54 116 58 146" stroke="#8a5a22" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="60" cy="147" rx="7" ry="3" fill="#5c3a14"/></g>
+<g class="lg lf1"><path d="M126 84 128 116 124 146" stroke="#8a5a22" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="126" cy="147" rx="7" ry="3" fill="#5c3a14"/></g>
+<path d="M40 72C33 78 32 92 36 104" stroke="#a9742e" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M40 70C44 50 60 36 80 36 96 36 104 48 110 58 118 60 126 56 132 48L142 34C146 26 152 20 158 18 164 16 171 19 173 23L178 26C180 28 178 31 174 31L168 31C164 35 160 42 156 52 151 66 146 76 138 84 132 89 125 91 118 91L60 92C50 92 42 86 40 78Z" fill="url(#cb1)"/>
+<circle cx="164" cy="24" r="1.6" fill="#2b1a08"/><path d="M160 17 162 12 165 17Z" fill="#c8954a"/>
+<g class="lg lb2"><path d="M70 88 72 118 68 146" stroke="#b07a33" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="69" cy="147" rx="7" ry="3" fill="#6e4618"/></g>
+<g class="lg lf2"><path d="M134 84 138 114 136 146" stroke="#b07a33" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="137" cy="147" rx="7" ry="3" fill="#6e4618"/></g>
+<path d="M56 54C64 38 94 34 108 52L112 76C92 82 70 82 52 76Z" fill="url(#sd1)"/>
+<path d="M52 76C70 82 92 82 112 76" stroke="#ffd86b" stroke-width="2.5" fill="none" stroke-dasharray="2 3"/>
+<path d="M82 46C70 46 64 62 66 78L104 78C104 62 98 46 86 46Z" fill="#ffcc4d"/>
+<path d="M72 42C72 18 78 6 86 6 94 6 100 18 100 42 100 56 96 68 92 78L78 78C74 66 72 54 72 42Z" fill="url(#rb1)"/>
+<path d="M78 22C84 28 92 28 98 22" stroke="#ffd86b" stroke-width="2" fill="none"/>
+<path d="M96 26 108 30" stroke="url(#rb1)" stroke-width="6" stroke-linecap="round"/>
+<rect x="106" y="22" width="12" height="11" rx="2" fill="#ffd24a" stroke="#b8860b"/><path d="M106 26H118" stroke="#c2273b" stroke-width="2"/>
+<circle cx="86" cy="-12" r="9" fill="#e8bf98"/><path d="M78 -6C78 4 82 10 86 10 90 10 94 4 94 -6 90 -2 82 -2 78 -6Z" fill="#f4f4f4"/>
+<path d="M76 -20 77 -32 81 -25 86 -35 91 -25 95 -32 96 -20Z" fill="#ffd24a" stroke="#b8860b" stroke-width="1"/><circle cx="86" cy="-27" r="1.8" fill="#e0245e"/>
+</svg><svg class="k k2" viewBox="0 -44 200 196" aria-hidden="true">
+<defs><linearGradient id="cb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3b25e"/><stop offset="1" stop-color="#a9742e"/></linearGradient>
+<linearGradient id="rb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fe39a"/><stop offset="1" stop-color="#0a7f69"/></linearGradient>
+<linearGradient id="sd2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a1424"/><stop offset=".5" stop-color="#c2273b"/><stop offset="1" stop-color="#7a1424"/></linearGradient></defs>
+<g class="lg lb1"><path d="M60 86 54 116 58 146" stroke="#8a5a22" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="60" cy="147" rx="7" ry="3" fill="#5c3a14"/></g>
+<g class="lg lf1"><path d="M126 84 128 116 124 146" stroke="#8a5a22" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="126" cy="147" rx="7" ry="3" fill="#5c3a14"/></g>
+<path d="M40 72C33 78 32 92 36 104" stroke="#a9742e" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M40 70C44 50 60 36 80 36 96 36 104 48 110 58 118 60 126 56 132 48L142 34C146 26 152 20 158 18 164 16 171 19 173 23L178 26C180 28 178 31 174 31L168 31C164 35 160 42 156 52 151 66 146 76 138 84 132 89 125 91 118 91L60 92C50 92 42 86 40 78Z" fill="url(#cb2)"/>
+<circle cx="164" cy="24" r="1.6" fill="#2b1a08"/><path d="M160 17 162 12 165 17Z" fill="#c8954a"/>
+<g class="lg lb2"><path d="M70 88 72 118 68 146" stroke="#b07a33" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="69" cy="147" rx="7" ry="3" fill="#6e4618"/></g>
+<g class="lg lf2"><path d="M134 84 138 114 136 146" stroke="#b07a33" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="137" cy="147" rx="7" ry="3" fill="#6e4618"/></g>
+<path d="M56 54C64 38 94 34 108 52L112 76C92 82 70 82 52 76Z" fill="url(#sd2)"/>
+<path d="M52 76C70 82 92 82 112 76" stroke="#ffd86b" stroke-width="2.5" fill="none" stroke-dasharray="2 3"/>
+<path d="M82 46C70 46 64 62 66 78L104 78C104 62 98 46 86 46Z" fill="#c2273b"/>
+<path d="M72 42C72 18 78 6 86 6 94 6 100 18 100 42 100 56 96 68 92 78L78 78C74 66 72 54 72 42Z" fill="url(#rb2)"/>
+<path d="M78 22C84 28 92 28 98 22" stroke="#ffd86b" stroke-width="2" fill="none"/>
+<path d="M96 26 108 30" stroke="url(#rb2)" stroke-width="6" stroke-linecap="round"/>
+<path d="M108 20h10l-2 14h-6z" fill="#d9d9e0" stroke="#8b8b96"/><path d="M113 18C110 12 116 10 113 4" stroke="#fff8" stroke-width="1.5" fill="none"/>
+<circle cx="86" cy="-12" r="9" fill="#e3b48d"/><path d="M78 -6C78 4 82 10 86 10 90 10 94 4 94 -6 90 -2 82 -2 78 -6Z" fill="#9a5a2c"/>
+<path d="M76 -20 77 -32 81 -25 86 -35 91 -25 95 -32 96 -20Z" fill="#ffd24a" stroke="#b8860b" stroke-width="1"/><circle cx="86" cy="-27" r="1.8" fill="#e0245e"/>
+</svg><svg class="k k3" viewBox="0 -44 200 196" aria-hidden="true">
+<defs><linearGradient id="cb3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3b25e"/><stop offset="1" stop-color="#a9742e"/></linearGradient>
+<linearGradient id="rb3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd0ea"/><stop offset="1" stop-color="#1b5b9a"/></linearGradient>
+<linearGradient id="sd3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a1424"/><stop offset=".5" stop-color="#c2273b"/><stop offset="1" stop-color="#7a1424"/></linearGradient></defs>
+<g class="lg lb1"><path d="M60 86 54 116 58 146" stroke="#8a5a22" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="60" cy="147" rx="7" ry="3" fill="#5c3a14"/></g>
+<g class="lg lf1"><path d="M126 84 128 116 124 146" stroke="#8a5a22" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="126" cy="147" rx="7" ry="3" fill="#5c3a14"/></g>
+<path d="M40 72C33 78 32 92 36 104" stroke="#a9742e" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M40 70C44 50 60 36 80 36 96 36 104 48 110 58 118 60 126 56 132 48L142 34C146 26 152 20 158 18 164 16 171 19 173 23L178 26C180 28 178 31 174 31L168 31C164 35 160 42 156 52 151 66 146 76 138 84 132 89 125 91 118 91L60 92C50 92 42 86 40 78Z" fill="url(#cb3)"/>
+<circle cx="164" cy="24" r="1.6" fill="#2b1a08"/><path d="M160 17 162 12 165 17Z" fill="#c8954a"/>
+<g class="lg lb2"><path d="M70 88 72 118 68 146" stroke="#b07a33" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="69" cy="147" rx="7" ry="3" fill="#6e4618"/></g>
+<g class="lg lf2"><path d="M134 84 138 114 136 146" stroke="#b07a33" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="137" cy="147" rx="7" ry="3" fill="#6e4618"/></g>
+<path d="M56 54C64 38 94 34 108 52L112 76C92 82 70 82 52 76Z" fill="url(#sd3)"/>
+<path d="M52 76C70 82 92 82 112 76" stroke="#ffd86b" stroke-width="2.5" fill="none" stroke-dasharray="2 3"/>
+<path d="M82 46C70 46 64 62 66 78L104 78C104 62 98 46 86 46Z" fill="#f4a000"/>
+<path d="M72 42C72 18 78 6 86 6 94 6 100 18 100 42 100 56 96 68 92 78L78 78C74 66 72 54 72 42Z" fill="url(#rb3)"/>
+<path d="M78 22C84 28 92 28 98 22" stroke="#ffd86b" stroke-width="2" fill="none"/>
+<path d="M96 26 108 30" stroke="url(#rb3)" stroke-width="6" stroke-linecap="round"/>
+<path d="M107 34h12l-2-10c0-4-8-4-8 0z" fill="#b48ad8" stroke="#6b4a8f"/><circle cx="113" cy="21" r="2.5" fill="#ffd24a"/>
+<circle cx="86" cy="-12" r="9" fill="#7a4a2a"/><path d="M78 -6C78 4 82 10 86 10 90 10 94 4 94 -6 90 -2 82 -2 78 -6Z" fill="#2a1a10"/>
+<path d="M76 -20 77 -32 81 -25 86 -35 91 -25 95 -32 96 -20Z" fill="#ffd24a" stroke="#b8860b" stroke-width="1"/><circle cx="86" cy="-27" r="1.8" fill="#e0245e"/>
+</svg></div></div>
     <div class="otabs" id="otabs" role="tablist" hidden></div>
     <div class="ogrid" id="ogrid"></div>
     <p class="onote">Precios y disponibilidad por WhatsApp. Envío o entrega en mano en Madrid.</p>
