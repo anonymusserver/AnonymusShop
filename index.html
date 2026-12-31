@@ -1165,7 +1165,7 @@ cform.addEventListener('submit',e=>{e.preventDefault();if(EDIT)return;
 
 /* ---------- Editor ---------- */
 const bar=document.createElement('div');bar.className='edbar';bar.hidden=true;
-bar.innerHTML='<button class="btn red" id="edGo">✎ Editar web</button><span id="edOn" hidden><span class="edtip">Modo edición: pulsa cualquier texto o precio para cambiarlo</span><button class="btn" id="edSet">⚙ Ajustes</button><button class="btn red" id="edSave">Guardar cambios</button><button class="btn" id="edX">Salir sin guardar</button></span>';
+bar.innerHTML='<button class="btn red" id="edGo">✎ Editar web</button><span id="edOn" hidden><span class="edtip">Modo edición: pulsa cualquier texto o precio para cambiarlo (también los de «Hacerme VIP»)</span><button class="btn" id="edSet">⚙ Ajustes</button><button class="btn red" id="edSave">Guardar cambios</button><button class="btn" id="edX">Salir sin guardar</button></span>';
 document.body.appendChild(bar);
 const setD=document.createElement('dialog');setD.id='edset';
 setD.innerHTML='<h2 style="margin:0 0 14px;font-size:24px">Ajustes de la web</h2><form id="edF" style="display:grid;gap:12px"><label>Teléfono de WhatsApp (sin espacios)<input id="eP" inputmode="numeric" class="ein"></label><label>Enlace de GitHub<input id="eG" class="ein" placeholder="https://github.com/…"></label><label>Enlace del grupo de Telegram<input id="eT" class="ein" placeholder="https://t.me/…"></label><label class="btn">🖼 Cambiar imagen de la consola<input type="file" accept="image/*" id="eH" hidden></label><label class="btn">🙂 Cambiar icono del logo<input type="file" accept="image/*" id="eI" hidden></label><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red">Aplicar</button><button type="button" class="btn" id="eC">Cerrar</button></div><small style="color:var(--mute)">Recuerda pulsar «Guardar cambios» al terminar.</small></form>';
@@ -1186,6 +1186,7 @@ document.addEventListener('click',e=>{if(!EDIT||e.target.closest('.edbar,#edset'
  if(dl){e.preventDefault();const[arr,ix]=getArr(dl.dataset.del);arr.splice(+ix[0],1);dirty=true;allDyn();return}
  const oc=e.target.closest('[data-ocyc]');if(oc){const o=OF[+oc.dataset.ocyc],l=['ambas','navidad','reyes'];o.c=l[(l.indexOf(o.c)+1)%3];dirty=true;drawOF();return}
  if(cy){const w=work[+cy.dataset.cyc],o=['Reparación','Magia','Retro'];w.k=o[(o.indexOf(w.k)+1)%3];dirty=true;drawGal();return}
+ const ac=e.target.closest('[data-acc]');if(ac&&!e.target.closest('#acc')){e.preventDefault();e.stopPropagation();vMsg('');vView('reg');try{dlg.showModal()}catch(x){}say('Pulsa los textos de la ventana VIP para cambiarlos');return}
  if(e.target.closest('a,[data-acc]')&&!e.target.closest('.it>button')){e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener('submit',e=>{if(EDIT&&!e.target.closest('#edset')){e.preventDefault();e.stopImmediatePropagation()}},true);
 const up=async f=>{if(!ASSETS){say('No se pueden subir imágenes aquí');return null}try{const r=await ASSETS.upload(f);return r.url}catch(err){say('No se pudo subir la imagen');return null}};
