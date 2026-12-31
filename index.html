@@ -68,7 +68,7 @@ header.open nav.main{display:flex}.acts input,.me,.acts [data-acc=login]{display
       <div class="it"><a href="#novedades">Novedades <span class="hl" style="background:#29a9eb;color:#fff">TG</span></a></div>
       <div class="it"><a href="#videos">Vídeos</a></div>
       <div class="it"><a href="#cita">Pedir cita</a></div>
-      <div class="it"><a href="#ofertas">Ofertas <span class="hl" style="background:#ff5a6a;color:#fff">NAVIDAD</span></a></div>
+      <div class="it"><a href="#ofertas">Ofertas <span class="hl" style="background:#f4a000;color:#1b1200">REYES</span></a></div>
       <div class="it"><a href="#playstation">PS4 + PS5 <span class="hl hc">PLAY</span></a></div>
       <div class="it"><a href="#retro">Taller <span class="hl">RETRO</span></a></div>
       <div class="it mo"><button data-acc="login">Acceso VIP</button></div><div class="it mo"><button data-acc="reg">Hacerme VIP</button></div>
@@ -185,6 +185,13 @@ ol.steps{padding-left:22px}ol.steps li{margin-bottom:10px}ol.steps li::marker{fo
 .xmas{position:relative;overflow:hidden;padding:64px 0;background:radial-gradient(ellipse at 20% 0%,#3a0d16 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,#0f3a2c 0%,transparent 50%),#07090c;border-block:1px solid rgba(255,255,255,.05)}
 .xmas .snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff8,transparent),radial-gradient(1.5px 1.5px at 120px 80px,#fff6,transparent),radial-gradient(2px 2px at 220px 150px,#fff5,transparent),radial-gradient(1px 1px at 320px 40px,#fff7,transparent),radial-gradient(1.5px 1.5px at 400px 120px,#fff5,transparent);background-size:440px 200px;animation:snow 18s linear infinite;opacity:.6}
 @keyframes snow{to{background-position:0 400px}}
+.camels{position:relative;height:118px;margin:-6px 0 22px;overflow:hidden}.camels .dune{position:absolute;left:0;right:0;bottom:0;height:26px;background:radial-gradient(ellipse 60% 100% at 30% 100%,#f4a00033,transparent 70%),radial-gradient(ellipse 50% 100% at 78% 100%,#f4a00026,transparent 70%);border-bottom:1px solid #f4a00055}
+.camels .walk{position:absolute;bottom:4px;left:0;display:flex;gap:26px;animation:cwalk 38s linear infinite}
+.camels svg{width:96px;height:78px;fill:#f4b42c;filter:drop-shadow(0 0 8px #f4a00088);animation:cbob 1.1s ease-in-out infinite alternate}.camels svg:nth-child(2){animation-delay:.35s}.camels svg:nth-child(3){animation-delay:.7s}
+.camels svg .rd{fill:#3fd0ea}.camels svg .cr{fill:#ffe27a}
+.camels .star{position:absolute;right:12%;top:2px;font-size:30px;color:#ffe27a;text-shadow:0 0 14px #ffcc4d,0 0 30px #f4a000;animation:twk 2.4s ease-in-out infinite}
+@keyframes cwalk{from{transform:translateX(-360px)}to{transform:translateX(calc(100vw + 40px))}}@keyframes cbob{to{transform:translateY(-3px)}}@keyframes twk{50%{opacity:.55;transform:scale(.85)}}
+@media(prefers-reduced-motion:reduce){.camels .walk{animation:none;left:8%}.camels svg,.camels .star{animation:none}}
 .xhead{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
 .xtag{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#ffd77a}
 .xmas h2{font-size:clamp(30px,4.4vw,52px);margin:8px 0 10px;color:#fff}.xmas h2 em{font-style:normal;background:linear-gradient(90deg,#ff5a6a,#ffd77a);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -211,12 +218,13 @@ ol.steps{padding-left:22px}ol.steps li{margin-bottom:10px}ol.steps li::marker{fo
   <div class="snow" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
     <div class="xhead">
-      <div><span class="xtag">★ Navidad y Reyes Magos</span>
+      <div><span class="xtag">★ Oferta Reyes Magos</span>
       <h2 id="of-t">Consolas con la <em>magia ya hecha</em></h2>
       <p class="lead">Este año regala una consola lista para jugar: revisada, limpia, con garantía y con la magia instalada. Unidades limitadas.</p></div>
       <div class="cd" id="cd" aria-live="polite"></div>
     </div>
-    <div class="otabs" id="otabs" role="tablist"></div>
+    <div class="camels" aria-hidden="true"><span class="star">✦</span><div class="dune"></div><div class="walk"><svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 60C10 46 21 41 30 41 34 29 44 27 50 38 54 30 62 30 66 41 72 41 78 37 82 29L86 19C88 15 94 15 98 17L104 19C106 20 106 23 103 23L98 23C95 25 93 31 91 39 89 47 86 53 82 57L82 92 77 92 76 61C70 63 62 63 56 62L55 92 50 92 48 63C40 64 34 63 30 61L28 92 23 92 22 63C18 65 14 67 12 71L14 92 9 92 8 69C7 65 9 62 10 60Z"/><path class="rd" d="M50 36C48 27 50 18 56 15 62 18 64 27 62 36Z"/><circle class="rd" cx="56" cy="11" r="4"/><path class="cr" d="M51 7 52 1 54.5 4 56 0 57.5 4 60 1 61 7Z"/></svg><svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 60C10 46 21 41 30 41 34 29 44 27 50 38 54 30 62 30 66 41 72 41 78 37 82 29L86 19C88 15 94 15 98 17L104 19C106 20 106 23 103 23L98 23C95 25 93 31 91 39 89 47 86 53 82 57L82 92 77 92 76 61C70 63 62 63 56 62L55 92 50 92 48 63C40 64 34 63 30 61L28 92 23 92 22 63C18 65 14 67 12 71L14 92 9 92 8 69C7 65 9 62 10 60Z"/><path class="rd" d="M50 36C48 27 50 18 56 15 62 18 64 27 62 36Z"/><circle class="rd" cx="56" cy="11" r="4"/><path class="cr" d="M51 7 52 1 54.5 4 56 0 57.5 4 60 1 61 7Z"/></svg><svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 60C10 46 21 41 30 41 34 29 44 27 50 38 54 30 62 30 66 41 72 41 78 37 82 29L86 19C88 15 94 15 98 17L104 19C106 20 106 23 103 23L98 23C95 25 93 31 91 39 89 47 86 53 82 57L82 92 77 92 76 61C70 63 62 63 56 62L55 92 50 92 48 63C40 64 34 63 30 61L28 92 23 92 22 63C18 65 14 67 12 71L14 92 9 92 8 69C7 65 9 62 10 60Z"/><path class="rd" d="M50 36C48 27 50 18 56 15 62 18 64 27 62 36Z"/><circle class="rd" cx="56" cy="11" r="4"/><path class="cr" d="M51 7 52 1 54.5 4 56 0 57.5 4 60 1 61 7Z"/></svg></div></div>
+    <div class="otabs" id="otabs" role="tablist" hidden></div>
     <div class="ogrid" id="ogrid"></div>
     <p class="onote">Precios y disponibilidad por WhatsApp. Envío o entrega en mano en Madrid.</p>
   </div>
@@ -1022,7 +1030,7 @@ draw();
 cancel.addEventListener('click',()=>{replyTo=null;rto.textContent='Deja un comentario';cancel.hidden=true});
 document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('cn'),t=document.getElementById('ct');const c={n:n.value,t:t.value,f:new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}),r:[]};if(replyTo!==null)com[replyTo].r.push(c);else com.push(c);try{localStorage.setItem('as-com2',JSON.stringify(com))}catch(err){}t.value='';cancel.click();draw();say('Comentario publicado')});
 
-/* ---------- Ofertas Navidad / Reyes ---------- */
+/* ---------- Ofertas Reyes Magos ---------- */
 const OF=SD.of||[
  {n:'Nintendo Switch V1',d:'Sin chip · Anonymus OS · SD preparada · Joy-Con revisados',p:'Consultar',c:'ambas',img:'@switch'},
  {n:'Nintendo Switch V2',d:'Chip instalado · Anonymus OS · SD preparada · batería mejorada',p:'Consultar',c:'ambas',img:'@switch'},
@@ -1030,11 +1038,11 @@ const OF=SD.of||[
  {n:'Nintendo Switch 2',d:'Revisada y con garantía · pregúntame por la magia disponible',p:'Consultar',c:'ambas',img:'@switch',r:'Pregunta por la magia'},
  {n:'PS4 con magia',d:'Magia instalada · limpieza y pasta térmica nueva · mando DualShock 4',p:'Consultar',c:'ambas',img:'img/ps4cut.png'},
  {n:'PS5 con magia',d:'Magia instalada · DualSense incluido',p:'Consultar',c:'ambas',img:'img/ps5cut.png'}];
-const OT=[['todas','Todas'],['navidad','Oferta Navidad'],['reyes','Oferta Reyes Magos']];let osel='todas';
+const OT=[['todas','Oferta Reyes Magos']];let osel='todas';
 const otabs=document.getElementById('otabs'),ogrid=document.getElementById('ogrid');
 const oimg=(o,i)=>o.img==='@switch'?consoleSVG('of'+i,1):(imgOK(o.img)||okURL(o.img)?`<img src="${esc(o.img)}" alt="${esc(o.n)}" loading="lazy">`:'<svg class="oph" width="90" height="60" viewBox="0 0 70 48" aria-hidden="true"><rect x="2" y="6" width="66" height="36" rx="12" fill="#262b37"/><rect x="22" y="14" width="26" height="18" rx="3" fill="#3fd0ea" opacity=".5"/><circle cx="12" cy="24" r="4" fill="#9aa1b2"/><circle cx="58" cy="20" r="3" fill="#2fe39a"/><circle cx="58" cy="29" r="3" fill="#2fe39a"/></svg>');
 const drawOF=()=>{otabs.innerHTML=OT.map(([k,l])=>`<button class="btn" role="tab" aria-selected="${k===osel}" data-ot="${k}">${l}</button>`).join('');
- ogrid.innerHTML=OF.map((o,i)=>[o,i]).filter(([o])=>osel==='todas'||o.c==='ambas'||o.c===osel).map(([o,i])=>`<article class="oc"><div class="im">${oimg(o,i)}<div class="rib">${o.c!=='reyes'?'<span class="r1">Oferta Navidad</span>':''}${o.c!=='navidad'?'<span class="r2">Oferta Reyes</span>':''}<span class="r3">${esc(o.r||'Magia hecha')}</span></div>${EDIT?`<div class="gx"><label class="btn sm">📷<input type="file" accept="image/*" data-opic="${i}"></label><button class="btn sm" data-ocyc="${i}" title="Cambiar campaña">↻</button><button class="btn xdel sm" data-del="of.${i}">✕</button></div>`:''}</div>
+ ogrid.innerHTML=OF.map((o,i)=>[o,i]).filter(([o])=>osel==='todas'||o.c==='ambas'||o.c===osel).map(([o,i])=>`<article class="oc"><div class="im">${oimg(o,i)}<div class="rib"><span class="r2">Oferta Reyes Magos</span><span class="r3">${esc(o.r||'Magia hecha')}</span></div>${EDIT?`<div class="gx"><label class="btn sm">📷<input type="file" accept="image/*" data-opic="${i}"></label><button class="btn xdel sm" data-del="of.${i}">✕</button></div>`:''}</div>
  <div class="bd"><h3 data-e="of.${i}.n">${esc(o.n)}</h3><p data-e="of.${i}.d">${esc(o.d)}</p><div class="pr"><b data-e="of.${i}.p">${esc(o.p)}</b></div>
  <a class="btn wa" href="${WA()}?text=${encodeURIComponent('Hola, me interesa la oferta: '+o.n)}">Lo quiero por WhatsApp</a></div></article>`).join('')+(EDIT?'<button class="btn addb" data-add="of">+ Añadir oferta</button>':'')};
 otabs.addEventListener('click',e=>{const b=e.target.closest('[data-ot]');if(b){osel=b.dataset.ot;drawOF()}});
@@ -1042,7 +1050,7 @@ drawOF();
 const cd=document.getElementById('cd');
 const tickCD=()=>{const now=new Date(),y=now.getMonth()===0&&now.getDate()>6?now.getFullYear():now.getFullYear()+(now.getMonth()===0?0:1);
  const nav=new Date(now.getFullYear(),11,25),rey=new Date(now.getMonth()===0?now.getFullYear():now.getFullYear()+1,0,6);
- const d=t=>Math.max(0,Math.ceil((t-now)/864e5));const items=[];if(now<=nav)items.push([d(nav),'días para Navidad']);if(now<=rey)items.push([d(rey),'días para Reyes']);
+ const d=t=>Math.max(0,Math.ceil((t-now)/864e5));const items=[];if(now<=rey)items.push([d(rey),'días para Reyes']);
  cd.innerHTML=items.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')};
 tickCD();setInterval(tickCD,36e5);
 
