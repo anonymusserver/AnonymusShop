@@ -976,7 +976,6 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#panel')openPanel(
 
 const posts=SD.posts||[
   {t:'Conectar la Switch a Anonymus Server',d:'Añade el servidor en la tienda con tu usuario y contraseña.',c:'#2fe39a'},
-  {t:'Restaurar una Game Boy Color con pantalla IPS',d:'Antes y después de una restauración completa en el taller.',c:'#0a7f99'},
 ];
 const cards=document.getElementById('cards'),none=document.getElementById('none');
 const render=q=>{const f=posts.map((p,i)=>[p,i]).filter(([p])=>(p.t+p.d).toLowerCase().includes(q));cards.innerHTML=f.map(([p,i])=>`<div class="card" data-href="#inicio"><span class="th" style="background:linear-gradient(135deg,${/^#[0-9a-f]{3,8}$/i.test(p.c)?p.c:'#0a7f99'},#0b0d12)"></span><div><small>6 dic 2026 · Anonymus</small><h3 data-e="posts.${i}.t">${esc(p.t)}</h3><p style="margin:0;color:var(--mute)" data-e="posts.${i}.d">${esc(p.d)}</p>${EDIT?`<button class="btn xdel" data-del="posts.${i}">✕ Quitar</button>`:''}</div></div>`).join('')+(EDIT?'<button class="btn addb" data-add="posts">+ Añadir entrada</button>':'');none.hidden=f.length>0||EDIT};
